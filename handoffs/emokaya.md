@@ -50,7 +50,7 @@ here.
 
 As at 16 November 2026. Main merged and pushed with FS-1194 to FS-1208.
 `origin` is still github.com/eric-mokaya/finance. The next ids are the
-one after FS-1211, and LQ-51. The break tests pass, all of them (FS-1199).
+one after FS-1212, and LQ-52. The break tests pass, all of them (FS-1199).
 
 **For the build session** (it reads this first):
 
@@ -86,7 +86,9 @@ one after FS-1211, and LQ-51. The break tests pass, all of them (FS-1199).
   a month. **Waiting on his word:** which reading of "money moved" he
   meant, and which model goes to the meeting. The KES 250,000 platform
   fee in Claude's model is a round figure, not worked from cost
-  (FS-1211). Treasury for Flex Money: a proposal waits on his word
+  (FS-1211); the cost-based floor is in
+  docs/reviews/cost-and-floor-2026-11-16.md (FS-1212), with pooling
+  proposed. Treasury for Flex Money: a proposal waits on his word
   (FS-1210). To confirm with Flex Money:
   that the statements' charge column is its own fee, and each
   statement's currency.
