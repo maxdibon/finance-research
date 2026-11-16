@@ -50,7 +50,7 @@ here.
 
 As at 16 November 2026. Main merged and pushed with FS-1194 to FS-1208.
 `origin` is still github.com/eric-mokaya/finance. The next ids are the
-one after FS-1208, and LQ-51. The break tests pass, all of them (FS-1199).
+one after FS-1211, and LQ-51. The break tests pass, all of them (FS-1199).
 
 **For the build session** (it reads this first):
 
@@ -67,7 +67,8 @@ one after FS-1208, and LQ-51. The break tests pass, all of them (FS-1199).
 
 **For the pricing session:**
 
-- **Flex Money, meeting its senior management on Tuesday 17 November**
+- **Flex Money, meeting its senior management on Wednesday 18 November**
+  (moved from the 17th, FS-1209)
   (FS-1200, FS-1201, FS-1205): the review is clients/flexmoney/review.md,
   outside git. Before the meeting: our copy of the NDA lacks its
   signature; two months of its real files are held on the NDA alone; the
@@ -83,7 +84,10 @@ one after FS-1208, and LQ-51. The break tests pass, all of them (FS-1199).
   defined is about 45% of those fees; 0.01% about 4.5%; Claude's model, a
   platform fee and a banded price per remittance, about KES 1.65 million
   a month. **Waiting on his word:** which reading of "money moved" he
-  meant, and which model goes to the meeting. To confirm with Flex Money:
+  meant, and which model goes to the meeting. The KES 250,000 platform
+  fee in Claude's model is a round figure, not worked from cost
+  (FS-1211). Treasury for Flex Money: a proposal waits on his word
+  (FS-1210). To confirm with Flex Money:
   that the statements' charge column is its own fee, and each
   statement's currency.
 - **Legal questions raised:** LQ-47 (an AI assistant and a customer's
