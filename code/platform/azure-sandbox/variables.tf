@@ -3,6 +3,12 @@ variable "subscription_id" {
   type        = string
 }
 
+variable "state_storage_account" {
+  description = "The storage account the sandbox keeps its own state in: the one it made, named in the output state_backend. Empty only while building a sandbox from nothing."
+  type        = string
+  default     = ""
+}
+
 variable "location" {
   description = "The one region the sandbox may use. Public Azure has no region in Kenya, so the data is made up, always."
   type        = string

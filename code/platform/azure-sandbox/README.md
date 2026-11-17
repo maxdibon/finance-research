@@ -59,13 +59,15 @@ them.
 
 Set `sandboxes = false` in `sandbox.auto.tfvars`, then `tofu apply`:
 every personal and workstream group goes, with whatever is in it; the MVP
-environment and the state stay. `tofu destroy` removes everything.
+environment and the state stay. `tofu destroy` removes everything, the
+storage that holds the sandbox's own state included: it ends with
+nothing left to read, so use it only to close the sandbox for good.
 
 ## Adding a person
 
 Add their line to `people`, then `tofu apply`.
 
-## Not yet done
+## Where it stands
 
 - Applied on 16 November 2026 in `dibon-fin-sandbox`, under OpenTofu
   1.13.9, with one person, the team lead: eight resource groups, seven
@@ -77,6 +79,11 @@ Add their line to `people`, then `tofu apply`.
   `storage_use_azuread = true` in the provider (versions.tf) settles it.
 - A budget warns by email; it does not stop spending. On a pay-as-you-go
   subscription nothing else does.
-- Its own state is kept on the machine that runs it. Moving it into
-  `rg-tfstate` once that exists is one `tofu init -migrate-state` with a
-  backend block.
+- Its own state is in `rg-tfstate` since 17 November 2026, moved there
+  by `tofu init -migrate-state`: the backend in versions.tf, signed into
+  with Entra. Whoever runs the sandbox needs the platform workstream's
+  role on that storage, and the account's name in their
+  `sandbox.auto.tfvars` (`state_storage_account`).
+- Building a sandbox from nothing, in another subscription: its storage
+  does not exist yet, so take the backend block out of versions.tf for
+  the first apply, then put it back and run `tofu init -migrate-state`.

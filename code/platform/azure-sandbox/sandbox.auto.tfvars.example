@@ -6,6 +6,11 @@
 subscription_id = "00000000-0000-0000-0000-000000000000"
 owner_email     = "team-lead@example.com"
 
+# Where the sandbox keeps its own state: the storage account it made (the
+# output state_backend names it). Leave it out only while building a
+# sandbox from nothing.
+state_storage_account = "dibontfstate000000"
+
 people = {
   allan   = { object_id = "00000000-0000-0000-0000-000000000001", workstream = "platform",    email = "allan@example.com" }
   "maxwell.musau" = { object_id = "00000000-0000-0000-0000-000000000002", workstream = "platform",    email = "max@example.com" }

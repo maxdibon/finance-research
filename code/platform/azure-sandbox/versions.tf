@@ -16,9 +16,23 @@ terraform {
     }
   }
 
-  # Tonight's set-up keeps its state locally, on the machine that runs it,
-  # never in git (.gitignore). It creates the storage account that later
-  # modules (the MVP's network and cluster) keep their state in.
+  # The sandbox keeps its own state in the storage account it made, beside
+  # the state of the later modules (the MVP's network and cluster), never
+  # in git and no longer on one machine (FS-1213). Signed into with Entra:
+  # the account has no keys. The values come from sandbox.auto.tfvars,
+  # which OpenTofu reads before it opens the backend.
+  #
+  # Building a sandbox from nothing: the account does not exist yet, so
+  # take this block out for the first apply, then put it back and run
+  # tofu init -migrate-state (the README).
+  backend "azurerm" {
+    subscription_id      = var.subscription_id
+    resource_group_name  = "rg-tfstate"
+    storage_account_name = var.state_storage_account
+    container_name       = "tfstate"
+    key                  = "sandbox.tfstate"
+    use_azuread_auth     = true
+  }
 }
 
 provider "azurerm" {
