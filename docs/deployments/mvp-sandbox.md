@@ -142,10 +142,12 @@ FS-1046. What the sandbox sets; made-up data only, nothing secret here.
 | — | Flux | Release 2.10.0, kept by itself from platform/clusters/mvp in finance-code. It follows that folder on main, by a key that can read and nothing else: the private half made in the cluster and never out of it, the public half the owner's to add on GitHub | FS-1217; the GitHub spec §6 | The owner | Set, 17 November 2026: the owner added the key, and Flux reads the repository and has applied main |
 | — | Storage | On each machine's own disk, by Rancher's local-path-provisioner at a pinned release: the owner's choice for the trial, of that or Azure's disks. No cost and no credential; a rebuilt machine loses what its databases held, which made-up data rebuilt from code can bear. Its namespace alone is allowed a machine's own folders, which the cluster's CIS profile refuses everywhere else | FS-1218 | The owner | Set, 17 November 2026 |
 | — | The databases | PostgreSQL 17 at a pinned image, through CloudNativePG at a pinned release: one each for Keycloak, Fineract and Odoo, in the `data` namespace, one copy of each; each password made in the cluster and kept there. **The trial's shape, not the instance's:** production's are five clusters by tier, each a primary and a synchronous standby, on disks that outlive a machine (FS-1036; [Roan Capital's production](roan-capital-production.md)). Nothing here is that design, or a size to price from | FS-1218; architecture instance, "Stores and namespaces" | The owner | Set, 17 November 2026: three healthy, each answering with its own database and owner |
-| ACCESS | How it runs | Keycloak 26.8.2 through Keycloak's own operator, as the access specification has it, each pinned to its exact build; one copy, in `services`, on the `keycloak` database. **The trial's shape:** the specification's two copies or more are production's. The cluster's CIS profile refuses a pod that does not say it runs without root or new privileges; upstream says it for neither the operator nor Keycloak, so our files do | access-keycloak §2; FS-1219 | The owner | Designed, 17 November 2026: not yet on the cluster |
-| ACCESS | How it is reached | By HTTPS only, at one name: `access`, then the server's public address spelled out, answered by a public naming service (sslip.io); the name itself is in finance-code. The certificate is one the cluster's ingress signs itself, so a browser warns the first time. The owner's choice for the trial, of that or a name under his own domain with an issued certificate: it asks nothing of him, and is not fit to show the team or a customer. Only the addresses the settings file lists reach it (the cluster's network, above). From the ingress to Keycloak, inside the cluster, plain HTTP, which production encrypts too. Neither the naming service nor a self-signed certificate is added to the technology register | FS-1219 | The owner | Designed, 17 November 2026 |
-| ACCESS | Its database's password | Made in the cluster beside the database, in `data`; copied once to `services` by a job inside the cluster, which is handed that one secret and can read no other. Never in a repository or outside the cluster. The trial's stand-in for OpenBao | FS-1219; architecture README §6 | The owner | Designed, 17 November 2026 |
-| ACCESS | Its first administrator | A temporary one the operator makes at the first start, its password in the cluster only. The owner reads it himself, makes a named administrator and deletes the temporary one; Claude neither sees it nor signs in | FS-1219 | The owner | Designed, 17 November 2026 |
+| ACCESS | How it runs | Keycloak 26.8.2 through Keycloak's own operator, as the access specification has it, each pinned to its exact build; one copy, in `services`, on the `keycloak` database. **The trial's shape:** the specification's two copies or more are production's. The cluster's CIS profile refuses a pod that does not say it runs without root or new privileges; upstream says it for neither the operator nor Keycloak, so our files do | access-keycloak §2; FS-1219 | The owner | Set, 17 November 2026: running at the pinned builds, on its database |
+| ACCESS | How it is reached | By HTTPS only, at one name: `access`, then the server's public address spelled out, answered by a public naming service (sslip.io); the name itself is in finance-code. The certificate is one the cluster's ingress signs itself, so a browser warns the first time. The owner's choice for the trial, of that or a name under his own domain with an issued certificate: it asks nothing of him, and is not fit to show the team or a customer. Only the addresses the settings file lists reach it (the cluster's network, above). From the ingress to Keycloak, inside the cluster, plain HTTP, which production encrypts too. Neither the naming service nor a self-signed certificate is added to the technology register | FS-1219 | The owner | Set, 17 November 2026: answers by HTTPS at its name, from the owner's machine, with the ingress's own certificate; nothing is served there over plain HTTP |
+| ACCESS | Its database's password | Made in the cluster beside the database, in `data`; copied once to `services` by a job inside the cluster, which is handed that one secret and can read no other. Never in a repository or outside the cluster. The trial's stand-in for OpenBao | FS-1219; architecture README §6 | The owner | Set, 17 November 2026: copied, the job finished |
+| ACCESS | Its first administrator | A temporary one the operator makes at the first start, its password in the cluster only. The owner reads it himself, makes a named administrator and deletes the temporary one; Claude neither sees it nor signs in | FS-1219 | The owner | Made, 17 November 2026; for the owner to read and replace |
+| ACCESS | The staff realm, on the trial | `staff`, put in by the operator's realm import, from finance-code: a role for each of Roan Capital's positions ([its page](../customers/roan-capital.md), "Its roles"), named after it, and a made-up account for each, with no password in any repository. Keycloak's baseline as it stands, where one setting says it: passwords (S14), sessions (S15), the first lock for wrong attempts (S17), tokens (S22), events kept in Keycloak (S27). **The trial's shape:** one role a position is the MVP day's simplification (FS-942); which roles each position holds is Roan Capital's to decide (S32). The import makes a realm once and never changes one that exists: a later change in git reaches Keycloak only once the realm is removed | FS-1219, FS-942; [settings/keycloak](../settings/keycloak.md) | The owner | Designed, 17 November 2026: not yet on the cluster |
+| ACCESS | Two-factor sign-in, on the trial | Each made-up account sets a password and an authenticator app at its first sign-in (6 digits, 30 seconds, as S13), and is asked for a code at every sign-in after. The rule sits on each account, not on the realm: to name one sign-in step for the realm is to drop Keycloak's others (read in its code), so an account made by hand needs the step ticked. Not here: the levels and the step-up (S11, S12), a security key as the second authenticator (S13), and the clients (S24), which come with Fineract and Odoo | FS-1219; [settings/keycloak](../settings/keycloak.md) | The owner | Designed, 17 November 2026 |
 
 ## 4 · Diagrams
 
@@ -258,7 +260,31 @@ cluster now takes about 3.2 GB of its 24, and the workers have about
 with an institution's data in it is not measured here, and is not to be
 read from these figures.
 
-*Each component's use, once it runs here: to record, by component.*
+*With Keycloak and its operator, the same day: Keycloak at rest, its
+`master` realm only, nobody signed in.*
+
+| Machine | Processor | Memory |
+|---|---|---|
+| The server | 0.217 of a core, 10% | 1,677 MB, 21% |
+| Worker 1 | 0.055 of a core, 2% | 1,057 MB, 13% |
+| Worker 2 | 0.057 of a core, 2% | 1,365 MB, 17% |
+
+| Layer | Memory | Processor |
+|---|---|---|
+| Keycloak | 479 MB, of the 1,024 it asks for and the 1,536 it may take | 0.004 of a core |
+| Keycloak's operator | 201 MB, of the 450 it asks for | 0.005 of a core |
+| Keycloak's database | 64 MB, from 41 when empty | 0.007 of a core |
+
+Keycloak was ready 43 seconds after its pod was made. Its database
+holds 13 MB, and that database's folder takes 117 MB on its machine's
+disk, from 63 when empty. In all the cluster now takes about 4.1 GB of
+its 24, and the workers have about 13.1 GB left. **Keycloak idle says
+little:** what it takes with a realm's staff signing in, their sessions
+held and its caches warm is not measured here, and is not to be read
+from these figures.
+
+*Each further component's use, once it runs here: to record, by
+component.*
 
 ## 11 · Exit: when the service ends
 
@@ -282,6 +308,8 @@ Nothing to return: `tofu destroy` removes everything.
 | 2026-11-17 | Flux following finance-code's main: what is merged there reaches the cluster | FS-1217 |
 | 2026-11-17 | Storage and the databases, in the settings (§3): the trial's shape, not the instance's | FS-1218 |
 | 2026-11-17 | Keycloak, in the settings (§3): how it runs and how it is reached, designed before its code | FS-1219 |
+| 2026-11-17 | Keycloak running and reached at its name; what it uses at rest (§10) | FS-1219 |
+| 2026-11-17 | The staff realm and two-factor sign-in on the trial, in the settings (§3), designed before their code | FS-1219 |
 | 2026-11-17 | Storage, the operator and the three databases deployed through Flux; what they use, empty (§10) | FS-1218 |
 
 ## Regulations cited
