@@ -7,14 +7,17 @@ law: LR-17
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1037, FS-1045, FS-1046, FS-1074, FS-1079, FS-1093, FS-1115, FS-1192]
-last_reviewed: 2026-11-11
+review_ids: [FS-1037, FS-1045, FS-1046, FS-1074, FS-1079, FS-1093, FS-1115, FS-1192, FS-1208, FS-1213]
+last_reviewed: 2026-11-17
 ---
 
 # The MVP sandbox
 
 Where the team builds the MVP (FS-929, FS-932; the MVP day). Its code is
-code/platform/azure-sandbox; what it makes is in that README.
+platform/azure-sandbox in the code's repository, finance-code (FS-1208);
+what it makes is in that README. Applied on 16 November 2026 in a
+subscription of its own, dibon-fin-sandbox, with the team lead alone to
+begin with (FS-1213).
 
 **Built on until production is in Kenya** (FS-1192): from 11 November
 the team builds the MVP here, while hosting in Kenya with Liquid is
@@ -121,7 +124,7 @@ FS-1046. What the sandbox sets; made-up data only, nothing secret here.
 | ACCESS | Staff realm | Roan Capital's eight positions as roles; two-factor sign-in | FS-942; access-keycloak §5 | The core workstream | Set |
 | ODOO | Edition and apps | Enterprise, through the partner account: CRM, Sign, Helpdesk, Employees | FS-945, FS-946 | The back-office workstream | Set |
 | RAILS | Stand-in | A bank payout instruction; M-Pesa's sandbox for a repayment | FS-943 | The money workstream | Set |
-| — | Azure | South Africa North only; a budget per group, alerts at 50%, 80% and 100% | code/platform/azure-sandbox | The platform workstream | Set |
+| — | Azure | South Africa North only; a budget per group, alerts at 50%, 80% and 100% | platform/azure-sandbox, in finance-code | The platform workstream | Set |
 
 ## 4 · Diagrams
 

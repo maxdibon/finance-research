@@ -6,8 +6,8 @@ status: living
 released: unreleased
 owner: Project manager
 classification: Internal
-review_ids: [FS-925, FS-928, FS-929, FS-930, FS-931, FS-938, FS-950, FS-951, FS-952, FS-953, FS-954, FS-955, FS-956, FS-960, FS-962, FS-1074, FS-1079]
-last_reviewed: 2026-11-05
+review_ids: [FS-925, FS-928, FS-929, FS-930, FS-931, FS-938, FS-950, FS-951, FS-952, FS-953, FS-954, FS-955, FS-956, FS-960, FS-962, FS-1074, FS-1079, FS-1208]
+last_reviewed: 2026-11-17
 ---
 
 # MVP day · Friday 6 November 2026 · 12:00 to 16:00 · in person
@@ -21,7 +21,8 @@ organisation, the Azure subscription and the Odoo Enterprise modules.
 **One goal:** Roan Capital's MVP set up on Azure, and one loan walked from
 sign-in to repayment, with made-up data, by 15:20 (FS-925, FS-928).
 
-The goals are code/platform/github-project/goals.json, each a register
+The goals are platform/github-project/goals.json in the code's
+repository, finance-code (moved there on 17 November, FS-1208), each a register
 row and an issue on the GitHub board "MVP" (FS-930); this page copies
 them as they stood at the session's end. The one-page brief for the room
 is the same plan, laid out for printing.
@@ -122,7 +123,7 @@ group first, then moves into `rg-mvp`.
 
 The components run on the sandbox: Fineract, Keycloak, Odoo and their
 databases, each in its owner's group, then in `rg-mvp` through Flux
-(code/platform/azure-sandbox, in OpenTofu: FS-932). Not on Azure: GitHub
+(platform/azure-sandbox in finance-code, in OpenTofu: FS-932). Not on Azure: GitHub
 and its runners; M-Pesa's sandbox, which is Safaricom's; the bank
 payout, a stand-in; text-message codes, not connected today; the
 templates and material, which live in this repository (FS-956).
