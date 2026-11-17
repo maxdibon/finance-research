@@ -139,7 +139,7 @@ FS-1046. What the sandbox sets; made-up data only, nothing secret here.
 | — | The cluster: the join secret | Made by OpenTofu and held in its state, in the storage that has no keys and takes an Entra sign-in only. Enough for made-up data; production keeps it in OpenBao | FS-1217; architecture README §6 | The owner | Set, 17 November 2026 |
 | — | The cluster: operating system | Ubuntu 24.04, a long-term release. The technology register names none, and this is not added to it for now (the owner, 17 November) | FS-1217 | The owner | Set here only |
 | — | The cluster: code and state | platform/mvp-cluster in finance-code; its state in the sandbox's storage, beside the sandbox's own | FS-1208, FS-1217 | The owner | Set, 17 November 2026 |
-| — | Flux | Release 2.10.0, kept by itself from platform/clusters/mvp in finance-code. It follows that folder on main, by a key that can read and nothing else: the private half made in the cluster and never out of it, the public half the owner's to add on GitHub | FS-1217; the GitHub spec §6 | The owner | Installed, 17 November 2026; waiting for its key on GitHub and for main there |
+| — | Flux | Release 2.10.0, kept by itself from platform/clusters/mvp in finance-code. It follows that folder on main, by a key that can read and nothing else: the private half made in the cluster and never out of it, the public half the owner's to add on GitHub | FS-1217; the GitHub spec §6 | The owner | Set, 17 November 2026: the owner added the key, and Flux reads the repository and has applied main |
 
 ## 4 · Diagrams
 
@@ -250,6 +250,7 @@ Nothing to return: `tofu destroy` removes everything.
 | 2026-11-17 | The cluster built: three machines, all joined; what it uses at rest (§10) | FS-1217 |
 | 2026-11-17 | The owner's own trial, for now; the operating system and the ingress set here only | FS-1217 |
 | 2026-11-17 | Flux installed, waiting for its key and for main on GitHub | FS-1217 |
+| 2026-11-17 | Flux following finance-code's main: what is merged there reaches the cluster | FS-1217 |
 
 ## Regulations cited
 
