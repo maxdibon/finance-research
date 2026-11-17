@@ -1,5 +1,5 @@
 variable "subscription_id" {
-  description = "The Azure subscription for the sandbox, dibon-sandbox."
+  description = "The Azure subscription for the sandbox, dibon-fin-sandbox."
   type        = string
 }
 
@@ -48,9 +48,9 @@ variable "budget_mvp" {
 }
 
 variable "budget_start" {
-  description = "The first day of the budgets' month, as Azure wants it."
+  description = "The first day of the month the budgets start in, as Azure wants it: the month they are first applied in, never an earlier one."
   type        = string
-  default     = "2026-10-01T00:00:00Z"
+  default     = "2026-11-01T00:00:00Z"
 }
 
 variable "owner_email" {

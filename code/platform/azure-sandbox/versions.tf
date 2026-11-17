@@ -24,6 +24,12 @@ terraform {
 provider "azurerm" {
   subscription_id = var.subscription_id
 
+  # The state's storage account has its access keys turned off, so the
+  # provider must reach it as the signed-in person, through Entra. Without
+  # this the first apply made the account and then failed waiting for it,
+  # refused with "Key based authentication is not permitted" (FS-1213).
+  storage_use_azuread = true
+
   features {
     resource_group {
       # The day's sandboxes are thrown away whole at the end.

@@ -24,7 +24,10 @@ alerting at 50%, 80% and 100%.
 
 ## Before running it
 
-- An Azure subscription for the sandbox, and each person in its Entra
+- An Azure subscription for the sandbox, `dibon-fin-sandbox`, holding nothing
+  else: two of its rules bind the whole subscription (everyone reads
+  every group; one region only), so anything else kept there would be
+  read by the team and held to that region. Each person in its Entra
   directory (a guest invitation is enough).
 - OpenTofu 1.8 or later (opentofu.org) and the Azure CLI, on the machine
   that runs it.
@@ -46,6 +49,12 @@ tofu apply
 The output names each group, and where the MVP's own modules keep their
 state.
 
+**Keep OpenTofu's own folder outside the repository.** Set `TF_DATA_DIR`
+to a folder elsewhere before `tofu init`, in every shell that runs it.
+Left beside the code, the provider it downloads brings Markdown files
+large enough to fail this repository's markup check, though git ignores
+them.
+
 ## At the end of the day
 
 Set `sandboxes = false` in `sandbox.auto.tfvars`, then `tofu apply`:
@@ -58,9 +67,16 @@ Add their line to `people`, then `tofu apply`.
 
 ## Not yet done
 
-- Not run against Azure, nor checked with `tofu validate`: OpenTofu is not
-  installed where it was written. Run `tofu validate` and `tofu plan`
-  first, and read the plan.
+- Applied on 16 November 2026 in `dibon-fin-sandbox`, under OpenTofu
+  1.13.9, with one person, the team lead: eight resource groups, seven
+  budgets, the one-region policy, the state's storage and his roles. A
+  plan run afterwards reports no changes. The rest of the team is not in
+  it yet: add each person as they are invited.
+- The first apply stopped at the state's storage account, which has its
+  access keys turned off: the provider made it, then could not reach it.
+  `storage_use_azuread = true` in the provider (versions.tf) settles it.
+- A budget warns by email; it does not stop spending. On a pay-as-you-go
+  subscription nothing else does.
 - Its own state is kept on the machine that runs it. Moving it into
   `rg-tfstate` once that exists is one `tofu init -migrate-state` with a
   backend block.
