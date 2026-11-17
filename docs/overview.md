@@ -6,8 +6,8 @@ status: living
 released: 2026.10.16
 owner: Solution architect
 classification: Internal
-review_ids: [FS-572, FS-627, FS-631, FS-633, FS-639, FS-641, FS-647, FS-660, FS-714, FS-719, FS-720, FS-744, FS-745, FS-753, FS-771, FS-806, FS-960, FS-962, FS-973, FS-1006, FS-1012, FS-1021, FS-1032, FS-1037, FS-1047, FS-1045, FS-1050, FS-1053, FS-1074, FS-1076, FS-1079, FS-1087, FS-1097, FS-1171]
-last_reviewed: 2026-11-16
+review_ids: [FS-572, FS-627, FS-631, FS-633, FS-639, FS-641, FS-647, FS-660, FS-714, FS-719, FS-720, FS-744, FS-745, FS-753, FS-771, FS-806, FS-960, FS-962, FS-973, FS-1006, FS-1012, FS-1021, FS-1032, FS-1037, FS-1047, FS-1045, FS-1050, FS-1053, FS-1074, FS-1076, FS-1079, FS-1087, FS-1097, FS-1171, FS-1207]
+last_reviewed: 2026-11-17
 ---
 
 # Overview — what we offer, and where everything is
@@ -213,6 +213,7 @@ what each person goes through is in [the journeys](journeys/README.md).
 | Which licences, registrations and certifications we hold or need | [compliance.md](governance/compliance.md) |
 | What personal data we process, why and for how long | [privacy.md](governance/privacy.md) |
 | What we hold ourselves, our customers and our partners to | [rules.md](governance/rules.md) |
+| How code is written, checked and allowed to change the design (a draft) | [engineering-standard.md](governance/engineering-standard.md) |
 | What we need counsel to answer, and what each answer changes | [legal-questions.md](governance/legal-questions.md) |
 | Which documents an institution keeps, under which law, for how long | [documents.md](governance/documents.md) |
 | What a customer files with its regulator about us | [approval-pack.md](governance/approval-pack.md) |
