@@ -6,8 +6,8 @@ status: living
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148]
-last_reviewed: 2026-11-09
+review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220]
+last_reviewed: 2026-11-18
 ---
 
 # Document register
@@ -116,6 +116,7 @@ Record, under its party.
 | DC-FS-PF-OVR-002 | Dibon Financial Services Overview (the short edition) | PF | 1.2 | issued | 2026-10-22 | design/portfolio-pdf/ |
 | DC-FS-PR-BCH-001 | Bank channel proposal | PR | 1.0 | issued | 2026-10-05 | design/bank-channel-proposal/ |
 | DC-FS-DK-MTG-001 | Dibon for SBM Bank, the deck for the meeting of 22 October | DK | 1.0 | issued | 2026-10-22 | build/proposals/ |
+| DC-FS-DK-MTG-002 | Reconciliation today, and the road from here: the deck for the meeting with Flex Money of 18 November | DK | 1.0 | issued | 2026-11-18 | Kept with the client's papers, outside git; its builder not yet in design/system (FS-1220) |
 | DC-FS-LT-BNK-001 | Requests to banks for statements, alerts and balances, one copy per bank | LT | 0.1 | draft | — | design/outreach-pdf/ |
 | DC-FS-QN-PRD-001 | Roan Capital: the 30-day loan (Biashara), its questionnaire, parts A to C in one file | QN | 0.6 | draft | — | tools/products/questionnaires.js |
 | DC-FS-QN-PRD-002 | Roan Capital: Motor Vehicle, its questionnaire, parts A to C in one file | QN | 0.2 | draft | — | tools/products/questionnaires.js |
@@ -131,6 +132,7 @@ CRM opportunity).
 | Number | Version | To | Recipient's role | Date | How | Named copy | Record |
 |---|---|---|---|---|---|---|---|
 | DC-FS-DK-MTG-001 | 1.0 | SBM Bank | Its team at the meeting of 22 October (to confirm: shown, or also sent) | 2026-10-22 | Presented; sending to confirm | No | — |
+| DC-FS-DK-MTG-002 | 1.0 | Flex Money | Its senior management at the meeting of 18 November | 2026-11-18 | Presented (to confirm: shown, or also sent) | No | — |
 | DC-FS-PF-FUL-001 | 1.2 | SBM Bank | To confirm | To confirm | To confirm | To confirm | — |
 | DR-062 | Roan Capital | CBK, policies and documents to be submitted | The Central Bank of Kenya's list (Bank Supervision Department, September 2026) of what Roan Capital submits: the channel or platform agreement, its data protection policy and ODPC certificate, a credit, ethics and market conduct policy, and an ICT policy with a system description, independent assurance and two diagrams; due 6 November at 14:00 | Original | — | kept | 2026-11-05 | Roan Capital, through Eric | `clients/roan-capital/originals/` | `baf1c99bcec3` | FS-1080 |
 | DR-063 | Roan Capital | ICT policy, with the system description and diagrams | Our draft of Roan Capital's ICT policy for CBK: the fourteen areas CBK lists, roles, third parties; annexes for the system description, the systems architecture and data flow diagrams, and the plan for independent assurance. v0.3 built from the template (templates/ict-policy) with Roan Capital's values; v0.4 with Eric's answers (FS-1088): four staff, managed security through Liquid with Azure Firewall, laptops managed by Dibon, go-live 30 November, and the fix times and log retention of platform-security §5 (FS-1089); v0.5 with the fix times in plain words and examples, and the firewall as the hosting provider's managed firewall until Liquid names it (FS-1090); the hosting contract still to confirm; what needs a decision marked "To confirm". v0.6: numbered ROAN-POL-ICT-001 (FS-1091); printing held for a PIN, and originals locked (FS-1092). v0.7: Liquid's managed firewall in front of the edge, in the text and the diagram (FS-1093); printing on a printer with PIN release (FS-1092). v0.8: authenticator apps for customers as well as staff, SMS codes for those without one (FS-1094). v0.9: go-live as a soft launch on 30 November with the current process in parallel (FS-1096). v0.10: numbered ROAN-POL-ICT-001 (FS-1100); staff phones enrolled (FS-1099). v0.11: devices by owner, personal laptops and temporary people with a sponsor (FS-1101); every common browser (FS-1102); all three mobile operators, in the text and both diagrams (FS-1103). v0.12: photos from customer visits only through the secure upload, into the vault (FS-1106). v0.13: every payment rail and every bank in the description and diagrams, NCBA Bank at launch (FS-1108). v0.14: every rail both ways, repayments and disbursements, in the outage procedure and the data flow (FS-1109). v0.15: no WhatsApp in R1, SMS and email; the architecture redrawn (FS-1110). v0.16: Dibon named as the SMS provider, a licensed PRSP (FS-1111). v0.17: if the services agreement ends, the service continues through a handover (FS-1116). For the team's review. v0.18: Roan Capital's answers (FS-1132): codes, approval, the security contact outsourced to Dibon, phones of either kind, the IT audit | Working | 0.18 | draft | 2026-11-09 | Dibon | `clients/roan-capital/working/` | — | FS-1080, FS-1108, FS-1109, FS-1110, FS-1111, FS-1116, FS-1132 |
