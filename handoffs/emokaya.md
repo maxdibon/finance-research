@@ -50,7 +50,8 @@ here.
 
 As at 16 November 2026. Main merged and pushed with FS-1194 to FS-1208.
 `origin` is still github.com/eric-mokaya/finance. The next ids are the
-one after FS-1214, and LQ-52 (the build session wrote FS-1213). The break tests pass, all of them (FS-1199).
+one after FS-1216, and LQ-52 (the build session wrote FS-1213). The two
+sessions message each other after every commit, and fast-forward first. The break tests pass, all of them (FS-1199).
 
 **For the build session** (it reads this first):
 
@@ -59,9 +60,11 @@ one after FS-1214, and LQ-52 (the build session wrote FS-1213). The break tests 
   they stand, eight to adapt. Each rule names what enforces it. Its steps
   2 to 5 (an ordering of laws, the access and notification rules, a
   standards registry, the apps' framework, FS-1059) wait on his word.
-- **Where the code lives is not settled** (FS-1208): proposed, a
-  repository of its own, one for all the code, as the GitHub spec designs;
-  he creates it. Until he says, code stays in code/.
+- **Where the code lives** (FS-1208, the build session's): one
+  repository for all the code for now, finance-code; the Azure sandbox
+  and the GitHub project files have moved there, under platform/. The
+  lender rules and the transaction model stay in code/ here until that
+  repository publishes them at a pinned version.
 - **The pricing session keeps** FS-1185, FS-1202, FS-1203 and everything
   on Flex Money; leave those documents alone.
 
