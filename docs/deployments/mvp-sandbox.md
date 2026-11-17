@@ -19,6 +19,11 @@ what it makes is in that README. Applied on 16 November 2026 in a
 subscription of its own, dibon-fin-sandbox, with the team lead alone to
 begin with (FS-1213).
 
+**The owner's own trial, for now** (his word, 17 November 2026): he is
+testing the build himself before the rest of the team is included. What
+is set here records that trial; it rewrites neither the MVP day's goals
+nor anyone's role or work, and adds nothing to the technology register.
+
 **Built on until production is in Kenya** (FS-1192): from 11 November
 the team builds the MVP here, while hosting in Kenya with Liquid is
 settled. Made-up data only still holds; a real customer's data waits for
@@ -126,13 +131,13 @@ FS-1046. What the sandbox sets; made-up data only, nothing secret here.
 | RAILS | Stand-in | A bank payout instruction; M-Pesa's sandbox for a repayment | FS-943 | The money workstream | Set |
 | — | Azure | South Africa North only; a budget per group, alerts at 50%, 80% and 100% | platform/azure-sandbox, in finance-code | The platform workstream | Set |
 | — | The cluster: kind | RKE2, at a pinned release, its CIS profile on; Cilium for the network | The technology register; platform-security SE-04, SE-05 | The architecture | Set, 17 November 2026 |
-| — | The cluster: ingress | Traefik, which this RKE2 release brings as its own; the technology register names none: to confirm | FS-1217 | The owner | To confirm |
+| — | The cluster: ingress | Traefik, which this RKE2 release brings as its own. The technology register names none, and this is not added to it for now (the owner, 17 November) | FS-1217 | The owner | Set here only |
 | — | The cluster: network | One virtual network and one subnet in `rg-mvp`; let in, the web port and the Kubernetes port on the server, and a sign-in to the machines, each only from the addresses the settings file lists; nothing else | FS-1217 | The owner | Set, 17 November 2026 |
 | — | The cluster: signing in to its machines | Through Entra, the platform workstream only. Azure wants a key at a machine's making: OpenTofu makes one, which stays in the state and is given to nobody | FS-1217 | The owner | Set, 17 November 2026 |
 | — | The cluster: the workers' way out | A public address each, everything inbound closed; a NAT gateway is the tidier answer, not yet priced | FS-1217 | The owner | Set, 17 November 2026 |
 | — | The cluster: hours | 08:00 to 18:00 Africa/Nairobi, Monday to Friday. Azure stops the machines at 18:00 every day; whoever needs them starts them, by one command | FS-1217 | The owner | Set, 17 November 2026 |
 | — | The cluster: the join secret | Made by OpenTofu and held in its state, in the storage that has no keys and takes an Entra sign-in only. Enough for made-up data; production keeps it in OpenBao | FS-1217; architecture README §6 | The owner | Set, 17 November 2026 |
-| — | The cluster: operating system | Ubuntu 24.04, a long-term release; the technology register names none: to confirm | FS-1217 | The owner | To confirm |
+| — | The cluster: operating system | Ubuntu 24.04, a long-term release. The technology register names none, and this is not added to it for now (the owner, 17 November) | FS-1217 | The owner | Set here only |
 | — | The cluster: code and state | platform/mvp-cluster in finance-code; its state in the sandbox's storage, beside the sandbox's own | FS-1208, FS-1217 | The owner | Set, 17 November 2026 |
 | — | Flux | Follows finance-code by a read-only key, which is the owner's to grant; after the cluster is up | FS-1217; the GitHub spec §6 | The owner | Later |
 
