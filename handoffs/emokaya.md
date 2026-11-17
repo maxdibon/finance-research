@@ -50,7 +50,7 @@ here.
 
 As at 16 November 2026. Main merged and pushed with FS-1194 to FS-1208.
 `origin` is still github.com/eric-mokaya/finance. The next ids are the
-one after FS-1212, and LQ-52. The break tests pass, all of them (FS-1199).
+one after FS-1214, and LQ-52 (the build session wrote FS-1213). The break tests pass, all of them (FS-1199).
 
 **For the build session** (it reads this first):
 

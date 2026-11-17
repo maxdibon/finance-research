@@ -6,8 +6,8 @@ status: draft
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-1212, FS-1211, FS-1190]
-last_reviewed: 2026-11-16
+review_ids: [FS-1212, FS-1211, FS-1190, FS-1214]
+last_reviewed: 2026-11-17
 ---
 
 # What an institution costs us a month, and the floor · 16 November 2026
@@ -166,7 +166,45 @@ KES 0.75 beyond: on July's count, about KES 1.4 million a month cold,
 1.6 million warm. If Flex Money hosts it itself, hosting leaves the
 fee, and the floor is the people: KES 154,000 to 386,000.
 
-## 7 · What would replace the assumptions
+## 7 · A lender with KES 5 million of capital
+
+Asked of a company like Roan Capital (FS-1214). At its own locked rates
+(FS-934), with the capital fully lent and nobody defaulting, so an upper
+bound:
+
+| Product | Paid out a month | Interest a month | Moved, in and out | 0.1% of it |
+|---|---|---|---|---|
+| Biashara, 30 days, 1% a day | KES 5.0 million | KES 1.5 million | KES 11.5 million | KES 11,500 |
+| Biashara, 14 days, 1% a day | KES 10.7 million | KES 1.5 million | KES 22.9 million | KES 22,900 |
+| Motor vehicle, 6 months, 15% a month | KES 0.8 million | KES 0.75 million | KES 2.4 million | KES 2,400 |
+
+**It does not fit as the model stands.** The share of money moved pays
+a fortieth of the pooled floor at best; the pooled floor is a third to
+two thirds of all such a lender earns; and until others join it the
+first lender is a pool of one, costing the dedicated figure. The one
+benchmark we hold, Musoni's listed price, is about KES 185,000 a month.
+
+**A lighter tier** brings the floor within reach: a pool of ten small
+lenders, a cold standby and half the memory each comes to about
+KES 190,000 to 210,000 a month for one, and about KES 130,000 to 150,000
+in pools serving twenty. It needs a design change: not every service
+running twice for the smallest institutions.
+
+**Where a lender begins to carry a floor,** if its platform may take a
+tenth of its gross interest (an assumption): at Roan Capital's rates,
+from about KES 7 to 13 million of capital for the light floor and
+KES 15 to 30 million for the pooled one; for a lender earning 4% a
+month, KES 50 million and KES 115 million. The share of money moved
+equals the pooled floor only at about KES 460 million moved a month.
+
+**Proposed:** Roan Capital priced as the first reference, at what it
+can bear, the gap counted openly as the reference's cost, with a
+written step-up as its capital grows (its investor funds, FS-1084);
+the light tier designed for the lenders after it; small lenders priced
+by tier, the share of money moved kept for institutions moving
+hundreds of millions a month.
+
+## 8 · What would replace the assumptions
 
 1. **Liquid's quote,** for these three shapes at both sites, with and
    without a year's commitment, and its price for managed detection.
