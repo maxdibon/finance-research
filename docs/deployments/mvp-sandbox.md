@@ -7,7 +7,7 @@ law: LR-17
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1037, FS-1045, FS-1046, FS-1074, FS-1079, FS-1093, FS-1115, FS-1192, FS-1208, FS-1213, FS-1217, FS-1218]
+review_ids: [FS-1037, FS-1045, FS-1046, FS-1074, FS-1079, FS-1093, FS-1115, FS-1192, FS-1208, FS-1213, FS-1217, FS-1218, FS-1219]
 last_reviewed: 2026-11-17
 ---
 
@@ -140,8 +140,12 @@ FS-1046. What the sandbox sets; made-up data only, nothing secret here.
 | — | The cluster: operating system | Ubuntu 24.04, a long-term release. The technology register names none, and this is not added to it for now (the owner, 17 November) | FS-1217 | The owner | Set here only |
 | — | The cluster: code and state | platform/mvp-cluster in finance-code; its state in the sandbox's storage, beside the sandbox's own | FS-1208, FS-1217 | The owner | Set, 17 November 2026 |
 | — | Flux | Release 2.10.0, kept by itself from platform/clusters/mvp in finance-code. It follows that folder on main, by a key that can read and nothing else: the private half made in the cluster and never out of it, the public half the owner's to add on GitHub | FS-1217; the GitHub spec §6 | The owner | Set, 17 November 2026: the owner added the key, and Flux reads the repository and has applied main |
-| — | Storage | On each machine's own disk, by Rancher's local-path-provisioner at a pinned release: the owner's choice for the trial, of that or Azure's disks. No cost and no credential; a rebuilt machine loses what its databases held, which made-up data rebuilt from code can bear. Its namespace alone is allowed a machine's own folders, which the cluster's CIS profile refuses everywhere else | FS-1218 | The owner | To deploy |
-| — | The databases | PostgreSQL 17 at a pinned image, through CloudNativePG at a pinned release: one each for Keycloak, Fineract and Odoo, in the `data` namespace, one copy of each; each password made in the cluster and kept there. **The trial's shape, not the instance's:** production's are five clusters by tier, each a primary and a synchronous standby, on disks that outlive a machine (FS-1036; [Roan Capital's production](roan-capital-production.md)). Nothing here is that design, or a size to price from | FS-1218; architecture instance, "Stores and namespaces" | The owner | To deploy |
+| — | Storage | On each machine's own disk, by Rancher's local-path-provisioner at a pinned release: the owner's choice for the trial, of that or Azure's disks. No cost and no credential; a rebuilt machine loses what its databases held, which made-up data rebuilt from code can bear. Its namespace alone is allowed a machine's own folders, which the cluster's CIS profile refuses everywhere else | FS-1218 | The owner | Set, 17 November 2026 |
+| — | The databases | PostgreSQL 17 at a pinned image, through CloudNativePG at a pinned release: one each for Keycloak, Fineract and Odoo, in the `data` namespace, one copy of each; each password made in the cluster and kept there. **The trial's shape, not the instance's:** production's are five clusters by tier, each a primary and a synchronous standby, on disks that outlive a machine (FS-1036; [Roan Capital's production](roan-capital-production.md)). Nothing here is that design, or a size to price from | FS-1218; architecture instance, "Stores and namespaces" | The owner | Set, 17 November 2026: three healthy, each answering with its own database and owner |
+| ACCESS | How it runs | Keycloak 26.8.2 through Keycloak's own operator, as the access specification has it, each pinned to its exact build; one copy, in `services`, on the `keycloak` database. **The trial's shape:** the specification's two copies or more are production's. The cluster's CIS profile refuses a pod that does not say it runs without root or new privileges; upstream says it for neither the operator nor Keycloak, so our files do | access-keycloak §2; FS-1219 | The owner | Designed, 17 November 2026: not yet on the cluster |
+| ACCESS | How it is reached | By HTTPS only, at one name: `access`, then the server's public address spelled out, answered by a public naming service (sslip.io); the name itself is in finance-code. The certificate is one the cluster's ingress signs itself, so a browser warns the first time. The owner's choice for the trial, of that or a name under his own domain with an issued certificate: it asks nothing of him, and is not fit to show the team or a customer. Only the addresses the settings file lists reach it (the cluster's network, above). From the ingress to Keycloak, inside the cluster, plain HTTP, which production encrypts too. Neither the naming service nor a self-signed certificate is added to the technology register | FS-1219 | The owner | Designed, 17 November 2026 |
+| ACCESS | Its database's password | Made in the cluster beside the database, in `data`; copied once to `services` by a job inside the cluster, which is handed that one secret and can read no other. Never in a repository or outside the cluster. The trial's stand-in for OpenBao | FS-1219; architecture README §6 | The owner | Designed, 17 November 2026 |
+| ACCESS | Its first administrator | A temporary one the operator makes at the first start, its password in the cluster only. The owner reads it himself, makes a named administrator and deletes the temporary one; Claude neither sees it nor signs in | FS-1219 | The owner | Designed, 17 November 2026 |
 
 ## 4 · Diagrams
 
@@ -231,6 +235,29 @@ them for the MVP's components, against the 9 to 12 estimated.
 *Flux, the same day: its seven controllers together take about 120 MB
 and a hundredth of a core at rest.*
 
+*With storage, the PostgreSQL operator and the three databases, each
+empty, the same day:*
+
+| Machine | Processor | Memory |
+|---|---|---|
+| The server | 0.201 of a core, 10% | 1,578 MB, 19% |
+| Worker 1 | 0.051 of a core, 2% | 853 MB, 10% |
+| Worker 2 | 0.055 of a core, 2% | 891 MB, 11% |
+
+| Layer | Memory | Processor |
+|---|---|---|
+| Each database, empty | About 41 MB | Under a hundredth of a core |
+| The three together | 124 MB | 0.020 of a core |
+| The PostgreSQL operator | 35 MB | 0.004 of a core |
+| Storage | 10 MB | 0.001 of a core |
+| Flux | 169 MB | 0.007 of a core |
+
+Each database's folder takes 63 MB on its machine's disk. In all the
+cluster now takes about 3.2 GB of its 24, and the workers have about
+13.8 GB left. **An empty database says little:** what a database takes
+with an institution's data in it is not measured here, and is not to be
+read from these figures.
+
 *Each component's use, once it runs here: to record, by component.*
 
 ## 11 · Exit: when the service ends
@@ -254,6 +281,8 @@ Nothing to return: `tofu destroy` removes everything.
 | 2026-11-17 | Flux installed, waiting for its key and for main on GitHub | FS-1217 |
 | 2026-11-17 | Flux following finance-code's main: what is merged there reaches the cluster | FS-1217 |
 | 2026-11-17 | Storage and the databases, in the settings (§3): the trial's shape, not the instance's | FS-1218 |
+| 2026-11-17 | Keycloak, in the settings (§3): how it runs and how it is reached, designed before its code | FS-1219 |
+| 2026-11-17 | Storage, the operator and the three databases deployed through Flux; what they use, empty (§10) | FS-1218 |
 
 ## Regulations cited
 

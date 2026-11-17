@@ -65,6 +65,16 @@ sessions message each other after every commit, and fast-forward first. The brea
   and the GitHub project files have moved there, under platform/. The
   lender rules and the transaction model stay in code/ here until that
   repository publishes them at a pinned version.
+- **Where the build stands** (FS-1213, FS-1217, FS-1218, FS-1219), as
+  at 17 November: the owner's own trial, before the team is included.
+  The sandbox is applied; the cluster runs in working hours; Flux
+  follows finance-code's `main`; the databases are healthy. Keycloak is
+  designed and coded, and reaches the cluster on his merge and push;
+  its staff realm comes after, then Fineract, Odoo and the rails
+  stand-in. Each is designed in docs/deployments/mvp-sandbox.md §3
+  first, and its measured use goes in §10. Nothing from the trial is
+  added to the technology register, and the MVP day's rows are left as
+  they are (his word, 17 November).
 - **The pricing session keeps** FS-1185, FS-1202, FS-1203 and everything
   on Flex Money; leave those documents alone.
 
