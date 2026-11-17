@@ -1,7 +1,7 @@
 # Dibon financial services — session handoff
 
     release: 2026.10.16 · minor
-    updated: 2026-11-11
+    updated: 2026-11-17
     the release is the documentation's, moved by each release (FS-842);
     this file has no version of its own
     purpose: hand this repository to a session that knows nothing about it;
@@ -37,9 +37,10 @@ role (ways-of-working §1); a customer's or partner's people never are.
 editions built from Markdown), a module file per product and shared
 service, registers, the delivery plan, the architecture, build
 specifications, user journeys, the handbook, service management, and the
-checks that keep all of them true. The software is built elsewhere; the
-first of its code waits in `code/`: the lender rules, the transaction
-model, the Azure sandbox. **Building has started** (FS-1192): the team
+checks that keep all of them true. The software is built elsewhere, in
+the code's repository, `finance-code` (FS-1208), which holds the Azure
+sandbox; the lender rules and the transaction model wait in `code/`
+here, where the checks read them. **Building has started** (FS-1192): the team
 builds the MVP on public Azure, made-up data only, while hosting in Kenya
 with Liquid is settled; production and real data stay in Kenya.
 
@@ -387,7 +388,7 @@ register row.
 ## Traps that have cost real time
 
 **Read [the traps](docs/service-management/traps.md) before your first
-edit** (FS-1053): 43 things that have cost a session real time, each
+edit** (FS-1053): 46 things that have cost a session real time, each
 with what to do instead. `dibon session start` hands them over with this
 page. When something costs you time, add it there, in the same pass.
 

@@ -11,8 +11,8 @@ depends_on: [access-keycloak]
 used_by: []
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-750, FS-805, FS-846, FS-886, FS-894, FS-895, FS-896, FS-897, FS-901, FS-902, FS-904, FS-905, FS-953, FS-954, FS-1056, FS-1058, FS-1054]
-last_reviewed: 2026-10-30
+review_ids: [FS-750, FS-805, FS-846, FS-886, FS-894, FS-895, FS-896, FS-897, FS-901, FS-902, FS-904, FS-905, FS-953, FS-954, FS-1056, FS-1058, FS-1054, FS-1208]
+last_reviewed: 2026-11-17
 ---
 
 # GitHub — code, reviews, planning and pipelines — component specification
@@ -255,14 +255,24 @@ continuity, suppliers):
 
 - **Documents:** this repository, `finance`, with the law texts it was
   read from (FS-901).
-- **Code:** one repository per service that deploys on its own (the
-  lending service, the approval engine, the lender rules, rails, messaging,
-  reconciliation, identity), so each versions and releases on its own;
-  shared libraries in their own; the shared workflows in `ci`.
+- **Code:** one repository for all the code for now, `finance-code`
+  (FS-1208, the owner's word, 17 November 2026): a team of about ten,
+  still learning, changes a shared contract in one pull request and
+  keeps one pipeline. A service moves to a repository of its own when it
+  earns one: a release rhythm of its own, tighter access (rails, which
+  will hold a bank's credentials), or an outside reviewer who should see
+  only it. The candidates are the lending service, the approval engine,
+  the lender rules, rails, messaging, reconciliation and identity; each
+  then versions and releases on its own, shared libraries in their own,
+  the shared workflows in `ci`.
 - **Manifests:** `platform`, a folder per institution and stage, which
-  Flux follows.
+  Flux follows. Until there is something to deploy it is not created,
+  and the sandbox's own set-up sits in `finance-code`.
+- **Where they are held:** under the owner's account, private, until the
+  organisation exists (§4.1; §18, 1).
 - **Versions:** this repository's releases are dated (rules, Dibon 12);
-  a service's are semantic, a tag `vX.Y.Z` on main; release tags only by
+  a service's are semantic, a tag `vX.Y.Z` on main (while services share
+  a repository, the tag names its service first: proposed); release tags only by
   the team lead and deputy, after the change advisory board (FS-904);
   each published as a GitHub release with its notes.
 - **Promotion, never rebuilding:** the same signed image, by digest,
@@ -422,7 +432,8 @@ our evidence (§14):
 4. The team's chat tool, for notifications (FS-759).
 5. The git server for the mirror at Dibon central: plain git over SSH
    proposed, or Gitea.
-6. One repository per service, or one for all the code: the engineering
-   lead's call before the first code moves (§6).
+6. Settled (FS-1208): one repository for all the code for now (§6).
+   What remains is when the first service moves to a repository of its
+   own: the engineering lead's call, on the grounds §6 gives.
 7. Signed commits, and who signs Claude's (FS-905).
 8. Where the reader is served, behind sign-in (§6).

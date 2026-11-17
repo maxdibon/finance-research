@@ -6,8 +6,8 @@ status: living
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-1053, FS-1118, FS-1122, FS-1151]
-last_reviewed: 2026-11-09
+review_ids: [FS-1053, FS-1118, FS-1122, FS-1151, FS-1213, FS-1217]
+last_reviewed: 2026-11-17
 ---
 
 # Traps
@@ -152,3 +152,18 @@ two: the trap, then what to do.
   fast-forward to the other session's commit before writing the next row;
   never merge a branch built on history that has since been rewritten
   (FS-1151).
+- **OpenTofu's provider cache fails the markup check:** `tofu init` puts a
+  `.terraform` folder beside the code; git ignores it, and the checks
+  still read the provider's own changelogs there, each over 200 KB. Set
+  `TF_DATA_DIR` to a folder outside the repository before `tofu init`
+  (FS-1213).
+- **The Azure CLI remembers an account whose sign-in has expired:** it
+  still shows the subscription, and every real call then fails. A
+  sign-in in the browser does not renew it; the person runs `az login`
+  themselves. It also keeps a subscription's old name until
+  `az account list --refresh` (FS-1213).
+- **An apply cut by a dropped connection leaves things in Azure that
+  OpenTofu has no record of:** the request arrived, its answer did not.
+  Before applying again, compare `az resource list` for the group with
+  `tofu state list`, bring each stray in with `tofu import`, and read the
+  plan: it should then show only what is truly missing (FS-1217).

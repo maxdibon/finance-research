@@ -50,7 +50,8 @@ here.
 
 As at 16 November 2026. Main merged and pushed with FS-1194 to FS-1208.
 `origin` is still github.com/eric-mokaya/finance. The next ids are the
-one after FS-1208, and LQ-51. The break tests pass, all of them (FS-1199).
+one after FS-1216, and LQ-52 (the build session wrote FS-1213). The two
+sessions message each other after every commit, and fast-forward first. The break tests pass, all of them (FS-1199).
 
 **For the build session** (it reads this first):
 
@@ -59,15 +60,18 @@ one after FS-1208, and LQ-51. The break tests pass, all of them (FS-1199).
   they stand, eight to adapt. Each rule names what enforces it. Its steps
   2 to 5 (an ordering of laws, the access and notification rules, a
   standards registry, the apps' framework, FS-1059) wait on his word.
-- **Where the code lives is not settled** (FS-1208): proposed, a
-  repository of its own, one for all the code, as the GitHub spec designs;
-  he creates it. Until he says, code stays in code/.
+- **Where the code lives** (FS-1208, the build session's): one
+  repository for all the code for now, finance-code; the Azure sandbox
+  and the GitHub project files have moved there, under platform/. The
+  lender rules and the transaction model stay in code/ here until that
+  repository publishes them at a pinned version.
 - **The pricing session keeps** FS-1185, FS-1202, FS-1203 and everything
   on Flex Money; leave those documents alone.
 
 **For the pricing session:**
 
-- **Flex Money, meeting its senior management on Tuesday 17 November**
+- **Flex Money, meeting its senior management on Wednesday 18 November**
+  (moved from the 17th, FS-1209)
   (FS-1200, FS-1201, FS-1205): the review is clients/flexmoney/review.md,
   outside git. Before the meeting: our copy of the NDA lacks its
   signature; two months of its real files are held on the NDA alone; the
@@ -83,7 +87,12 @@ one after FS-1208, and LQ-51. The break tests pass, all of them (FS-1199).
   defined is about 45% of those fees; 0.01% about 4.5%; Claude's model, a
   platform fee and a banded price per remittance, about KES 1.65 million
   a month. **Waiting on his word:** which reading of "money moved" he
-  meant, and which model goes to the meeting. To confirm with Flex Money:
+  meant, and which model goes to the meeting. The KES 250,000 platform
+  fee in Claude's model is a round figure, not worked from cost
+  (FS-1211); the cost-based floor is in
+  docs/reviews/cost-and-floor-2026-11-16.md (FS-1212), with pooling
+  proposed. Treasury for Flex Money: a proposal waits on his word
+  (FS-1210). To confirm with Flex Money:
   that the statements' charge column is its own fee, and each
   statement's currency.
 - **Legal questions raised:** LQ-47 (an AI assistant and a customer's

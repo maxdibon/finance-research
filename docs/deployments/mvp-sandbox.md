@@ -7,14 +7,17 @@ law: LR-17
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1037, FS-1045, FS-1046, FS-1074, FS-1079, FS-1093, FS-1115, FS-1192]
-last_reviewed: 2026-11-11
+review_ids: [FS-1037, FS-1045, FS-1046, FS-1074, FS-1079, FS-1093, FS-1115, FS-1192, FS-1208, FS-1213, FS-1217]
+last_reviewed: 2026-11-17
 ---
 
 # The MVP sandbox
 
 Where the team builds the MVP (FS-929, FS-932; the MVP day). Its code is
-code/platform/azure-sandbox; what it makes is in that README.
+platform/azure-sandbox in the code's repository, finance-code (FS-1208);
+what it makes is in that README. Applied on 16 November 2026 in a
+subscription of its own, dibon-fin-sandbox, with the team lead alone to
+begin with (FS-1213).
 
 **Built on until production is in Kenya** (FS-1192): from 11 November
 the team builds the MVP here, while hosting in Kenya with Liquid is
@@ -121,7 +124,17 @@ FS-1046. What the sandbox sets; made-up data only, nothing secret here.
 | ACCESS | Staff realm | Roan Capital's eight positions as roles; two-factor sign-in | FS-942; access-keycloak §5 | The core workstream | Set |
 | ODOO | Edition and apps | Enterprise, through the partner account: CRM, Sign, Helpdesk, Employees | FS-945, FS-946 | The back-office workstream | Set |
 | RAILS | Stand-in | A bank payout instruction; M-Pesa's sandbox for a repayment | FS-943 | The money workstream | Set |
-| — | Azure | South Africa North only; a budget per group, alerts at 50%, 80% and 100% | code/platform/azure-sandbox | The platform workstream | Set |
+| — | Azure | South Africa North only; a budget per group, alerts at 50%, 80% and 100% | platform/azure-sandbox, in finance-code | The platform workstream | Set |
+| — | The cluster: kind | RKE2, at a pinned release, its CIS profile on; Cilium for the network | The technology register; platform-security SE-04, SE-05 | The architecture | Set, 17 November 2026 |
+| — | The cluster: ingress | Traefik, which this RKE2 release brings as its own; the technology register names none: to confirm | FS-1217 | The owner | To confirm |
+| — | The cluster: network | One virtual network and one subnet in `rg-mvp`; let in, the web port and the Kubernetes port on the server, and a sign-in to the machines, each only from the addresses the settings file lists; nothing else | FS-1217 | The owner | Set, 17 November 2026 |
+| — | The cluster: signing in to its machines | Through Entra, the platform workstream only. Azure wants a key at a machine's making: OpenTofu makes one, which stays in the state and is given to nobody | FS-1217 | The owner | Set, 17 November 2026 |
+| — | The cluster: the workers' way out | A public address each, everything inbound closed; a NAT gateway is the tidier answer, not yet priced | FS-1217 | The owner | Set, 17 November 2026 |
+| — | The cluster: hours | 08:00 to 18:00 Africa/Nairobi, Monday to Friday. Azure stops the machines at 18:00 every day; whoever needs them starts them, by one command | FS-1217 | The owner | Set, 17 November 2026 |
+| — | The cluster: the join secret | Made by OpenTofu and held in its state, in the storage that has no keys and takes an Entra sign-in only. Enough for made-up data; production keeps it in OpenBao | FS-1217; architecture README §6 | The owner | Set, 17 November 2026 |
+| — | The cluster: operating system | Ubuntu 24.04, a long-term release; the technology register names none: to confirm | FS-1217 | The owner | To confirm |
+| — | The cluster: code and state | platform/mvp-cluster in finance-code; its state in the sandbox's storage, beside the sandbox's own | FS-1208, FS-1217 | The owner | Set, 17 November 2026 |
+| — | Flux | Follows finance-code by a read-only key, which is the owner's to grant; after the cluster is up | FS-1217; the GitHub spec §6 | The owner | Later |
 
 ## 4 · Diagrams
 
@@ -152,7 +165,8 @@ walk-through, with Keycloak and Odoo beside.
 
 Every member reads every group; each changes their own; the platform
 workstream changes the MVP environment (the sandbox README). Sign-in
-through Entra; Claude never signs in for anyone.
+through Entra, to Azure and to the cluster's machines alike (§3); Claude
+never signs in for anyone.
 
 ## 8 · Data
 
@@ -163,12 +177,51 @@ privacy, "In Kenya"). Nothing in the privacy register applies.
 
 | Licence or supplier | What for | Count or terms | Whose | Status |
 |---|---|---|---|---|
-| Azure | The sandbox | A budget per group, alerting at 50%, 80% and 100% | Dibon's subscription (FS-938) | To set up |
+| Azure | The sandbox | A budget per group, alerting at 50%, 80% and 100% | A subscription of its own, dibon-fin-sandbox, under the team lead's account for now (FS-938, FS-1213) | Set up, 16 November 2026 |
 | Odoo Enterprise | Sign, Helpdesk, Employees in the walk-through | Through the partner account | Dibon's | Before the day |
 
 ## 10 · Size
 
-One small cluster, sized for the day; each group's budget caps it.
+One small cluster in `rg-mvp` (FS-1217, the owner's word, 17 November
+2026): RKE2, as the technology register has it, on one server and two
+workers.
+
+| | |
+|---|---|
+| Machines | Three: one server, two workers |
+| Each | 2 cores and 8 GB of memory (Azure's B2as_v2), with a 64 GB standard SSD |
+| In all | 6 cores, 24 GB |
+| Public addresses | Three, one a machine: the server's carries the web and Kubernetes ports; the workers' are their way out only (§3) |
+| Hours | 08:00 to 18:00 Africa/Nairobi, Monday to Friday; shut down outside them (§3) |
+| Cost | About 96 US dollars a month at ten hours a day, twenty-two days a month, of the 200 agreed for the group; always on it would be about 246 |
+| Prices | Microsoft's public list for South Africa North, pay as you go, read on 17 November 2026 |
+| Before any machine | A quota request: the subscription starts with no allowance for the sizes offered to it in the region. Made on 17 November, for ten cores; the cluster takes six |
+
+**What it must carry** is an estimate, not a measurement: 9 to 12 GB of
+memory for one copy each of Fineract, Keycloak, Odoo, their databases,
+the rails stand-in, Flux and RKE2 itself. Not in the cost: data sent
+out, and how the workers reach the internet.
+
+**Measured use** is recorded here, memory and processor: it replaces
+the estimate of an instance's size that the cost review rests on (the
+architecture review's A7).
+
+*At rest, 17 November 2026: the cluster alone, a few minutes after its
+first start, nothing of the MVP's yet running on it.*
+
+| Machine | Processor | Memory |
+|---|---|---|
+| The server | 0.145 of a core, 7% of its two | 1,458 MB, 18% of its 8 GB |
+| Worker 1 | 0.023 of a core, 1% | 634 MB, 7% |
+| Worker 2 | 0.020 of a core, 1% | 646 MB, 8% |
+
+The largest parts: Kubernetes' own interface on the server, 513 MB;
+Cilium, about 160 MB on each machine; the cluster's own store, 79 MB.
+The server's disk holds 5.9 GB of its 61. So the cluster itself takes
+about 2.7 GB of the 24, and the two workers have about 14 GB between
+them for the MVP's components, against the 9 to 12 estimated.
+
+*Each component's use, once it runs here: to record, by component.*
 
 ## 11 · Exit: when the service ends
 
@@ -182,6 +235,11 @@ Nothing to return: `tofu destroy` removes everything.
 | 2026-10-28 | How the components interact, in two diagrams (§2) | FS-1045 |
 | 2026-10-28 | Its settings (§3) | FS-1046 |
 | 2026-11-11 | Built on from 11 November, until production is in Kenya | FS-1192 |
+| 2026-11-16 | Applied, in a subscription of its own; its state moved into its own storage the next day | FS-1213 |
+| 2026-11-17 | Its code moved to the code's repository, finance-code | FS-1208 |
+| 2026-11-17 | The cluster's size and cost (§10) | FS-1217 |
+| 2026-11-17 | The cluster's design, in its settings (§3): network, sign-in, hours, the join secret | FS-1217 |
+| 2026-11-17 | The cluster built: three machines, all joined; what it uses at rest (§10) | FS-1217 |
 
 ## Regulations cited
 
