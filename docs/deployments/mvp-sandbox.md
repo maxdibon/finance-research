@@ -7,7 +7,7 @@ law: LR-17
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1037, FS-1045, FS-1046, FS-1074, FS-1079, FS-1093, FS-1115, FS-1192, FS-1208, FS-1213]
+review_ids: [FS-1037, FS-1045, FS-1046, FS-1074, FS-1079, FS-1093, FS-1115, FS-1192, FS-1208, FS-1213, FS-1217]
 last_reviewed: 2026-11-17
 ---
 
@@ -166,12 +166,34 @@ privacy, "In Kenya"). Nothing in the privacy register applies.
 
 | Licence or supplier | What for | Count or terms | Whose | Status |
 |---|---|---|---|---|
-| Azure | The sandbox | A budget per group, alerting at 50%, 80% and 100% | Dibon's subscription (FS-938) | To set up |
+| Azure | The sandbox | A budget per group, alerting at 50%, 80% and 100% | A subscription of its own, dibon-fin-sandbox, under the team lead's account for now (FS-938, FS-1213) | Set up, 16 November 2026 |
 | Odoo Enterprise | Sign, Helpdesk, Employees in the walk-through | Through the partner account | Dibon's | Before the day |
 
 ## 10 · Size
 
-One small cluster, sized for the day; each group's budget caps it.
+One small cluster in `rg-mvp` (FS-1217, the owner's word, 17 November
+2026): RKE2, as the technology register has it, on one server and two
+workers.
+
+| | |
+|---|---|
+| Machines | Three: one server, two workers |
+| Each | 2 cores and 8 GB of memory (Azure's B2as_v2), with a 64 GB standard SSD |
+| In all | 6 cores, 24 GB |
+| Public addresses | One |
+| Hours | Working hours only; shut down outside them. Which hours, and what stops and starts it: to settle with the cluster's design |
+| Cost | About 89 US dollars a month at ten hours a day, twenty-two days a month, of the 200 agreed for the group; always on it would be about 239 |
+| Prices | Microsoft's public list for South Africa North, pay as you go, read on 17 November 2026 |
+| Before any machine | A quota request: the subscription starts with no allowance for the sizes offered to it in the region |
+
+**What it must carry** is an estimate, not a measurement: 9 to 12 GB of
+memory for one copy each of Fineract, Keycloak, Odoo, their databases,
+the rails stand-in, Flux and RKE2 itself. Not in the cost: data sent
+out, and how the workers reach the internet.
+
+**Measured use,** once the cluster runs, is recorded here, memory and
+processor by component: it replaces the estimate of an instance's size
+that the cost review rests on (the architecture review's A7).
 
 ## 11 · Exit: when the service ends
 
@@ -185,6 +207,9 @@ Nothing to return: `tofu destroy` removes everything.
 | 2026-10-28 | How the components interact, in two diagrams (§2) | FS-1045 |
 | 2026-10-28 | Its settings (§3) | FS-1046 |
 | 2026-11-11 | Built on from 11 November, until production is in Kenya | FS-1192 |
+| 2026-11-16 | Applied, in a subscription of its own; its state moved into its own storage the next day | FS-1213 |
+| 2026-11-17 | Its code moved to the code's repository, finance-code | FS-1208 |
+| 2026-11-17 | The cluster's size and cost (§10) | FS-1217 |
 
 ## Regulations cited
 
