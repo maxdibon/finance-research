@@ -125,6 +125,15 @@ FS-1046. What the sandbox sets; made-up data only, nothing secret here.
 | ODOO | Edition and apps | Enterprise, through the partner account: CRM, Sign, Helpdesk, Employees | FS-945, FS-946 | The back-office workstream | Set |
 | RAILS | Stand-in | A bank payout instruction; M-Pesa's sandbox for a repayment | FS-943 | The money workstream | Set |
 | — | Azure | South Africa North only; a budget per group, alerts at 50%, 80% and 100% | platform/azure-sandbox, in finance-code | The platform workstream | Set |
+| — | The cluster: kind | RKE2, at a pinned release, its CIS profile on; Cilium for the network | The technology register; platform-security SE-04, SE-05 | The architecture | To build |
+| — | The cluster: network | One virtual network and one subnet in `rg-mvp`; let in, the web port and the Kubernetes port on the server, and a sign-in to the machines, each only from the addresses the settings file lists; nothing else | FS-1217 | The owner | To build |
+| — | The cluster: signing in to its machines | Through Entra, the platform workstream only. Azure wants a key at a machine's making: OpenTofu makes one, which stays in the state and is given to nobody | FS-1217 | The owner | To build |
+| — | The cluster: the workers' way out | A public address each, everything inbound closed; a NAT gateway is the tidier answer, not yet priced | FS-1217 | The owner | To build |
+| — | The cluster: hours | 08:00 to 18:00 Africa/Nairobi, Monday to Friday. Azure stops the machines at 18:00 every day; whoever needs them starts them, by one command | FS-1217 | The owner | To build |
+| — | The cluster: the join secret | Made by OpenTofu and held in its state, in the storage that has no keys and takes an Entra sign-in only. Enough for made-up data; production keeps it in OpenBao | FS-1217; architecture README §6 | The owner | To build |
+| — | The cluster: operating system | Ubuntu 24.04, a long-term release; the technology register names none: to confirm | FS-1217 | The owner | To confirm |
+| — | The cluster: code and state | platform/mvp-cluster in finance-code; its state in the sandbox's storage, beside the sandbox's own | FS-1208, FS-1217 | The owner | To build |
+| — | Flux | Follows finance-code by a read-only key, which is the owner's to grant; after the cluster is up | FS-1217; the GitHub spec §6 | The owner | Later |
 
 ## 4 · Diagrams
 
@@ -155,7 +164,8 @@ walk-through, with Keycloak and Odoo beside.
 
 Every member reads every group; each changes their own; the platform
 workstream changes the MVP environment (the sandbox README). Sign-in
-through Entra; Claude never signs in for anyone.
+through Entra, to Azure and to the cluster's machines alike (§3); Claude
+never signs in for anyone.
 
 ## 8 · Data
 
@@ -180,9 +190,9 @@ workers.
 | Machines | Three: one server, two workers |
 | Each | 2 cores and 8 GB of memory (Azure's B2as_v2), with a 64 GB standard SSD |
 | In all | 6 cores, 24 GB |
-| Public addresses | One |
-| Hours | Working hours only; shut down outside them. Which hours, and what stops and starts it: to settle with the cluster's design |
-| Cost | About 89 US dollars a month at ten hours a day, twenty-two days a month, of the 200 agreed for the group; always on it would be about 239 |
+| Public addresses | Three, one a machine: the server's carries the web and Kubernetes ports; the workers' are their way out only (§3) |
+| Hours | 08:00 to 18:00 Africa/Nairobi, Monday to Friday; shut down outside them (§3) |
+| Cost | About 96 US dollars a month at ten hours a day, twenty-two days a month, of the 200 agreed for the group; always on it would be about 246 |
 | Prices | Microsoft's public list for South Africa North, pay as you go, read on 17 November 2026 |
 | Before any machine | A quota request: the subscription starts with no allowance for the sizes offered to it in the region |
 
@@ -210,6 +220,7 @@ Nothing to return: `tofu destroy` removes everything.
 | 2026-11-16 | Applied, in a subscription of its own; its state moved into its own storage the next day | FS-1213 |
 | 2026-11-17 | Its code moved to the code's repository, finance-code | FS-1208 |
 | 2026-11-17 | The cluster's size and cost (§10) | FS-1217 |
+| 2026-11-17 | The cluster's design, in its settings (§3): network, sign-in, hours, the join secret | FS-1217 |
 
 ## Regulations cited
 
