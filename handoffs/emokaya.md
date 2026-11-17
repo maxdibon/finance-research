@@ -71,7 +71,11 @@ sessions message each other after every commit, and fast-forward first. The brea
   follows finance-code's `main`; the databases are healthy. Keycloak
   runs, reached by HTTPS at a free name with the ingress's own
   certificate; its first administrator is his to read and replace. Its
-  staff realm comes next, then Fineract, Odoo and the rails stand-in. Each is designed in docs/deployments/mvp-sandbox.md §3
+  staff realm is merged and pushed but not yet on the cluster: the
+  machines stopped at 18:00 just before, so Flux applies it at their
+  next start, and it is to check then (the import's job finished, the
+  realm answering, a made-up account asked for its second factor).
+  Then Fineract, Odoo and the rails stand-in. Each is designed in docs/deployments/mvp-sandbox.md §3
   first, and its measured use goes in §10. Nothing from the trial is
   added to the technology register, and the MVP day's rows are left as
   they are (his word, 17 November).
