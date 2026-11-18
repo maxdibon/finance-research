@@ -227,8 +227,9 @@ in `docs/decisions.md` saying what it cost, and the standing rules are in
   (FS-579, FS-628); specs on the template, closing with tests and open
   questions (FS-627); questions for counsel live in
   `docs/governance/legal-questions.md`, cited by LQ id (FS-744).
-- **The portfolio's version is what a reader holds:** v1.0, v1.1 and v1.2
-  (22 October, FS-909) have gone out; the next edit starts v1.3 as a draft
+- **The portfolio's version is what a reader holds:** v1.0, v1.1, v1.2
+  (22 October, FS-909) and v1.3 (issued 18 November, FS-1223, with Kapu
+  Treasury the tenth product) have gone out; the next edit starts v1.4 as a draft
   in `design/portfolio-pdf/document.json` (FS-595). The drafts of early
   October once built as v1.2 to v1.5 are v1.1.1 to v1.1.4 in build/.
 - **Platform:** GitHub, the Team plan now, Enterprise Cloud when single
