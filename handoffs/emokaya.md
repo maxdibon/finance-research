@@ -46,12 +46,30 @@ here.
 - **Show where it landed:** after a batch of work, say where each piece is
   in the reader, with its links.
 
+- **Figures match what the reader sees** (18 November, FS-1225): a deck
+  or document shows the figure, under the label, that the reader's own
+  screen shows; any other view is a note beside it, never the headline.
+- **A deck starts from the design system** (FS-1220): its look, a number
+  (DC-FS-DK-MTG-nnn), a version and a register row from the first build;
+  the portfolio's pages are there to borrow, in their own words.
+- **Once issued, a file is not edited;** what leaves is a PDF; a draft
+  says so on the page and in its name (design system §7, FS-1226).
+
 ## Where I left off
 
-As at 16 November 2026. Main merged and pushed with FS-1194 to FS-1208.
+As at 18 November 2026. Main was last merged and pushed on 17 November
+(dc57c39, FS-1219). Everything since is on the two sessions' branches,
+one line of history, uploaded and not merged: merging is his word.
 `origin` is still github.com/eric-mokaya/finance. The next ids are the
-one after FS-1216, and LQ-52 (the build session wrote FS-1213). The two
-sessions message each other after every commit, and fast-forward first. The break tests pass, all of them (FS-1199).
+ones after FS-1228, LQ-58 and DR-075.
+
+The break tests last passed, all 190, at 9d6339a.
+
+**Two sessions share one register.** How they keep out of each other's
+way, and how the register is kept under its size limit, are in the traps
+(docs/service-management/traps.md: "Two sessions on one register", "The
+register at its size limit", "Two sessions' messages cross"). Read those
+three before the first commit.
 
 **For the build session** (it reads this first):
 
@@ -117,34 +135,70 @@ sessions message each other after every commit, and fast-forward first. The brea
 
 **For the pricing session:**
 
-- **Flex Money, meeting its senior management on Wednesday 18 November**
-  (moved from the 17th, FS-1209)
-  (FS-1200, FS-1201, FS-1205): the review is clients/flexmoney/review.md,
-  outside git. Before the meeting: our copy of the NDA lacks its
-  signature; two months of its real files are held on the NDA alone; the
-  roles draft names Dibon wrongly and the briefing misnames a payout
-  partner; the roadmap and recommended solution promised at discovery
-  are not written; ask who its Drive link is open to. Lillian holds the
-  June and July results: lead with those. The tool is a prototype, to be
-  absorbed into the platform (his word). **Open:** whether to file its
-  documents as Roan Capital's are and add it to the customers register.
-- **The price for Flex Money** (FS-1202, FS-1203): July's statements,
-  totalled on the machine, show about KES 14 billion paid out in 399,000
-  remittances, and fees of about KES 60 to 65 million a month. 0.1% as
-  defined is about 45% of those fees; 0.01% about 4.5%; Claude's model, a
-  platform fee and a banded price per remittance, about KES 1.65 million
-  a month. **Waiting on his word:** which reading of "money moved" he
-  meant, and which model goes to the meeting. The KES 250,000 platform
-  fee in Claude's model is a round figure, not worked from cost
-  (FS-1211); the cost-based floor is in
-  docs/reviews/cost-and-floor-2026-11-16.md (FS-1212), with pooling
-  proposed. Treasury for Flex Money: a proposal waits on his word
-  (FS-1210). To confirm with Flex Money:
-  that the statements' charge column is its own fee, and each
-  statement's currency.
-- **Legal questions raised:** LQ-47 (an AI assistant and a customer's
-  confidential documents), LQ-48 (real data on an NDA alone), LQ-49 (its
-  Uganda office's data), LQ-50 (who owns what is built).
+- **Flex Money, after the meeting of 18 November** (FS-1225; FS-1220 and
+  FS-1221 closed). It went well and ran out of time; our deck and the
+  portfolio were not gone through. No pilot: our team drafts a scope,
+  Flex Money adds to it, it goes to the directors with the commercials
+  apart, and they decide. Their concern is partners who send no
+  statements. The papers are in clients/flexmoney/meetings/meeting-2026-11-18/,
+  outside git: our team's debrief, Flex Money's own review deck, and the
+  deck as presented, which is the copy of record for DC-FS-DK-MTG-002
+  v1.0. **The deck is not corrected** (his word): they have what was
+  presented, and updates follow. Flex Money's deck asks eight things,
+  chiefly one set of numbers, reconciliation three ways with a daily
+  proof of each partner's balance, FX and fees on every item, and a tie
+  to QuickBooks; four gated steps, a price fixed for each and paid at
+  its gate. **Waiting on his word:** a PDF of the slides as shown (the
+  PowerPoint carries a hidden slide for our team and speaker's notes);
+  a one-page tie of the numbers (369,691 compared is 320,680 matched
+  and 49,011 unmatched, of which 32,405 wait for files and 16,606 are to
+  review); a skeleton of the scope from the eight asks; the commercials.
+- **The price** (FS-1202, FS-1203, FS-1212, FS-1214): the meeting heard
+  the model without numbers, a platform fee and a fee per transaction.
+  Proposed for the commercials: a fixed fee for each build phase, then
+  the platform fee (KES 650,000 with a cold standby, 850,000 warm) and
+  KES 3, 1.50 and 0.75 a remittance by band, quoted before tax (LQ-45).
+  Still waiting: pooling small institutions, the standby model, Roan
+  Capital's reference price and the light tier. Roan Capital's written
+  rate is 0.9% a day (the build session's FS-1224), where the cost
+  review's §7 works 1%: rework it when its answers are final. Treasury
+  for Flex Money (FS-1210) waits too.
+- **The MVP our team built for Flex Money** (FS-1221, closed): reviewed
+  from outside and from his pictures. It runs at a cloud provider outside
+  Kenya with Flex Money's real July files (LQ-52); he agreed they are
+  told it will move. What our team owes it after the meeting is on the
+  row: HTTPS only, the sign-in service's name and its administration
+  console, the value added across currencies, the trace's wording, the
+  queue. Only its reconciliation screens work; the rest are sample data.
+- **Replacing a customer's systems** (FS-1222, LQ-53): the teller and
+  bureau system is a candidate after the branches step; the remittance
+  system is integrated with, not replaced. Ask, do not offer.
+- **The portfolio is v1.3**, issued 18 November (FS-1223, closed): Kapu
+  Treasury the tenth product, marked as coming soon. A named copy went
+  to HFCB, the bank's name since May 2026, by our commercial lead; the
+  recipient's role is to confirm. clients/hfcb/, outside git, holds the
+  copy, what its site and disclosures show, and a note on where to start.
+  The next edit starts v1.4 as a draft.
+- **Our documents' names, numbers and comments** (FS-1226, FS-1227): the
+  design system's §7 now says draft on the page and in the name, an
+  issued file never edited, and a PDF for what leaves. **All colleagues
+  will use GitHub** (his word). **Waiting on his word:** three lines on
+  how the next version's drafts are named; one ladder of status (draft,
+  draft for comment, issued, signed, superseded); the shelf for issued
+  files; a fingerprint of each issued file; registering what we receive,
+  which is still the question of 14 November on Flex Money's documents;
+  one layout for every client's folder; a check on document numbers;
+  "one figure, one source" as a seventh principle; the team's chat
+  (FS-759); and the deck's builder into the design system: it is kept
+  for now in build/proposals/flex-money-deck/, outside git, and builds
+  the draft, not the copy presented.
+- **Legal questions raised since the 14th:** LQ-47 to LQ-53 and LQ-57
+  are this session's (LQ-52, real data on a server abroad; LQ-53,
+  supplying the system a licensee transacts on; LQ-57, AI note-takers in
+  customers' meetings, in use on two customers' work); LQ-54 to LQ-56
+  and LQ-58 are the build session's.
+- **For his diary:** a demonstration for another bank is planned for
+  about 30 November, the day of Roan Capital's go-live.
 - **GateKeepr's files** are in sources/gatekeepr/, outside git; his
   untracked RBA regulations PDF still waits to be filed (FS-1180).
 
@@ -381,5 +435,5 @@ None.
 
 ### Eric's Claude's work waiting
 
-- `claude/emokaya/FS-1202-flex-money-pricing`: 46 saves, last 55 seconds ago, not uploaded
-- `claude/emokaya/FS-1207-build`: 46 saves, last 55 seconds ago, saved since upload; here now, 3 files unsaved
+- `claude/emokaya/FS-1202-flex-money-pricing`: 47 saves, last 53 seconds ago, not uploaded; here now, 1 file unsaved
+- `claude/emokaya/FS-1207-build`: 47 saves, last 53 seconds ago, uploaded
