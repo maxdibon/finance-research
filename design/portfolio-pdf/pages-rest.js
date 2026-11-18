@@ -1,4 +1,4 @@
-// Generates portfolio pages 6 and 8–21 in the page-7 template (FS-293).
+// Generates portfolio pages 6 and 8–22 in the page-7 template (FS-293).
 // build.js inserts the output into pages.html. Every word comes from
 // docs/marketing/portfolio.md (FS-352); this file holds the layout, the
 // icons, the illustrative screens, and the diagrams from figures.js.
@@ -234,22 +234,38 @@ const CORE_FIG = `<figure class="dg-fig"><svg class="dg" viewBox="0 0 640 196" r
 <line class="ctl" x1="243" y1="152" x2="168" y2="152" marker-end="url(#kc-c)"/>
 </svg><figcaption>The green line never touches the core: the money stays in your accounts, and Kapu Core is the ledger that records it.</figcaption></figure>`;
 
+// Kapu Treasury: books and rulebooks feed one core; positions, forecasts and
+// limits come out. No money line: the money stays in its owner's accounts.
+// The core is outlined dashed, as the hub's "coming soon" boxes are.
+const TREASURY_FIG = `<figure class="dg-fig"><svg class="dg" viewBox="0 0 640 190" role="img" aria-label="Books, the institution's own money and each pool it holds for others, and rulebooks, each regulator's ratios, limits and reporting dates, feed Kapu Treasury's one common core. Positions, forecasts and limits come out, by book.">
+<defs><marker id="kt-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mk-ctl"/></marker></defs>
+<rect class="box" x="16" y="14" width="196" height="62" rx="6"/><text x="114" y="36" text-anchor="middle">Books</text><text class="s" x="114" y="52" text-anchor="middle">your own money, and each pool</text><text class="s" x="114" y="66" text-anchor="middle">you hold or manage for others</text>
+<rect class="box" x="16" y="114" width="196" height="62" rx="6"/><text x="114" y="136" text-anchor="middle">Rulebooks</text><text class="s" x="114" y="152" text-anchor="middle">each regulator's ratios, limits</text><text class="s" x="114" y="166" text-anchor="middle">and reporting dates, as data</text>
+<rect class="dibon" x="268" y="66" width="144" height="58" rx="6" stroke="#fbb236" stroke-width="1.5" stroke-dasharray="5 4"/><text class="on" x="340" y="91" text-anchor="middle">Kapu Treasury</text><text class="s on" x="340" y="107" text-anchor="middle">one common core</text>
+<line class="ctl" x1="212" y1="45" x2="265" y2="82" marker-end="url(#kt-c)"/><line class="ctl" x1="212" y1="145" x2="265" y2="108" marker-end="url(#kt-c)"/>
+${[['Positions', 'by book, never mixed', 6, 82], ['Forecast', 'by day, for the weeks ahead', 72, 95], ['Limits', 'each citing its source', 138, 108]].map(([n, s, y, from]) => `<rect class="box" x="474" y="${y}" width="150" height="46" rx="6"/><text x="549" y="${y + 20}" text-anchor="middle">${n}</text><text class="s" x="549" y="${y + 35}" text-anchor="middle">${s}</text><line class="ctl" x1="414" y1="${from}" x2="472" y2="${y + 23}" marker-end="url(#kt-c)"/>`).join('')}
+</svg><figcaption></figcaption></figure>`;
+
 // A diagram's caption is copy: it comes from the Markdown (FS-352).
 const withCaption = (fig, text) => fig.replace(/<figcaption>[\s\S]*?<\/figcaption>/, () => `<figcaption>${inline(text)}</figcaption>`);
 
 function productPage(p) {
   const fig = p.fig;
   const mock = `<figure style="margin:0">${p.mock}<figcaption class="mock-cap">${p.screenLabel}</figcaption></figure>`;
-  const cols = p.flip
-    ? `<div class="prod-cols" style="grid-template-columns: ${p.mockW || '44mm'} 1fr">${mock}${spine(p.spine)}</div>`
-    : `<div class="prod-cols" style="grid-template-columns: 1fr ${p.mockW || '44mm'}">${spine(p.spine)}${mock}</div>`;
+  // A product that is coming has no screen to show yet: its features run in
+  // two columns across the page instead.
+  const cols = !p.mock
+    ? spine(p.spine).replace('class="spine"', 'class="spine chg"')
+    : p.flip
+      ? `<div class="prod-cols" style="grid-template-columns: ${p.mockW || '44mm'} 1fr">${mock}${spine(p.spine)}</div>`
+      : `<div class="prod-cols" style="grid-template-columns: 1fr ${p.mockW || '44mm'}">${spine(p.spine)}${mock}</div>`;
   return `
 <section class="page" id="p${p.n}">
   ${corner(p.corner === undefined ? +p.n : p.corner)}
   <div class="content">
     <p class="eyebrow">${p.eyebrow}</p>
     ${RULE}
-    <h2>${p.name}</h2>
+    <h2>${p.name}${p.status ? ` <span class="soon">${p.status}</span>` : ''}</h2>
     <p class="prod-tag">${p.tag}</p>
     <p class="lede" style="font-size:11pt;margin-bottom:5mm">${p.lede}</p>
     ${p.before || ''}<div style="width:${p.figW || '100%'};margin:0 auto">${fig}</div>${p.after || ''}
@@ -266,7 +282,7 @@ function rest({ F, copy }) {
   // holds only the layout: which diagram, screen and icon goes where.
   const L = copy.section('Labels');
   const products = copy.section('Products');
-  const prods = products.items(9);
+  const prods = products.items(10);
   const LAYOUT = {
     'Kapu Collect': { fig: F['Kapu Collect'], mock: MOCK.collect, figW: '88%', corner: 4 },
     'Kapu Pay Gateway': { fig: F['Kapu Pay Gateway'], mock: MOCK.gateway, mockW: '90mm', flip: true },
@@ -277,7 +293,11 @@ function rest({ F, copy }) {
     'Reconciliation & Observability': { fig: F['Reconciliation &amp; Observability'], mock: MOCK.recon, mockW: '80mm', flip: true, steps: true },
     'SME Reconciliation': { fig: F['SME Reconciliation'], mock: MOCK.sme, mockW: '92mm' },
     'Omni-channel banking': { fig: F['Omni-channel banking'], mock: MOCK.omni, mockW: '100mm', flip: true },
+    'Kapu Treasury': { fig: TREASURY_FIG }, // coming: a diagram, no screen
   };
+  // A product the copy gives a **Status:** (FS-352: "Coming soon" is copy)
+  // carries it as a dashed chip on its tile, its page and in the contents.
+  const statusOf = (it) => (it.has('Status') ? inline(it.get('Status')) : '');
   N_PRODUCTS = prods.length;
   const eyebrow = (i) => inline(products.get('Eyebrow').replace('{n}', i).replace('{total}', N_PRODUCTS));
   const P = prods.map((it, i) => {
@@ -285,7 +305,7 @@ function rest({ F, copy }) {
     if (!lay) throw new Error(`portfolio copy: product "${it.title}" has no layout; add its diagram and screen to pages-rest.js`);
     return {
       n: String(7 + i).padStart(2, '0'), eyebrow: eyebrow(i + 1), corner: lay.corner, screenLabel: inline(L.get('Illustrative screen')),
-      name: inline(it.title), tag: inline(it.get('Tagline')), lede: inline(it.get('Intro')),
+      name: inline(it.title), status: statusOf(it), tag: inline(it.get('Tagline')), lede: inline(it.get('Intro')),
       fig: withCaption(lay.fig, it.get('Diagram caption')), mock: lay.mock, mockW: lay.mockW, flip: lay.flip, figW: lay.figW,
       before: lay.steps ? reconBand(it.get('Steps')) : undefined,
       extra: lay.dash ? MFI_DASH.replace('Illustrative screen: the portfolio dashboard', () => inline(it.get('Dashboard caption'))) : undefined,
@@ -294,9 +314,13 @@ function rest({ F, copy }) {
     };
   });
 
-  const tile = (k, name, line) => `<div class="gtile">${ico(k)}<b>${name}</b><span>${line}</span></div>`;
+  // Page 6 is three tiles across. Nine fill a 3 x 3; a tenth runs the full
+  // width beneath them ("wide"), so no tile is left alone in a row of three.
+  const tile = (k, name, line, status, wide) => `<div class="gtile${status ? ' next' : ''}${wide ? ' wide' : ''}">${ico(k)}<b>${name}</b><span>${line}</span>${status ? `<em class="soon">${status}</em>` : ''}</div>`;
   const TILE_ICON = { 'Kapu Collect': 'collect', 'Kapu Pay Gateway': 'gateway', 'Kapu Escrow': 'escrow', 'Kapu Core': 'cube', 'Kapu MFI': 'mfi',
-    'Kapu Sacco': 'sacco', 'Reconciliation & Observability': 'recon', 'SME Reconciliation': 'sme', 'Omni-channel banking': 'omni' };
+    'Kapu Sacco': 'sacco', 'Reconciliation & Observability': 'recon', 'SME Reconciliation': 'sme', 'Omni-channel banking': 'omni', 'Kapu Treasury': 'bank' };
+  for (const it of prods) if (!ICON[TILE_ICON[it.title]]) throw new Error(`portfolio copy: product "${it.title}" has no tile icon; add it to TILE_ICON in pages-rest.js`);
+  const lastAlone = prods.length % 3 === 1;
   const G = copy.section('The portfolio at a glance');
   const page06 = `
 <section class="page glance-page" id="p06">
@@ -306,7 +330,7 @@ function rest({ F, copy }) {
     ${RULE.replace(/#280430/g, '#fff2eb')}
     <h2 style="color:#fff2eb">${inline(G.get('Heading').replace('{Products}', WORD[N_PRODUCTS]))}</h2>
     <div class="gtiles">
-${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(it.get('Tagline')))}`).join('\n')}
+${prods.map((it, i) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(it.get('Tagline')), statusOf(it), lastAlone && i === prods.length - 1)}`).join('\n')}
     </div>
     <div class="gsuite">${ico('suite')}<div><b>${inline(G.get('Suite title'))}</b><span>${inline(G.get('Suite text'))}</span></div></div>
     <div class="gbase"><b>${ico('layers', 'bi')}${inline(G.get('Platform title'))}</b><span>${copy.section('Platform services').get('Services').map(pair).map(([a]) => inline(a)).join(' · ')}</span></div>
@@ -329,7 +353,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
   const apps = byOrder(['insights', 'messaging', 'log', 'people', 'approvals', 'store', 'pulse', 'rails'],
     BS.get('Apps').map(pair).map(([a, b]) => [inline(a), inline(b)]), 'Business suite › Apps');
   const page15 = `
-<section class="page" id="p16">
+<section class="page" id="p17">
   ${corner(2)}
   <div class="content">
     <p class="eyebrow">${inline(BS.get('Eyebrow'))}</p>
@@ -343,11 +367,11 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
     ${withCaption(BS_FLOW, BS.get('Diagram caption'))}
     <div class="band" style="margin-top:5mm"><p>${ico('server', 'bi')}${inline(BS.get('Band'))}</p><small>${inline(BS.get('Band text'))}</small></div>
   </div>
-  ${footer('16')}
+  ${footer('17')}
 </section>`;
 
   const page16 = `
-<section class="page" id="p17">
+<section class="page" id="p18">
   ${corner(3)}
   <div class="content">
     <p class="eyebrow">${inline(PS.get('Eyebrow'))}</p>
@@ -357,7 +381,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
     <div class="stiles">${svc.map(([k, a, b]) => `<div class="stile s-${k}">${ico(k)}<b>${a}</b>${b.split(/\s*¶\s*/).map((x) => `<span>${x}</span>`).join('')}</div>`).join('')}</div>
     ${serviceMatrix(inline(L.get('Built on')), inline(PS.get('Built-on caption')), shortName)}
   </div>
-  ${footer('17')}
+  ${footer('18')}
 </section>`;
 
   const WHO = copy.section('Who it is for');
@@ -365,7 +389,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
   const seg = byOrder(['bank', 'bank', 'bank', 'sacco', 'people', 'mfi', 'mfi', 'shield', 'cube', 'rails', 'gateway', 'store'],
     WHO.items().map((it) => [inline(it.title), inline(it.get('Start with')), inline(it.get('Add'))]), 'Who it is for');
   const page17 = `
-<section class="page" id="p18">
+<section class="page" id="p19">
   ${corner(4)}
   <div class="content">
     <p class="eyebrow">${inline(WHO.get('Eyebrow'))}</p>
@@ -374,7 +398,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
     <div class="segs">${seg.map(([k, a, b, c]) => `<div class="seg"><span class="disc">${ico(k)}</span><div><b>${a}</b><p><em>${inline(L.get('Start with'))}</em> ${b}</p><p><em>${inline(L.get('Add'))}</em> ${c}</p></div></div>`).join('')}</div>
     <div class="band" style="margin-top:8mm"><p>${ico('compass', 'bi')}${inline(WHO_END.get('Band'))}</p><small>${inline(WHO_END.get('Band text'))}</small></div>
   </div>
-  ${footer('18')}
+  ${footer('19')}
 </section>`;
 
   // Integrated chips first, then coming-soon chips, which are marked "~".
@@ -383,7 +407,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
   const integ = byOrder(['phone', 'bank', 'key', 'suite', 'identity', 'bureau', 'cube'],
     INT.items().map((it) => [inline(it.title), [...list(it, 'Integrated').map((s) => inline(s)), ...list(it, 'Coming soon').map((s) => `~${inline(s)}`)], inline(it.get('Note'))]), 'Integrations');
   const page18 = `
-<section class="page" id="p19">
+<section class="page" id="p20">
   ${corner(0)}
   <div class="content">
     <p class="eyebrow">${inline(INT.get('Eyebrow'))}</p>
@@ -393,7 +417,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
     <div class="integ">${integ.map(([k, a, chips, note]) => `<div class="int"><span class="disc">${ico(k)}</span><div><b>${a}</b><div class="chips">${chips.map((c) => (c.startsWith('~') ? `<span class="next">${c.slice(1)}</span>` : `<span>${c}</span>`)).join('')}</div><small>${note}</small></div></div>`).join('')}</div>
     ${withCaption(HUB, copy.section('Integrations, closing').get('Diagram caption'))}
   </div>
-  ${footer('19')}
+  ${footer('20')}
 </section>`;
 
   // Deployment options: where it runs, by who runs it (FS-359), and the
@@ -406,7 +430,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
   if (cols.length !== 2) throw new Error('portfolio copy: Deployment options › Columns needs two entries');
   const cell = (it, dibon) => `<div class="dc${dibon ? ' dib' : ''}"><b>${inline(it.title)}</b><span>${inline(it.get('Text'))}</span></div>`;
   const pageDeploy = `
-<section class="page" id="p20a">
+<section class="page" id="p21a">
   ${corner(1)}
   <div class="content">
     <p class="eyebrow">${inline(DO.get('Eyebrow'))}</p>
@@ -418,7 +442,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
     <div class="levels">${DL.items(3).map((it) => `<div class="lvl"><b>${inline(it.title)}</b><em>${inline(DL.get('Takes on label'))}</em><span>${inline(it.get('Takes on'))}</span><em>${inline(DL.get('Keeps label'))}</em><span>${inline(it.get('Keeps'))}</span></div>`).join('')}</div>
     <div class="band" style="margin-top:8mm"><p>${ico('route', 'bi')}${inline(copy.section('Deployment options, closing').get('Band'))}</p><small>${inline(copy.section('Deployment options, closing').get('Band text'))}</small></div>
   </div>
-  ${footer('20')}
+  ${footer('21')}
 </section>`;
 
   // Support tiers and severities (FS-360). Times are agreed per contract.
@@ -426,7 +450,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
   const SS = copy.section('Support and service levels, severities');
   const SC = copy.section('Support and service levels, changes');
   const pageService = `
-<section class="page svc" id="p20b">
+<section class="page svc" id="p21b">
   ${corner(3)}
   <div class="content">
     <p class="eyebrow">${inline(SV.get('Eyebrow'))}</p>
@@ -442,7 +466,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
     <ul class="spine chg">${SC.get('Changes').map((s) => `<li>${inline(s)}</li>`).join('')}</ul>
     <p class="runs">${inline(SC.get('Basis'))}</p>
   </div>
-  ${footer('20')}
+  ${footer('21')}
 </section>`;
 
   // Security and standards (FS-361): standards are "designed in line with",
@@ -452,7 +476,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
     SE.get('Rows').map(pair).map(([x, y]) => [inline(x), inline(y)]), 'Security and standards › Rows');
   const chipRow = (label, list) => `<div class="strip"><em>${inline(label)}</em><div class="chips">${list.split('; ').map((s) => `<span>${inline(s.trim())}</span>`).join('')}</div></div>`;
   const pageSecurity = `
-<section class="page" id="p20c">
+<section class="page" id="p21c">
   ${corner(1)}
   <div class="content">
     <p class="eyebrow">${inline(SE.get('Eyebrow'))}</p>
@@ -465,7 +489,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
     <p class="runs">${inline(SE.get('How it runs'))}</p>
     <div class="band" style="margin-top:5mm"><p>${ico('evidence', 'bi')}${inline(SE.get('Band'))}</p><small>${inline(SE.get('Band text'))}</small></div>
   </div>
-  ${footer('20')}
+  ${footer('21')}
 </section>`;
 
   // Where we are going (FS-374): an order, not dates. Now is solid, Next
@@ -476,7 +500,7 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
   if (wcols.length !== 3) throw new Error('portfolio copy: Where we are going › Columns needs three entries');
   const themes = byOrder(['pin', 'rails', 'layers', 'shield'], WG.items().map((it) => [it]), 'Where we are going');
   const pageRoadmap = `
-<section class="page" id="p20d">
+<section class="page" id="p21d">
   ${corner(4)}
   <div class="content">
     <p class="eyebrow">${inline(WG.get('Eyebrow'))}</p>
@@ -486,14 +510,14 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
     <div class="rgrid"><div></div>${wcols.map((c, i) => `<div class="dh rh${i}">${inline(c)}</div>`).join('')}${themes.map(([k, it]) => `<div class="dr">${ico(k)}<span>${inline(it.title)}</span></div>${wcols.map((c, i) => `<div class="rc rc${i}">${inline(it.get(c))}</div>`).join('')}`).join('')}</div>
     <div class="band" style="margin-top:9mm"><p>${ico('compass', 'bi')}${inline(WGE.get('Band'))}</p><small>${inline(WGE.get('Band text'))}</small></div>
   </div>
-  ${footer('20')}
+  ${footer('21')}
 </section>`;
 
   const WW = copy.section('Working with us');
   const CT = copy.section('Working with us, contact');
   const steps = WW.items(4).map((it) => [inline(it.title), inline(it.get('What happens')), inline(it.get('You get'))]);
   const page20 = `
-<section class="page" id="p21">
+<section class="page" id="p22">
   ${corner(2)}
   <div class="content">
     <p class="eyebrow">${inline(WW.get('Eyebrow'))}</p>
@@ -505,11 +529,11 @@ ${prods.map((it) => `      ${tile(TILE_ICON[it.title], inline(it.title), inline(
       <dl><dt>Email</dt><dd>${inline(CT.get('Email'))}</dd><dt>Phone</dt><dd>${inline(CT.get('Phone'))}</dd></dl>
     </div>
   </div>
-  ${footer('21')}
+  ${footer('22')}
 </section>`;
 
   // N_PRODUCTS is set above, before page 6 is assembled.
-  return { counts: { products: N_PRODUCTS, services: svc.length }, word: WORD[N_PRODUCTS], page06: page06.split('${N_PRODUCTS}').join(String(N_PRODUCTS)), pages0721: P.map(productPage).join('\n') + page15 + page16 + page17 + page18 + pageDeploy + pageService + pageSecurity + pageRoadmap + page20 };
+  return { counts: { products: N_PRODUCTS, services: svc.length }, word: WORD[N_PRODUCTS], page06: page06.split('${N_PRODUCTS}').join(String(N_PRODUCTS)), pages0722: P.map(productPage).join('\n') + page15 + page16 + page17 + page18 + pageDeploy + pageService + pageSecurity + pageRoadmap + page20 };
 }
 
 const CSS = `
@@ -548,6 +572,15 @@ const CSS = `
 .gtile .ico { width: 8mm; height: 8mm; stroke: var(--amber); margin-bottom: 1mm; }
 .gtile b { font: 700 11pt/1.2 var(--display); color: var(--cream); }
 .gtile span { font-size: 9.5pt; color: #e7d3df; }
+/* The tenth tile: full width under the 3 x 3, icon, name, line and chip in a row. */
+.gtile.wide { grid-column: 1 / -1; grid-template-columns: 8mm auto 1fr auto; column-gap: 4.5mm; align-items: center; padding: 4mm 4.5mm; }
+.gtile.wide .ico { margin-bottom: 0; }
+/* A product that is coming: dashed, like the "coming soon" chips. */
+.gtile.next { background: transparent; border: 0.4mm dashed #8a5f93; }
+.soon { font: 600 8pt/1 var(--display); font-style: normal; letter-spacing: 0; text-transform: none; white-space: nowrap; border: 0.3mm dashed #cdb6bf; border-radius: 3mm; padding: 1.3mm 2.4mm; color: var(--muted); }
+.gtile .soon { justify-self: start; color: #e7d3df; border-color: #b99bc0; }
+h2 .soon { display: inline-block; vertical-align: middle; margin-left: 3mm; position: relative; top: -0.5mm; }
+.toc .soon { display: inline-block; margin-left: 2.5mm; font-size: 7pt; padding: 0.9mm 2mm; vertical-align: 0.2mm; }
 .gsuite { margin-top: 4mm; display: grid; grid-template-columns: 9mm 1fr; gap: 3.5mm; align-items: center; border: 0.4mm solid var(--amber); border-radius: 1.5mm; padding: 4mm; }
 .gsuite .ico { width: 8mm; height: 8mm; stroke: var(--amber); }
 .gsuite b { display: block; font: 700 11pt/1.2 var(--display); color: var(--amber); margin-bottom: 1mm; }
@@ -597,8 +630,8 @@ const CSS = `
 .stile span { font-size: 9pt; color: #e7d3df; }
 .stile span + span { margin-top: 1.6mm; } /* a pilcrow in the copy starts a paragraph (FS-616) */
 /* Page 17 · segments */
-.segs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; row-gap: 1.8mm; margin-top: 1mm; }
-.seg { display: grid; grid-template-columns: 11mm 1fr; gap: 3.5mm; align-items: start; padding: 1.6mm 0 2.6mm; border-bottom: 0.3mm solid var(--line); }
+.segs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; row-gap: 1.2mm; margin-top: 1mm; } /* a line tighter than before, for a third "Add" line */
+.seg { display: grid; grid-template-columns: 11mm 1fr; gap: 3.5mm; align-items: start; padding: 1.4mm 0 2.2mm; border-bottom: 0.3mm solid var(--line); }
 .seg:nth-last-child(-n+2) { border-bottom: 0; }
 .seg .disc, .int .disc { width: 12mm; height: 12mm; border-radius: 50%; border: 0.6mm solid var(--amber); display: grid; place-items: center; }
 .seg .disc svg, .int .disc svg { width: 6.5mm; height: 6.5mm; }

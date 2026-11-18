@@ -6,7 +6,7 @@ status: agreed
 released: 2026.10.15
 owner: Commercial lead
 classification: Public once approved
-last_reviewed: 2026-10-27
+last_reviewed: 2026-11-18
 ---
 
 # Dibon Financial Services portfolio
@@ -23,7 +23,9 @@ build reads them. A line in a list that starts with a label, such as
 Words between single asterisks, like `*this*`, are highlighted. On the
 platform services cards, a pilcrow, ¶, starts a new paragraph. Adding or
 removing a card changes the layout, so the build stops and says so rather
-than squeezing it in.
+than squeezing it in. A product with a **Status:** line, such as
+`Coming soon`, carries that mark on its tile, on its page and in the
+contents.
 
 The glance page's list of platform services is read from Platform services, so it never falls behind.
 
@@ -410,6 +412,38 @@ SIM-swap check where the operator offers one.
 - Brand: White-labelled per institution
 - For: Saccos, MFIs and banks
 
+### Kapu Treasury
+
+**Tagline:** The right cash, in the right place and currency, at the right time
+**Status:** Coming soon
+**Intro:** Coming soon. For the treasurer, or the finance manager acting as
+one, who needs today's positions, the forecast, what to fund and what to
+invest. Kapu Treasury is designed around two ideas. Books: your own money
+and, apart from it, each pool you hold or manage for others. Rulebooks:
+each regulator's ratios, limits and reporting dates, held as data, so a
+change in the rules is a change of data. On those two sits one common
+core, for every institution from a lender with one finance person to a
+bank with a dealing room. The money is always its owner's, in its own
+accounts, and moves only through the owner's approvals.
+**Diagram caption:** Books and rulebooks feed one common core. Positions,
+forecasts and limits come out by book, never mixed.
+**Features:**
+- Books: your own money, and each pool you hold or manage for others,
+  kept apart
+- Rulebooks: your regulator's ratios, limits and reporting dates, held as
+  data
+- Positions and float: where the money sits, and the hours of float left
+- A cash forecast by day for the weeks ahead, with actuals beside it
+- Funding and investments, each with its limit, rate and maturities
+- Limits that each cite their source; a breach alerted and escalated
+- Governance: the policies and committees your rules require, each with
+  its review date
+**Facts:**
+- The money: Always its owner's, in its own accounts
+- Moves: Only through the owner's approvals
+- For: Banks, Saccos, lenders, payment providers, remittance operators
+  and fund managers
+
 ## Business suite
 
 **Contents:** Business suite, on Odoo and Zoho
@@ -507,7 +541,8 @@ services it is built on.
 
 **Start with:** Reconciliation beside your core, with approvals and mandates;
 SME Reconciliation for your business customers, through you
-**Add:** The Business suite for helpdesk, HR and procurement; Collect
+**Add:** The Business suite for helpdesk, HR and procurement; Collect;
+Escrow; Kapu Treasury, coming soon
 
 ### Tier-3 banks
 
@@ -518,7 +553,8 @@ roadmap
 ### Deposit-taking Saccos
 
 **Start with:** Sacco; Reconciliation (check-off)
-**Add:** Omni-channel; credit bureaus, coming soon
+**Add:** Omni-channel; credit bureaus, coming soon; Kapu Treasury, coming
+soon
 
 ### Credit-only Saccos
 
@@ -548,7 +584,7 @@ roadmap
 ### Money-transfer operators and PSPs
 
 **Start with:** Reconciliation
-**Add:** Gateway; insights
+**Add:** Gateway; insights; Kapu Treasury, coming soon
 
 ### Fintechs
 
@@ -809,7 +845,7 @@ give an order, not dates: each step follows our customers.
 ### Services
 
 **Now:** Nine products on one platform, and the Business suite
-**Next:** Credit-bureau submissions and lookups; payment scoring, cases and reports; AI-assisted credit decisions
+**Next:** Kapu Treasury; credit-bureau submissions and lookups; payment scoring, cases and reports; AI-assisted credit decisions
 **Later:** Messaging partners and identity registers in each new market
 
 ### Assurance

@@ -95,30 +95,37 @@ const all = pagesHtml
   .split('__N_SERVICES__').join(String(R.counts.services))
   .split('__REST_CSS__').join(CSS)
   .split('__PAGE_06__').join(R.page06)
-  .split('__PAGES_07_21__').join(R.pages0721)
+  .split('__PAGES_07_22__').join(R.pages0722)
   .split('__LOGO__').join(logo);
 
 // ── Pages, by key ────────────────────────────────────────────────────────
 // Each page is found by its layout id and given a key; an edition lists the
 // keys it carries. The contents entry for a page is its copy section's
 // "Contents" field.
-const KEY_OF = { p03: 'who', p04: 'problems', p05: 'how', p06: 'glance', p16: 'suite', p17: 'platform', p18: 'who-for',
-  p19: 'integrations', p20a: 'deployment', p20b: 'service', p20c: 'security', p20d: 'roadmap', p21: 'working' };
+const KEY_OF = { p03: 'who', p04: 'problems', p05: 'how', p06: 'glance', p17: 'suite', p18: 'platform', p19: 'who-for',
+  p20: 'integrations', p21a: 'deployment', p21b: 'service', p21c: 'security', p21d: 'roadmap', p22: 'working' };
 const SECTION_OF = { who: 'Who we are', problems: 'The problems we solve', how: 'How we build', glance: 'The portfolio at a glance',
   products: 'Products', suite: 'Business suite', platform: 'Platform services', 'who-for': 'Who it is for', integrations: 'Integrations',
   deployment: 'Deployment options', service: 'Support and service levels', security: 'Security and standards', roadmap: 'Where we are going', working: 'Working with us' };
 const first = all.indexOf('<section class="page');
 const last = all.lastIndexOf('</section>') + '</section>'.length;
 const blocks = all.slice(first, last).match(/<section class="page[\s\S]*?<\/section>/g);
+// The product pages are p07 onwards, one for each product in the copy; the
+// pages after them take the ids that follow.
+const PRODUCT_IDS = prods.map((_, i) => `p${String(7 + i).padStart(2, '0')}`);
 let productIndex = 0;
 const pages = blocks.map((html) => {
   const id = (html.match(/^<section class="page[^"]*" id="(p\w+)"/) || [])[1];
   if (/^<section class="page cover"/.test(html)) return { key: 'cover', html };
   if (html.includes('<ol class="toc">')) return { key: 'contents', html };
-  if (/^p(0[7-9]|1[0-5])$/.test(id)) return { key: 'products', html, id, product: prods[productIndex++].title };
+  if (PRODUCT_IDS.includes(id)) {
+    const it = prods[productIndex++];
+    return { key: 'products', html, id, product: it.title, status: it.has('Status') ? it.get('Status') : '' };
+  }
   if (!KEY_OF[id]) throw new Error(`page ${id} has no key in build.js`);
   return { key: KEY_OF[id], html, id };
 });
+if (productIndex !== prods.length) throw new Error(`the layout has ${productIndex} product pages; the copy has ${prods.length} products`);
 
 function edition(name) {
   const E = DOC.editions[name];
@@ -133,7 +140,7 @@ function edition(name) {
     const entry = (cls, title) => `      <li${cls}><a href="#p${p.num}">${title}</a><a class="n" href="#p${p.num}">${p.num}</a></li>`;
     if (p.key === 'products') {
       if (p.product === prods[0].title) toc.push(entry('', inline(copy.section('Products').get('Contents'))));
-      toc.push(entry(' class="sub"', inline(p.product)));
+      toc.push(entry(' class="sub"', inline(p.product)).replace('</a>', () => (p.status ? `<span class="soon">${inline(p.status)}</span></a>` : '</a>')));
     } else toc.push(entry('', inline(copy.section(SECTION_OF[p.key]).get('Contents'))));
   }
   // The version is the copy a reader holds (FS-595). Between issues an
