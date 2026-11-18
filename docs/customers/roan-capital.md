@@ -8,7 +8,7 @@ released: 2026.10.16
 owner: Delivery lead
 classification: Internal
 review_ids: [FS-395, FS-397, FS-398, FS-399, FS-400, FS-401, FS-402, FS-403, FS-413, FS-414, FS-415, FS-423, FS-431, FS-435, FS-449, FS-453, FS-500, FS-516, FS-517, FS-531, FS-532, FS-533, FS-551, FS-556, FS-561, FS-562, FS-565, FS-570, FS-571, FS-574, FS-581, FS-582, FS-583, FS-586, FS-618, FS-619, FS-620, FS-622, FS-674, FS-680, FS-681, FS-755, FS-763, FS-765, FS-767, FS-768, FS-769, FS-773, FS-775, FS-793, FS-805, FS-806, FS-808, FS-811, FS-807, FS-812, FS-827, FS-831, FS-830, FS-835, FS-837, FS-838, FS-845, FS-903, FS-957, FS-965, FS-978, FS-979, FS-981, FS-982, FS-1050, FS-1058, FS-1053, FS-1079, FS-1091, FS-1098, FS-1110, FS-1113, FS-1114, FS-1115, FS-1132, FS-1133, FS-1148]
-last_reviewed: 2026-11-09
+last_reviewed: 2026-11-18
 ---
 
 # Roan Capital — delivery map
@@ -318,6 +318,7 @@ product drafts themselves are in docs/products/ by exception (FS-806).
 | DR-072 | Jira backlog, September 2026 | A five-week sprint plan as a Jira import, built from the requirement document; found in Dibon's shared drive, in drive-2026-11-05/ | Original | kept | 2026-11-05 | Dibon's shared drive, found by Eric |
 | DR-073 | Logbook upload process | Roan Capital's logbook steps with NTSA: verify, joint registration, hold, discharge; found in Dibon's shared drive, in drive-2026-11-05/ | Original | kept | 2026-11-05 | Dibon's shared drive, found by Eric |
 | DR-074 | Scope in natural language | The scope of services for the services agreement, dated 5 November 2026; found in Dibon's shared drive, in drive-2026-11-05/ | Original | kept | 2026-11-05 | Dibon's shared drive, found by Eric |
+| DR-075 | Email, more questions on Biashara after v0.8 | Our draft follow-up to the Biashara questionnaire's v0.8, which went to Roan Capital on 18 November: five questions v0.8 did not ask (the credit committee in the approval chain, the chattels mortgage fee, the 14-day loan's collection steps, loans of KES 5,000 or less, English only) and three corrections to v0.8's wording; not sent | Working | draft | 2026-11-18 | Dibon |
 
 **Earlier versions,** replaced or withdrawn (18):
 

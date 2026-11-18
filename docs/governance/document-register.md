@@ -6,7 +6,7 @@ status: living
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223]
+review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224]
 last_reviewed: 2026-11-18
 ---
 
@@ -148,3 +148,4 @@ CRM opportunity).
 | DR-072 | Roan Capital | Jira backlog, September 2026 | A five-week sprint plan as a Jira import, built from the requirement document; found in Dibon's shared drive, in drive-2026-11-05/ | Original | — | kept | 2026-11-05 | Dibon's shared drive, found by Eric | `clients/roan-capital/originals/` | `3e1e5351200e` | FS-1114, FS-1148 |
 | DR-073 | Roan Capital | Logbook upload process | Roan Capital's logbook steps with NTSA: verify, joint registration, hold, discharge; found in Dibon's shared drive, in drive-2026-11-05/ | Original | — | kept | 2026-11-05 | Dibon's shared drive, found by Eric | `clients/roan-capital/originals/` | `7ee2206df0cc` | FS-1114, FS-1148 |
 | DR-074 | Roan Capital | Scope in natural language | The scope of services for the services agreement, dated 5 November 2026; found in Dibon's shared drive, in drive-2026-11-05/ | Original | — | kept | 2026-11-05 | Dibon's shared drive, found by Eric | `clients/roan-capital/originals/` | `bff6e6c4405e` | FS-1114, FS-1148 |
+| DR-075 | Roan Capital | Email, more questions on Biashara after v0.8 | Our draft follow-up to the Biashara questionnaire's v0.8, which went to Roan Capital on 18 November: five questions v0.8 did not ask (the credit committee in the approval chain, the chattels mortgage fee, the 14-day loan's collection steps, loans of KES 5,000 or less, English only) and three corrections to v0.8's wording; not sent | Working | 0.1 | draft | 2026-11-18 | Dibon | `clients/roan-capital/working/` | — | FS-1224 |
