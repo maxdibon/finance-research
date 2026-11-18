@@ -6,8 +6,8 @@ status: living
 released: 2026.10.15
 owner: Commercial lead
 classification: Internal
-review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100]
-last_reviewed: 2026-11-05
+review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226]
+last_reviewed: 2026-11-18
 ---
 
 # Design system
@@ -210,14 +210,30 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
   serial, so DC-FS-QN-001 is now DC-FS-QN-PRD-001. **The version** follows it (`DC-FS-PF-FUL-001 v1.2`): major for a
   new issue, minor for a change, a third place for a correction (FS-909).
 - **On the document:** the number and version in the footer band, beside
-  what it is and when.
+  what it is and when. A draft says "draft" there too, as its file name
+  does, so a printed page cannot pass for the issued one.
 - **File names:** `Dibon-<title>-v<version>-<date>`, and `-for-<recipient>`
   for a copy made for one organisation; the number inside the file, not in
-  its name.
+  its name. Until it is issued the name carries `-draft` before the date
+  (`Dibon-<title>-v1.3-draft-<date>`); an issued file carries no status
+  word. The date is the day of issue, or for a draft the day it was made,
+  year first, so files sort.
+- **A draft carries the version it will be issued as,** and the word
+  "draft"; drafts of one version are told apart by their dates. No new
+  document starts at v0.x. One already running on v0.x keeps it until it
+  is next issued, which takes 1.0 (FS-1226).
+- **Once issued, a file is not edited.** Any change, however small, is a
+  new version with a file of its own (the third place for a correction).
+  The copy that was shown or sent is the copy of record, kept as it went.
+- **What leaves is a PDF,** under the same name. An editable file carries
+  speaker's notes, hidden slides and tracked changes, and can be changed
+  by whoever holds it; it stays with us. Where the reader must write in it
+  (a questionnaire, a letter they will mark up, §4), the Word file goes,
+  and the distribution log says so.
 - **Who received what** is logged in the document register's
   distribution log (document-register, "Our documents"): the number and
-  version, the organisation, the recipient's role, the date, how it went,
-  and whether it was a named copy. A person's name stays on the CRM
+  version, the organisation, the recipient's role, the date, how it went
+  (shown, sent or both, and in what form), and whether it was a named copy. A person's name stays on the CRM
   opportunity, never in git (§1, principle 4).
 - **An institution's own documents** carry its own numbering, not ours:
   its own scheme where it has one, otherwise its document code (three to
@@ -237,5 +253,7 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
 - [ ] Where it cites regulations, its last page lists them (tools/regulations-page.py for Word; tools/citations.js --external otherwise).
 - [ ] Made from its kind's template, in the right look (§6).
 - [ ] A version for anything a reader will hold, and the status "draft"
-      until it is issued.
+      until it is issued, on the page and in the file's name (§7).
+- [ ] Sent as a PDF, without notes or hidden slides, unless the reader
+      must write in it; an issued file never edited, a change a new version.
 - [ ] Whimsy within §5.
