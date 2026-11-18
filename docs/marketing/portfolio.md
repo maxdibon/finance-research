@@ -843,7 +843,8 @@ give an order, not dates: each step follows our customers.
 
 ### Services
 
-**Now:** Nine products on one platform, and the Business suite
+**Now:** Nine products on one platform, a tenth on the way, and the
+Business suite
 **Next:** Kapu Treasury; credit-bureau submissions and lookups; payment scoring, cases and reports; AI-assisted credit decisions
 **Later:** Messaging partners and identity registers in each new market
 

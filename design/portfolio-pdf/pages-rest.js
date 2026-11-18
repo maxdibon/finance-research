@@ -158,7 +158,7 @@ ${T(48, 36, 2.2, 700, C.amt, 'same', 'middle')}${T(48, 39, 2.2, 700, C.amt, 'ans
 const reconBand = (steps) => `<ol class="chev">${steps.map((s) => `<li>${inline(s)}</li>`).join('')}</ol>`;
 
 // MFI: an illustrative portfolio dashboard, full width under the columns.
-const MFI_DASH = `<figure style="margin:3mm auto 0;width:76%">
+const MFI_DASH = `<figure style="margin:3mm auto 0;width:82%">
 <svg class="illo" viewBox="0 0 184 40" style="width:100%;height:auto" role="img" aria-label="Illustrative portfolio dashboard: PAR30, arrears by age bucket, the override cohort shown separately, and income split by component.">
 <rect x="0.5" y="0.5" width="183" height="39" rx="2" fill="${C.wh}" stroke="${C.li}" stroke-width="0.5"/>
 ${T(5, 8, 2.6, 700, C.mu, 'PAR30')}${T(5, 18, 8, 800, C.au, '4.8%')}${T(5, 23, 2.4, 400, C.mu, 'portfolio at risk, 30+ days')}
@@ -254,9 +254,14 @@ function productPage(p) {
   const mock = `<figure style="margin:0">${p.mock}<figcaption class="mock-cap">${p.screenLabel}</figcaption></figure>`;
   // A product that is coming has no screen to show yet: its features run in
   // two columns across the page instead.
+  // p.beside (Kapu MFI): the screen sits to the right of the first n
+  // features, and the rest run the page's full width beneath it. It is one
+  // list, in order, with one left edge; the screen is a cell of its grid.
   const cols = !p.mock
     ? spine(p.spine).replace('class="spine"', 'class="spine chg"')
-    : p.flip
+    : p.beside
+      ? `<ul class="spine wrap" style="grid-template-columns: 1fr ${p.mockW || '44mm'}"><li class="shot" style="grid-row: 1 / span ${p.beside}">${mock}</li>${p.spine.map((s, i) => `<li${i < p.beside ? '' : ' class="full"'}>${s}</li>`).join('')}</ul>`
+      : p.flip
       ? `<div class="prod-cols" style="grid-template-columns: ${p.mockW || '44mm'} 1fr">${mock}${spine(p.spine)}</div>`
       : `<div class="prod-cols" style="grid-template-columns: 1fr ${p.mockW || '44mm'}">${spine(p.spine)}${mock}</div>`;
   return `
@@ -288,7 +293,7 @@ function rest({ F, copy }) {
     'Kapu Pay Gateway': { fig: F['Kapu Pay Gateway'], mock: MOCK.gateway, mockW: '90mm', flip: true },
     'Kapu Escrow': { fig: F['Kapu Escrow'], mock: MOCK.escrow, figW: '86%' },
     'Kapu Core': { fig: CORE_FIG, mock: MOCK.core, mockW: '88mm', flip: true },
-    'Kapu MFI': { fig: F['Kapu MFI'], mock: MOCK.mfi, mockW: '56mm', flip: true, dash: true, figW: '78%', tight: true },
+    'Kapu MFI': { fig: F['Kapu MFI'], mock: MOCK.mfi, mockW: '66mm', beside: 4, dash: true, figW: '84%', tight: true },
     'Kapu Sacco': { fig: F['Kapu Sacco'], mock: MOCK.sacco, figW: '88%' },
     'Reconciliation & Observability': { fig: F['Reconciliation &amp; Observability'], mock: MOCK.recon, mockW: '80mm', flip: true, steps: true },
     'SME Reconciliation': { fig: F['SME Reconciliation'], mock: MOCK.sme, mockW: '92mm' },
@@ -306,7 +311,7 @@ function rest({ F, copy }) {
     return {
       n: String(7 + i).padStart(2, '0'), eyebrow: eyebrow(i + 1), corner: lay.corner, screenLabel: inline(L.get('Illustrative screen')),
       name: inline(it.title), status: statusOf(it), tag: inline(it.get('Tagline')), lede: inline(it.get('Intro')),
-      fig: withCaption(lay.fig, it.get('Diagram caption')), mock: lay.mock, mockW: lay.mockW, flip: lay.flip, figW: lay.figW, tight: lay.tight,
+      fig: withCaption(lay.fig, it.get('Diagram caption')), mock: lay.mock, mockW: lay.mockW, flip: lay.flip, figW: lay.figW, tight: lay.tight, beside: lay.beside,
       before: lay.steps ? reconBand(it.get('Steps')) : undefined,
       extra: lay.dash ? MFI_DASH.replace('Illustrative screen: the portfolio dashboard', () => inline(it.get('Dashboard caption'))) : undefined,
       spine: it.get('Features').map((s) => inline(s)),
@@ -540,6 +545,12 @@ const CSS = `
 /* A product page with more to carry than the others (Kapu MFI: a diagram and two screens) closes its own gaps a little. */
 .tight .dg-fig { margin-bottom: 4mm; }
 .tight .facts { margin-top: 3mm; }
+/* Features that start beside the screen and carry on beneath it (Kapu MFI). */
+.spine.wrap { column-gap: 8mm; }
+.spine.wrap > li { grid-column: 1; }
+.spine.wrap > li.full { grid-column: 1 / -1; }
+.spine.wrap > li.shot { grid-column: 2; align-self: start; padding-left: 0; font-size: inherit; }
+.spine.wrap > li.shot::before, .spine.wrap > li.shot::after { content: none; }
 /* Chevron band */
 .chev { list-style: none; padding: 0; margin: 0 0 5mm; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.6mm; }
 .chev li { background: var(--aubergine); color: var(--cream); font: 700 7.5pt/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; text-align: center; padding: 3.2mm 3mm 3.2mm 4.5mm; clip-path: polygon(0 0, calc(100% - 3mm) 0, 100% 50%, calc(100% - 3mm) 100%, 0 100%, 3mm 50%); }
