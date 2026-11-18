@@ -79,7 +79,8 @@ function resolve(ref) {
 }
 const SPECIAL = {
   toc: () => '__TOC__',
-  lineup: () => prods.map((it) => `<span>${inline(it.title)}</span>`).join(''),
+  // A product with a Status in the copy carries it here too, as a small chip.
+  lineup: () => prods.map((it) => `<span>${inline(it.title)}${it.has('Status') ? `<em class="soon">${inline(it.get('Status'))}</em>` : ''}</span>`).join(''),
 };
 const pagesHtml = fs.readFileSync(path.join(__dirname, 'pages.html'), 'utf8').replace(/\{\{(em:)?([^}]+)\}\}/g, (m, em, ref) => {
   if (SPECIAL[ref]) return SPECIAL[ref]();

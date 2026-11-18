@@ -158,7 +158,7 @@ ${T(48, 36, 2.2, 700, C.amt, 'same', 'middle')}${T(48, 39, 2.2, 700, C.amt, 'ans
 const reconBand = (steps) => `<ol class="chev">${steps.map((s) => `<li>${inline(s)}</li>`).join('')}</ol>`;
 
 // MFI: an illustrative portfolio dashboard, full width under the columns.
-const MFI_DASH = `<figure style="margin:4mm auto 0;width:86%">
+const MFI_DASH = `<figure style="margin:3mm auto 0;width:76%">
 <svg class="illo" viewBox="0 0 184 40" style="width:100%;height:auto" role="img" aria-label="Illustrative portfolio dashboard: PAR30, arrears by age bucket, the override cohort shown separately, and income split by component.">
 <rect x="0.5" y="0.5" width="183" height="39" rx="2" fill="${C.wh}" stroke="${C.li}" stroke-width="0.5"/>
 ${T(5, 8, 2.6, 700, C.mu, 'PAR30')}${T(5, 18, 8, 800, C.au, '4.8%')}${T(5, 23, 2.4, 400, C.mu, 'portfolio at risk, 30+ days')}
@@ -260,14 +260,14 @@ function productPage(p) {
       ? `<div class="prod-cols" style="grid-template-columns: ${p.mockW || '44mm'} 1fr">${mock}${spine(p.spine)}</div>`
       : `<div class="prod-cols" style="grid-template-columns: 1fr ${p.mockW || '44mm'}">${spine(p.spine)}${mock}</div>`;
   return `
-<section class="page" id="p${p.n}">
+<section class="page${p.tight ? ' tight' : ''}" id="p${p.n}">
   ${corner(p.corner === undefined ? +p.n : p.corner)}
   <div class="content">
     <p class="eyebrow">${p.eyebrow}</p>
     ${RULE}
     <h2>${p.name}${p.status ? ` <span class="soon">${p.status}</span>` : ''}</h2>
     <p class="prod-tag">${p.tag}</p>
-    <p class="lede" style="font-size:11pt;margin-bottom:5mm">${p.lede}</p>
+    <p class="lede" style="font-size:11pt;margin-bottom:${p.tight ? '4mm' : '5mm'}">${p.lede}</p>
     ${p.before || ''}<div style="width:${p.figW || '100%'};margin:0 auto">${fig}</div>${p.after || ''}
     ${cols}
     ${p.extra || ''}
@@ -288,7 +288,7 @@ function rest({ F, copy }) {
     'Kapu Pay Gateway': { fig: F['Kapu Pay Gateway'], mock: MOCK.gateway, mockW: '90mm', flip: true },
     'Kapu Escrow': { fig: F['Kapu Escrow'], mock: MOCK.escrow, figW: '86%' },
     'Kapu Core': { fig: CORE_FIG, mock: MOCK.core, mockW: '88mm', flip: true },
-    'Kapu MFI': { fig: F['Kapu MFI'], mock: MOCK.mfi, mockW: '66mm', flip: true, dash: true, figW: '84%' },
+    'Kapu MFI': { fig: F['Kapu MFI'], mock: MOCK.mfi, mockW: '56mm', flip: true, dash: true, figW: '78%', tight: true },
     'Kapu Sacco': { fig: F['Kapu Sacco'], mock: MOCK.sacco, figW: '88%' },
     'Reconciliation & Observability': { fig: F['Reconciliation &amp; Observability'], mock: MOCK.recon, mockW: '80mm', flip: true, steps: true },
     'SME Reconciliation': { fig: F['SME Reconciliation'], mock: MOCK.sme, mockW: '92mm' },
@@ -306,7 +306,7 @@ function rest({ F, copy }) {
     return {
       n: String(7 + i).padStart(2, '0'), eyebrow: eyebrow(i + 1), corner: lay.corner, screenLabel: inline(L.get('Illustrative screen')),
       name: inline(it.title), status: statusOf(it), tag: inline(it.get('Tagline')), lede: inline(it.get('Intro')),
-      fig: withCaption(lay.fig, it.get('Diagram caption')), mock: lay.mock, mockW: lay.mockW, flip: lay.flip, figW: lay.figW,
+      fig: withCaption(lay.fig, it.get('Diagram caption')), mock: lay.mock, mockW: lay.mockW, flip: lay.flip, figW: lay.figW, tight: lay.tight,
       before: lay.steps ? reconBand(it.get('Steps')) : undefined,
       extra: lay.dash ? MFI_DASH.replace('Illustrative screen: the portfolio dashboard', () => inline(it.get('Dashboard caption'))) : undefined,
       spine: it.get('Features').map((s) => inline(s)),
@@ -537,6 +537,9 @@ ${prods.map((it, i) => `      ${tile(TILE_ICON[it.title], inline(it.title), inli
 }
 
 const CSS = `
+/* A product page with more to carry than the others (Kapu MFI: a diagram and two screens) closes its own gaps a little. */
+.tight .dg-fig { margin-bottom: 4mm; }
+.tight .facts { margin-top: 3mm; }
 /* Chevron band */
 .chev { list-style: none; padding: 0; margin: 0 0 5mm; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.6mm; }
 .chev li { background: var(--aubergine); color: var(--cream); font: 700 7.5pt/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; text-align: center; padding: 3.2mm 3mm 3.2mm 4.5mm; clip-path: polygon(0 0, calc(100% - 3mm) 0, 100% 50%, calc(100% - 3mm) 100%, 0 100%, 3mm 50%); }
@@ -581,6 +584,8 @@ const CSS = `
 .gtile .soon { justify-self: start; color: #e7d3df; border-color: #b99bc0; }
 h2 .soon { display: inline-block; vertical-align: middle; margin-left: 3mm; position: relative; top: -0.5mm; }
 .toc .soon { display: inline-block; margin-left: 2.5mm; font-size: 7pt; padding: 0.9mm 2mm; vertical-align: 0.2mm; }
+/* On the cover the mark is smaller still, in the line-up's own cream. */
+.cover .lineup .soon { margin-left: 1.8mm; font-size: 6pt; letter-spacing: 0.04em; padding: 0.7mm 1.6mm; color: #e7d3df; border-color: #b99bc0; }
 .gsuite { margin-top: 4mm; display: grid; grid-template-columns: 9mm 1fr; gap: 3.5mm; align-items: center; border: 0.4mm solid var(--amber); border-radius: 1.5mm; padding: 4mm; }
 .gsuite .ico { width: 8mm; height: 8mm; stroke: var(--amber); }
 .gsuite b { display: block; font: 700 11pt/1.2 var(--display); color: var(--amber); margin-bottom: 1mm; }
@@ -630,8 +635,8 @@ h2 .soon { display: inline-block; vertical-align: middle; margin-left: 3mm; posi
 .stile span { font-size: 9pt; color: #e7d3df; }
 .stile span + span { margin-top: 1.6mm; } /* a pilcrow in the copy starts a paragraph (FS-616) */
 /* Page 17 · segments */
-.segs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; row-gap: 1.2mm; margin-top: 1mm; } /* a line tighter than before, for a third "Add" line */
-.seg { display: grid; grid-template-columns: 11mm 1fr; gap: 3.5mm; align-items: start; padding: 1.4mm 0 2.2mm; border-bottom: 0.3mm solid var(--line); }
+.segs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; row-gap: 1.8mm; margin-top: 1mm; }
+.seg { display: grid; grid-template-columns: 11mm 1fr; gap: 3.5mm; align-items: start; padding: 1.6mm 0 2.6mm; border-bottom: 0.3mm solid var(--line); }
 .seg:nth-last-child(-n+2) { border-bottom: 0; }
 .seg .disc, .int .disc { width: 12mm; height: 12mm; border-radius: 50%; border: 0.6mm solid var(--amber); display: grid; place-items: center; }
 .seg .disc svg, .int .disc svg { width: 6.5mm; height: 6.5mm; }

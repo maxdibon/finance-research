@@ -535,14 +535,14 @@ services it is built on.
 ### Tier-1 banks
 
 **Start with:** Messaging and USSD; digital-lending channels
-**Add:** Reconciliation; financial-crime screening, coming soon
+**Add:** Reconciliation; financial-crime screening
 
 ### Tier-2 banks with a core but a manual back office
 
 **Start with:** Reconciliation beside your core, with approvals and mandates;
 SME Reconciliation for your business customers, through you
 **Add:** The Business suite for helpdesk, HR and procurement; Collect;
-Escrow; Kapu Treasury, coming soon
+Escrow; Kapu Treasury
 
 ### Tier-3 banks
 
@@ -553,8 +553,7 @@ roadmap
 ### Deposit-taking Saccos
 
 **Start with:** Sacco; Reconciliation (check-off)
-**Add:** Omni-channel; credit bureaus, coming soon; Kapu Treasury, coming
-soon
+**Add:** Omni-channel; credit bureaus; Kapu Treasury
 
 ### Credit-only Saccos
 
@@ -564,7 +563,7 @@ soon
 ### MFIs moving off spreadsheets
 
 **Start with:** MFI, on Kapu Core
-**Add:** Omni-channel; credit bureaus, coming soon
+**Add:** Omni-channel; credit bureaus
 
 ### MFIs modernising their back office
 
@@ -574,7 +573,7 @@ soon
 ### Lenders getting licensed by CBK
 
 **Start with:** MFI on Kapu Core, with CBK's lender rules built in
-**Add:** Compliance, coming soon; credit bureaus, coming soon
+**Add:** Compliance; credit bureaus
 
 ### Institutions planning a core upgrade
 
@@ -584,7 +583,7 @@ soon
 ### Money-transfer operators and PSPs
 
 **Start with:** Reconciliation
-**Add:** Gateway; insights; Kapu Treasury, coming soon
+**Add:** Gateway; insights; Kapu Treasury
 
 ### Fintechs
 
