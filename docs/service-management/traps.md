@@ -6,8 +6,8 @@ status: living
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-1053, FS-1118, FS-1122, FS-1151, FS-1213, FS-1217]
-last_reviewed: 2026-11-17
+review_ids: [FS-1053, FS-1118, FS-1122, FS-1151, FS-1213, FS-1217, FS-1224]
+last_reviewed: 2026-11-18
 ---
 
 # Traps
@@ -152,6 +152,24 @@ two: the trap, then what to do.
   fast-forward to the other session's commit before writing the next row;
   never merge a branch built on history that has since been rewritten
   (FS-1151).
+- **The register at its size limit:** REVIEW.md holds every open row, and
+  no Markdown file may pass 200 KB; long notes fill it. The check then
+  refuses any new row, and one break test fails for everyone with
+  nothing changed: it clones the committed register and adds two rows,
+  so it reads what is committed, not your fix. Close each row that is
+  settled and carried out, with a dated note, and run
+  `node tools/register.js tidy`; keep notes short and let the page hold
+  the detail. To prove the fix, commit it and run that test again
+  (FS-1224).
+- **Two sessions' messages cross:** a message reaches the other session
+  only when its turn ends, so its commit can land between your
+  fast-forward and your test run. Look at what its branch has that yours
+  has not before every edit and again before the commit
+  (`git log HEAD..<its branch>`). Tell it before a test run and ask it to
+  hold its commits; a run on a tree that will not be the one committed
+  proves nothing, so stop it and start again on the combined tree. Never
+  replay or rewrite a commit the other session may already have taken
+  (FS-1224).
 - **OpenTofu's provider cache fails the markup check:** `tofu init` puts a
   `.terraform` folder beside the code; git ignores it, and the checks
   still read the provider's own changelogs there, each over 200 KB. Set

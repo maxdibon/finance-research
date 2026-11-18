@@ -1,7 +1,7 @@
 # Dibon financial services — session handoff
 
     release: 2026.10.16 · minor
-    updated: 2026-11-17
+    updated: 2026-11-18
     the release is the documentation's, moved by each release (FS-842);
     this file has no version of its own
     purpose: hand this repository to a session that knows nothing about it;
@@ -389,7 +389,7 @@ register row.
 ## Traps that have cost real time
 
 **Read [the traps](docs/service-management/traps.md) before your first
-edit** (FS-1053): 46 things that have cost a session real time, each
+edit** (FS-1053): 48 things that have cost a session real time, each
 with what to do instead. `dibon session start` hands them over with this
 page. When something costs you time, add it there, in the same pass.
 

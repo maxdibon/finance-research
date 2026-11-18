@@ -65,20 +65,53 @@ sessions message each other after every commit, and fast-forward first. The brea
   and the GitHub project files have moved there, under platform/. The
   lender rules and the transaction model stay in code/ here until that
   repository publishes them at a pinned version.
-- **Where the build stands** (FS-1213, FS-1217, FS-1218, FS-1219), as
-  at 17 November: the owner's own trial, before the team is included.
-  The sandbox is applied; the cluster runs in working hours; Flux
-  follows finance-code's `main`; the databases are healthy. Keycloak
-  runs, reached by HTTPS at a free name with the ingress's own
-  certificate; its first administrator is his to read and replace. Its
-  staff realm is merged and pushed but not yet on the cluster: the
-  machines stopped at 18:00 just before, so Flux applies it at their
-  next start, and it is to check then (the import's job finished, the
-  realm answering, a made-up account asked for its second factor).
-  Then Fineract, Odoo and the rails stand-in. Each is designed in docs/deployments/mvp-sandbox.md §3
-  first, and its measured use goes in §10. Nothing from the trial is
-  added to the technology register, and the MVP day's rows are left as
-  they are (his word, 17 November).
+- **Where the build stands** (FS-1219; FS-1213, FS-1217 and FS-1218 are
+  closed), as at 18 November: the owner's own trial, before the team is
+  included. The sandbox is applied; the cluster runs in working hours;
+  Flux follows finance-code's `main`; the databases are healthy.
+  Keycloak runs, reached by HTTPS at a free name with the ingress's own
+  certificate; its first administrator is his to read and replace
+  (platform/mvp/services/show-first-admin.sh in finance-code). Its staff
+  realm is merged and pushed but not on the cluster: the machines
+  stopped at 18:00 on 17 November just before, and were not started on
+  the 18th. Flux applies it at their next start, on his word; check then
+  that the import's job finished, the realm answers and a made-up
+  account is asked for its second factor, and record it on FS-1219.
+  Then Fineract, Odoo and the rails stand-in. Each is designed in
+  docs/deployments/mvp-sandbox.md §3 first, and its measured use goes in
+  §10. Nothing from the trial is added to the technology register, and
+  the MVP day's rows are left as they are (his word, 17 November).
+- **Roan Capital's updated documents, reviewed** (FS-1224), 18 November:
+  its answers on the Biashara questionnaire, our v0.8 asking it to
+  clarify them (sent that day), its note on its credit committee and
+  investors, the meeting notes and the timeline, in
+  clients/roan-capital/updates/, outside git. The answers change the
+  rate, the fees, the no-payout hours and more, and the credit committee
+  now decides each loan in place of the chain (his word). **No page of
+  ours is brought in line:** that waits on his go, and the pricing
+  session leaves the cost review as it is until the clarifications are
+  back. Also waiting on his word: the received files kept as originals,
+  and v0.8 and its sending in the document register.
+- **A follow-up email to Roan Capital is drafted and not sent** (DR-075,
+  in clients/roan-capital/working/, its earlier versions in superseded/
+  there): the committee, each charge's amount, who receives it and how
+  it is shared, the 14-day loan on a timeline, the smallest loan. It is
+  his to read, change and send. The timeline assumes the seven-day grace
+  discussed, which Roan Capital's written answer contradicts. The script
+  that draws the loan diagrams is beside the draft, loan-timeline.js.
+- **Charges, taxes and the transaction model** (FS-1228; LQ-58): read
+  out of the specifications for him. The model's charge is a fee, a tax
+  or a rail's charge, and does not say who receives it. Two proposals
+  wait on his go: the charge to name who receives it and to tell a
+  passed-on cost or a government fee from a fee, in the transactions
+  specification first; and the follow-up revised with the diagrams that
+  set periods apart from single days, the default run asked, and
+  government bodies named in its table.
+- **The register file is near its size limit.** Closed rows leave it;
+  close a row once it is settled and carried out, and keep notes short
+  (the traps, "the register at its size limit"). The next ids, as at
+  this writing: the ones after FS-1228, LQ-58 and DR-075; ask the other
+  session first.
 - **The pricing session keeps** FS-1185, FS-1202, FS-1203 and everything
   on Flex Money; leave those documents alone.
 
@@ -238,7 +271,7 @@ session's rows, FS-1132 to FS-1148, which may have settled some):
 
 *Made by dibon session start and end, from the register and the branches: never edit it by hand.*
 
-### Rows with Eric: Critical, High, and waiting on Eric's word (89 of 216)
+### Rows with Eric: Critical, High, and waiting on Eric's word (97 of 226)
 
 | Row | Point | Criticality |
 |---|---|---|
@@ -315,14 +348,22 @@ session's rows, FS-1132 to FS-1148, which may have settled some):
 | FS-1194 | Run a business analysis on this project: SWOT, PESTLE, Porter's Five Forces, VRIO, SOAR and gap; which make se | High |
 | FS-1195 | Dibon's financials and team added to sources/dibon: the 2026 budget, the payroll, the team's CVs, client refer | High |
 | FS-1196 | The team's skills: at team level against what the platform is built on, and for each member "strong here" and  | High |
-| FS-1200 | Review clients/flexmoney/docs; we meet Flex Money's senior management on Tuesday 17 November | High, waiting |
+| FS-1200 | Review clients/flexmoney/docs; we meet Flex Money's senior management on Tuesday 17 November | High |
 | FS-1201 | What was first built for Flex Money is a prototype, which will be absorbed into the larger platform | High |
 | FS-1202 | With the 0.1% model, what do our revenues look like for Flex Money? | High, waiting |
-| FS-1203 | How much revenue does a typical remittance operator like Flex Money make, from published, known or projected c | High, waiting |
+| FS-1203 | How much revenue does a typical remittance operator like Flex Money make, from published, known or projected c | High |
 | FS-1204 | Review the four Markdown files in sources/dibon (STANDARDS, DESIGN_STANDARD, ENGINEERING_STANDARD, OBLIGATIONS | High |
 | FS-1205 | Review clients/flexmoney/docs/email_excerpt_sep.txt for additional context | High |
 | FS-1207 | The build session should write the standards it needs | High |
-| FS-1208 | Should the build stay in this repository or move to a separate one? | High, waiting |
+| FS-1208 | Should the build stay in this repository or move to a separate one? | High |
+| FS-1210 | What can we add for treasury as it relates to Flex Money? | High, waiting |
+| FS-1212 | Estimate the floor: Liquid's pricing taken as public Azure in the South Africa region plus 25%; the team's sal | High |
+| FS-1214 | If a company like Roan Capital is working with about KES 5 million of capital, how does it fit into this prici | High |
+| FS-1219 | Keycloak on the trial cluster: how it runs and how it is reached | High |
+| FS-1222 | If Flex Money is open to replacing its teller system, its remittance system or both, why not explore it? There | High |
+| FS-1224 | A review of the Roan Capital documents in its updates folder: its answers on the Biashara questionnaire, our c | High |
+| FS-1225 | The notes from after the virtual meeting with Flex Money are in the client's folder (meetings, 18 November 202 | High |
+| FS-1228 | How a loan's periods are told apart from its other dates on its diagrams; what Roan Capital's "default run" is | High |
 | FS-819 | Do we store, for instance, all M-Pesa transactions in the companion? In the same database as Fineract? | Medium, waiting |
 | FS-820 | FS-791 is answered by FS-792, unless something is missing. FS-819's one copy of the M-Pesa records: is the gen | Medium, waiting |
 | FS-821 | Seven years at the scale target is large: how do we store it, like AWS S3's storage classes, to keep costs dow | Medium, waiting |
@@ -332,7 +373,7 @@ session's rows, FS-1132 to FS-1148, which may have settled some):
 | FS-424 | Should we consider SWIFT? Which other rails should we look at? | Low, waiting |
 | FS-513 | The Apr 2025 RFP notes asked for network devices (firewalls, switches) watched through SNMP and syslog, and fo | Low, waiting |
 
-And 127 more, Medium or Low: the Board, filtered by name, or the Review page.
+And 129 more, Medium or Low: the Board, filtered by name, or the Review page.
 
 ### Work started
 
@@ -340,4 +381,5 @@ None.
 
 ### Eric's Claude's work waiting
 
-- `claude/emokaya/FS-1119-transaction-model`: 5 saves, last 2 days ago, uploaded; here now, 6 files unsaved
+- `claude/emokaya/FS-1202-flex-money-pricing`: 46 saves, last 55 seconds ago, not uploaded
+- `claude/emokaya/FS-1207-build`: 46 saves, last 55 seconds ago, saved since upload; here now, 3 files unsaved
