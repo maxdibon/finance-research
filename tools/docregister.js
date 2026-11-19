@@ -17,10 +17,15 @@ const fs = require('fs');
 const path = require('path');
 
 const COLUMNS = [
-  ['id', 'Id'], ['party', 'Party'], ['title', 'Title'], ['summary', 'Summary'], ['kind', 'Kind'],
+  ['id', 'Id'], ['party', 'Party'], ['title', 'Title'], ['type', 'Type'], ['summary', 'Summary'], ['kind', 'Kind'],
   ['version', 'Version'], ['status', 'Status'], ['date', 'Date'], ['from', 'From'], ['where', 'Where'],
   ['print', 'Fingerprint'], ['rows', 'Rows'],
 ];
+// FS-1231: what a document is, in one word from a short list.
+const TYPES = ["agreement","certificate","letter","email","form","questionnaire","meeting","review","requirements","specification","proposal","policy","template","submission","statement","deck","portfolio","note"];
+// FS-1231: a summary is one sentence; a link's text counts, not its address.
+const SUMMARY_MAX = 200;
+const summaryLength = (s) => String(s || '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').length;
 const norm = (s) => s.replace(/\r\n/g, '\n');
 const cells = (l) => l.split('|').slice(1, -1).map((s) => s.trim());
 
@@ -46,9 +51,29 @@ function parse(text) {
 // One row of the register, in its column order.
 const row = (o) => `| ${COLUMNS.map(([k]) => String(o[k] ?? '—').replace(/\|/g, '/')).join(' | ')} |`;
 
+// FS-1231: a new row goes at the end of its party's table, under "### <party>";
+// a party new to the register gets its own section, after the last party's.
+function insert(text, o) {
+  const lines = norm(text).split('\n');
+  const head = lines.findIndex((l) => /^\| Id \| Party \|/.test(l));
+  if (head < 0) throw new Error('the register has no table header');
+  const newRow = row(o);
+  const at = lines.findIndex((l) => l === `### ${o.party}`);
+  if (at >= 0) {
+    let last = -1;
+    for (let i = at + 1; i < lines.length && !/^#{2,3} /.test(lines[i]); i++) if (/^\| DR-\d{3} \|/.test(lines[i])) last = i;
+    if (last < 0) throw new Error(`the section for ${o.party} has no table`);
+    lines.splice(last + 1, 0, newRow);
+  } else {
+    const lastRow = lines.reduce((a, l, i) => (/^\| DR-\d{3} \|/.test(l) ? i : a), -1);
+    lines.splice(lastRow + 1, 0, '', `### ${o.party}`, '', lines[head], lines[head + 1], newRow);
+  }
+  return lines.join('\n');
+}
+
 // ── each customer's documents ────────────────────────────────────────────
 const MARK = '*Generated from the [document register](../governance/document-register.md) by tools/docregister.js: edit the register, never this table.*';
-const SHOWN = [['id', 'Id'], ['title', 'Title'], ['summary', 'Summary'], ['kind', 'Kind'], ['status', 'Status'], ['date', 'Date'], ['from', 'From']];
+const SHOWN = [['id', 'Id'], ['title', 'Title'], ['type', 'Type'], ['summary', 'Summary'], ['kind', 'Kind'], ['status', 'Status'], ['date', 'Date'], ['from', 'From']];
 // FS-1053: the documents in force first; those replaced or withdrawn
 // after, in a table of their own under EARLIER, so the page leads with
 // what is current.
@@ -91,7 +116,7 @@ function refresh(root, id) {
 }
 const customers = (root) => fs.readdirSync(path.join(root, 'docs', 'customers')).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => f.slice(0, -3));
 
-module.exports = { COLUMNS, parse, row, MARK, table, partyOf, block, refresh, customers };
+module.exports = { TYPES, SUMMARY_MAX, summaryLength, insert, COLUMNS, parse, row, MARK, table, partyOf, block, refresh, customers };
 
 if (require.main === module) {
   const root = path.join(__dirname, '..');

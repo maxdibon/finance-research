@@ -541,12 +541,8 @@ function registerRow(o, customer) {
   const t = read('docs/governance/document-register.md');
   const ids = reg.parse(t).rows.map((r) => +r.id.slice(3));
   const id = `DR-${String(Math.max(...ids) + 1).padStart(3, '0')}`;
-  // FS-1226: after the last DR row, inside the register's table; the end of
-  // the file is below the numbered documents and would render as their table.
-  const lines = t.split('\n');
-  const last = lines.reduce((a, l, i) => (/^\| DR-\d{3} \|/.test(l) ? i : a), -1);
-  lines.splice(last + 1, 0, reg.row({ ...o, id }));
-  write('docs/governance/document-register.md', lines.join('\n'));
+  // FS-1231: into its party's table (docregister.insert).
+  write('docs/governance/document-register.md', reg.insert(t, { ...o, id }));
   if (customer && fs.existsSync(path.join(ROOT, 'docs', 'customers', `${customer}.md`))) reg.refresh(ROOT, customer);
   return id;
 }
@@ -763,7 +759,7 @@ const word = {
     // transcript stay in this folder and are never sent; this record is written
     // from them, and a summary for the customer, if one goes, is a document of its own.
     fs.writeFileSync(path.join(ROOT, dir, 'record.md'), `# ${who} · meeting · ${date} · record\n\nInternal (${row}). Not in git: it holds ${who}'s answers. Roles, never names. Written from the raw notes in this folder, which stay here and are never sent.\n\n**Who was there:** for ${who}, (roles); for Dibon, (roles).\n**Notes:** taken by (role). A note-taker used: no / yes, everyone told at the start and agreed (LQ-57).\n\n## Decided\n\n1. \n\n## Actions\n\n| # | Action | Owner (role) | By |\n|---|---|---|---|\n| 1 | | | |\n\n## Asked and answered\n\n| Q | Asked | Where it lands | Answer | Owner | By |\n|---|---|---|---|---|---|\n| 1 | | | | | |\n\n## Shown or sent\n\nEach with its number and a row in the distribution log (design-system §7).\n\n**Afterwards:** each answer with dibon answered; documents with dibon received; a note for ${who} with dibon note. A summary for ${who}, if one goes, is a document of its own, \"shared\", never these notes.\n`);
-    const dr = registerRow({ party: who, title: `Meeting record (${date})`, summary: `What was said and agreed at the meeting of ${date}, kept for us`, kind: 'Working', version: '—', status: 'internal', date, from: 'Dibon', where: `\`${dir}/\``, print: '—', rows: row }, id);
+    const dr = registerRow({ party: who, title: `Meeting record (${date})`, type: 'meeting', summary: `What was said and agreed at the meeting of ${date}, kept for us`, kind: 'Working', version: '—', status: 'internal', date, from: 'Dibon', where: `\`${dir}/\``, print: '—', rows: row }, id);
     say(`Meeting record opened: ${dir}/record.md (outside git), registered as ${dr}.`);
   },
 
@@ -810,7 +806,9 @@ const word = {
     if (!await ask(`Keep "${path.basename(file)}" from ${who} as an original (moved into clients/${from}/originals/, read-only), and register it?`)) return say('Not kept.');
     const e = add(path.join(ROOT, 'clients', from), file, { from: who, received: flag('--date') || today() });
     const summary = flag('--summary') || 'To confirm: what it is, and why we hold it';
-    const dr = registerRow({ party: who, title, summary, kind: 'Original', version: '—', status: 'kept', date: e.received, from: who, where: `\`clients/${from}/originals/\``, print: `\`${e.sha256.slice(0, 12)}\``, rows: row }, from);
+    const type = flag('--type');
+    if (!require('./docregister').TYPES.includes(type || '')) stop(`Say what it is with --type, one of: ${require('./docregister').TYPES.join(', ')}.`);
+    const dr = registerRow({ party: who, title, type, summary, kind: 'Original', version: '—', status: 'kept', date: e.received, from: who, where: `\`clients/${from}/originals/\``, print: `\`${e.sha256.slice(0, 12)}\``, rows: row }, from);
     say(`Kept as an original, read-only (fingerprint ${e.sha256.slice(0, 12)}), registered as ${dr}. Nothing from the file goes into git.`);
   },
 

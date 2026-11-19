@@ -822,6 +822,33 @@ test('contrast: light amber as text in the stylesheet, not marked as on a dark g
   assert.deepStrictEqual(names(f), ['contrast']);
 });
 
+test('docregister: a summary over 200 characters fails', () => {
+  const f = runWith((d) => { patch(d, DOCREG, (t) => t.replace(/^(\| DR-004 \| [^|]+ \| [^|]+ \| [^|]+ \|) ([^|]+) \|/m, (m, a, s) => `${a} ${s.trim()} ${'and more '.repeat(25)}|`)); require('./docregister').refresh(d, 'roan-capital'); });
+  assert.deepStrictEqual(names(f), ['docregister']);
+});
+
+test('docregister: a type not in the list fails', () => {
+  const f = runWith((d) => { patch(d, DOCREG, (t) => t.replace(/^(\| DR-004 \| [^|]+ \| [^|]+ \|) certificate \|/m, '$1 scroll |')); require('./docregister').refresh(d, 'roan-capital'); });
+  assert.deepStrictEqual(names(f), ['docregister']);
+});
+
+test('docregister: a row in another party\'s section fails', () => {
+  const f = runWith((d) => patch(d, DOCREG, (t) => { const L = t.split('\n'); const i = L.findIndex((l) => l.startsWith('| DR-020 |')); const [r] = L.splice(i, 1); const j = L.findIndex((l) => l.startsWith('| DR-019 |')); L.splice(j + 1, 0, r); return L.join('\n'); }));
+  assert.deepStrictEqual(names(f), ['docregister']);
+});
+
+test('docregister: a new row goes into its party\'s table, and a new party gets a section', () => {
+  const reg = require('./docregister');
+  const t = fs.readFileSync(path.join(ROOT, DOCREG), 'utf8');
+  const base = { title: 'A test', type: 'note', summary: 'A test row.', kind: 'Working', version: '—', status: 'draft', date: '2026-11-19', from: 'Dibon', where: '`clients/x/`', print: '—', rows: 'FS-1231' };
+  const a = reg.insert(t, { ...base, id: 'DR-998', party: 'Prembly' }).split('\n');
+  const i = a.findIndex((l) => l.startsWith('| DR-998 |'));
+  assert.ok(a[i - 1].startsWith('| DR-022 |'));
+  const b = reg.insert(t, { ...base, id: 'DR-999', party: 'A new party' }).split('\n');
+  const k = b.findIndex((l) => l.startsWith('| DR-999 |'));
+  assert.strictEqual(b[k - 4], '### A new party');
+});
+
 test('docregister: a status its kind does not allow fails', () => {
   // Roan Capital's table follows the register, so it is refreshed too: only
   // the status rule is left to fail.

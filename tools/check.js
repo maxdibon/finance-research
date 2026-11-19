@@ -1900,14 +1900,22 @@ function checkDocRegister(root, files) {
   const parsed = reg.parse(read(root, DOC_REGISTER));
   const names = reg.COLUMNS.map(([, n]) => n);
   if (parsed.header.join('|') !== names.join('|')) out.push(fail('docregister', DOC_REGISTER, 0, `the table's columns are "${parsed.header.join(', ')}"; the tools expect "${names.join(', ')}"`));
-  let expect = 1;
+  // FS-1231: grouped by party, so ids are unique and none missing, not in
+  // order down the file; each row sits in its party's section; a type from
+  // the list; a summary of one sentence, at most 200 characters.
+  const seen = new Set();
+  const regLines = read(root, DOC_REGISTER).split('\n');
   for (const r of parsed.rows) {
     const at = (msg) => out.push(fail('docregister', DOC_REGISTER, r.line, `${r.id}: ${msg}`));
     if (r.cells.length !== names.length) { at(`${r.cells.length} cells, expected ${names.length}`); continue; }
     const { title, summary, kind, status, date, from, where, print, rows } = r;
     const n = +r.id.slice(3);
-    if (n !== expect) at(`out of sequence; DR-${String(expect).padStart(3, '0')} expected`);
-    expect = n + 1;
+    if (seen.has(n)) at('listed twice'); seen.add(n);
+    let s = r.line - 1; while (s >= 0 && !/^#{2,3} /.test(regLines[s])) s--;
+    const section = s >= 0 && regLines[s].startsWith('### ') ? regLines[s].slice(4).trim() : null;
+    if (section !== r.party) at(`in ${section ? `the section "${section}"` : 'no party\'s section'}, but its party is "${r.party}"`);
+    if (reg.TYPES && !reg.TYPES.includes(r.type)) at(`type "${r.type}" is not one of ${reg.TYPES.join(', ')}`);
+    if (reg.summaryLength && reg.summaryLength(summary) > reg.SUMMARY_MAX) at(`its summary is ${reg.summaryLength(summary)} characters; one sentence of at most ${reg.SUMMARY_MAX}, the detail on the party's customer page`);
     if (!title || !from) at('a title and a "from" are required');
     if (!summary || summary === '—') at('a summary is required: what it is, and why we hold it, in one line');
     if (!DOC_STATUSES[kind]) at(`kind "${kind}" is not ${Object.keys(DOC_STATUSES).join(', ')}`);
@@ -1937,8 +1945,13 @@ function checkDocRegister(root, files) {
   {
     const lines = read(root, DOC_REGISTER).split('\n');
     const head = lines.findIndex((l) => l.startsWith('| Id | Party |'));
-    let end = head + 2; while (head >= 0 && end < lines.length && lines[end].startsWith('|')) end++;
-    lines.forEach((l, i) => { const m = l.match(/^\| (DR-\d{3}) \|/); if (m && head >= 0 && (i < head || i >= end)) out.push(fail('docregister', DOC_REGISTER, i + 1, `${m[1]}: outside the register's table, so it renders as part of another table`)); });
+    // FS-1231: every DR row sits in a table whose header is the register's.
+    lines.forEach((l, i) => {
+      const m = l.match(/^\| (DR-\d{3}) \|/);
+      if (!m || head < 0) return;
+      let top = i; while (top > 0 && lines[top - 1].startsWith('|')) top--;
+      if (lines[top] !== lines[head]) out.push(fail('docregister', DOC_REGISTER, i + 1, `${m[1]}: outside the register's table, so it renders as part of another table`));
+    });
     const dsRel = path.join('docs', 'company', 'design-system.md');
     const ds = fs.existsSync(path.join(root, dsRel)) ? read(root, dsRel) : '';
     const s7 = ds.slice(Math.max(0, ds.search(/^## 7 /m)), ds.search(/^## 8 /m) > 0 ? ds.search(/^## 8 /m) : undefined);
@@ -1974,6 +1987,7 @@ function checkDocRegister(root, files) {
       }
     }
   }
+  if (seen.size) for (let n = 1; n <= Math.max(...seen); n++) if (!seen.has(n)) out.push(fail('docregister', DOC_REGISTER, 0, `DR-${String(n).padStart(3, '0')} is missing: ids are never reused or skipped`));
   // FS-857: each customer page's §6 holds its documents, generated from the
   // register; a stale or missing table fails, and says how to refresh it.
   const custDir = path.join(root, 'docs', 'customers');
