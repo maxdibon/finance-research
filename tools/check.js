@@ -1973,10 +1973,22 @@ function checkDocRegister(root, files) {
       const key = `${m[1]}-${m[3]}`;
       if (serials.has(key)) at(`serial ${m[3]} is already ${serials.get(key)}'s: a serial is never reused within its kind`); else serials.set(key, c[0]);
     }
+    // FS-1231: the distribution log says who of ours sent each copy, by name
+    // and role, or "To confirm"; a customer's people stay roles.
+    const DL_HEADER = "| Number | Version | To | Recipient's role | Date | Sent by | How | Named copy | Record |";
     const dl = lines.findIndex((l) => l.trim().startsWith('**Distribution log:**'));
+    let dlHead = false;
     for (let i = dl + 1; dl >= 0 && i < lines.length && !/^(#|\*\*)/.test(lines[i].trim()); i++) {
+      if (!dlHead && lines[i].startsWith('|')) {
+        dlHead = true;
+        if (lines[i].trim() !== DL_HEADER) out.push(fail('docregister', DOC_REGISTER, i + 1, `the distribution log's columns should be: ${DL_HEADER}`));
+        continue;
+      }
       const c = lines[i].split('|').slice(1, -1).map((s) => s.trim());
-      if (/^DC-FS-/.test(c[0] || '') && !numbered.has(c[0])) out.push(fail('docregister', DOC_REGISTER, i + 1, `${c[0]}: in the distribution log, but not among the numbered documents`));
+      if (!/^DC-FS-/.test(c[0] || '')) continue;
+      if (!numbered.has(c[0])) out.push(fail('docregister', DOC_REGISTER, i + 1, `${c[0]}: in the distribution log, but not among the numbered documents`));
+      if (c.length !== 9) out.push(fail('docregister', DOC_REGISTER, i + 1, `${c[0]}: ${c.length} cells in the distribution log, expected 9`));
+      else if (!c[5] || c[5] === '—') out.push(fail('docregister', DOC_REGISTER, i + 1, `${c[0]}: Sent by is empty; name our person and role, or write "To confirm"`));
     }
     const djRel = path.join('design', 'portfolio-pdf', 'document.json');
     if (fs.existsSync(path.join(root, djRel))) {

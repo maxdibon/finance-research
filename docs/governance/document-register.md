@@ -226,15 +226,16 @@ shared, agreed, issued, superseded or withdrawn, the design system's words
 
 **Distribution log:** each sending of a numbered document. The
 organisation, the recipient's role, never their name (it stays on the
-CRM opportunity). **Record** names the DR row that keeps the copy that
+CRM opportunity). **Sent by** is our own person, by name and role, so
+anyone knows whom to ask; "To confirm" until we know (FS-1231). **Record** names the DR row that keeps the copy that
 went, with its fingerprint (design-system §7, FS-1227).
 
-| Number | Version | To | Recipient's role | Date | How | Named copy | Record |
-|---|---|---|---|---|---|---|---|
-| DC-FS-DK-MTG-001 | 1.0 | SBM Bank | Its team at the meeting of 22 October (to confirm: shown, or also sent) | 2026-10-22 | Presented; sending to confirm | No | — |
-| DC-FS-DK-MTG-002 | 1.0 | Flex Money | Its senior management at the virtual meeting of 18 November | 2026-11-18 | Presented in part, the meeting running out of time; to be sent as presented (the owner, FS-1225), the sending to confirm | No | DR-078 |
-| DC-FS-PF-FUL-001 | 1.2 | SBM Bank | To confirm | To confirm | To confirm | To confirm | — |
-| DC-FS-PF-FUL-001 | 1.3 | HFCB | To confirm | 2026-11-18 | Sent by one of our team (the owner, FS-1225) | Yes | DR-077 |
-| DC-FS-QN-PRD-001 | 0.8 | Roan Capital | Its team (to confirm) | 2026-11-18 | Sent as Word at 16:26, asking it to clarify its answers (the owner, FS-1224) | No | — |
-| DC-FS-QN-INV-006 | 1.0 | Roan Capital | Its CEO and team (to confirm) | 2026-11-19 | Shared as a Google Doc in Dibon's shared drive by our delivery lead, with the status email of that morning | No | DR-079 |
-| DC-FS-QN-PRD-001 | 0.9 | Roan Capital | Its team, for its answers today (to confirm) | 2026-11-19 | Shared by the owner at 13:23 as the Word file on the shared drive | No | DR-089 |
+| Number | Version | To | Recipient's role | Date | Sent by | How | Named copy | Record |
+|---|---|---|---|---|---|---|---|---|
+| DC-FS-DK-MTG-001 | 1.0 | SBM Bank | Its team at the meeting of 22 October (to confirm: shown, or also sent) | 2026-10-22 | To confirm | Presented; sending to confirm | No | — |
+| DC-FS-DK-MTG-002 | 1.0 | Flex Money | Its senior management at the virtual meeting of 18 November | 2026-11-18 | To confirm | Presented in part, the meeting running out of time; to be sent as presented (the owner, FS-1225), the sending to confirm | No | DR-078 |
+| DC-FS-PF-FUL-001 | 1.2 | SBM Bank | To confirm | To confirm | To confirm | To confirm | To confirm | — |
+| DC-FS-PF-FUL-001 | 1.3 | HFCB | To confirm | 2026-11-18 | To confirm | Sent by one of our team (the owner, FS-1225) | Yes | DR-077 |
+| DC-FS-QN-PRD-001 | 0.8 | Roan Capital | Its team (to confirm) | 2026-11-18 | Betty, delivery lead | Sent as Word at 16:26, asking it to clarify its answers (the owner, FS-1224) | No | — |
+| DC-FS-QN-INV-006 | 1.0 | Roan Capital | Its CEO and team (to confirm) | 2026-11-19 | Betty, delivery lead | Shared as a Google Doc in Dibon's shared drive by our delivery lead, with the status email of that morning | No | DR-079 |
+| DC-FS-QN-PRD-001 | 0.9 | Roan Capital | Its team, for its answers today (to confirm) | 2026-11-19 | Eric, team lead | Shared at 13:23 as the Word file on the shared drive | No | DR-089 |

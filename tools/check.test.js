@@ -812,6 +812,16 @@ test('docregister: a DR row below the register\'s table fails', () => {
   assert.deepStrictEqual(names(f), ['docregister']);
 });
 
+test('docregister: a sending in the distribution log with no Sent by fails', () => {
+  const f = runWith((d) => patch(d, path.join('docs', 'governance', 'document-register.md'), (t) => t.replace(/^(\| DC-FS-QN-INV-006 \| 1\.0 \|(?: [^|]+ \|){3}) [^|]+ \|/m, '$1 — |')));
+  assert.deepStrictEqual(names(f), ['docregister']);
+});
+
+test('docregister: a distribution log without the Sent by column fails', () => {
+  const f = runWith((d) => patch(d, path.join('docs', 'governance', 'document-register.md'), (t) => t.replace(' | Date | Sent by | How |', ' | Date | How |')));
+  assert.deepStrictEqual(names(f), ['docregister']);
+});
+
 test('contrast: a ratio in the design system\'s table that the tokens do not give fails', () => {
   const f = runWith((d) => patch(d, path.join('docs', 'company', 'design-system.md'), (t) => t.replace(/(\| Ink \| Paper \| )[0-9.]+:1/, '$19.9:1')));
   assert.deepStrictEqual(names(f), ['contrast']);

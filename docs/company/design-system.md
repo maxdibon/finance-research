@@ -309,9 +309,11 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
   differs is not what went (FS-1227).
 - **Who received what** is logged in the document register's
   distribution log (document-register, "Our documents"): the number and
-  version, the organisation, the recipient's role, the date, how it went
-  (shown, sent or both, and in what form), and whether it was a named copy. A person's name stays on the CRM
-  opportunity, never in git (§1, principle 4).
+  version, the organisation, the recipient's role, the date, who of ours
+  sent it, by name and role, how it went (shown, sent or both, and in
+  what form), and whether it was a named copy. A customer's people are
+  named only on the CRM opportunity, never in git (§1, principle 4); our
+  own are named, so anyone knows whom to ask about a sending (FS-1231).
 - **An institution's own documents** carry its own numbering, not ours:
   its own scheme where it has one, otherwise its document code (three to
   eight letters, unique across our customers, on its customer page), a
