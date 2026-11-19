@@ -25,7 +25,7 @@
 # after a colour below: PowerShell is case-insensitive, so $line would hide $LINE. ASCII only in this
 # file and in a deck script; [char]0x00B7 is the middle dot ($dot here).
 #
-# Icons are the portfolio's line icons (the ICON map in design/portfolio-pdf/pages-rest.js), written
+# Icons are Dibon's line icons, from the one library design/system/icons.js, written
 # as SVG by deck-icons.js to build/deck/icons (git-ignored); Start-Deck writes them if they are
 # missing. Keys include collect gateway escrow mfi sacco recon sme omni suite approvals messaging
 # identity route server compass evidence chat layers bureau rails insights bank shield pin cube key

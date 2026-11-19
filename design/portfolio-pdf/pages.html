@@ -53,14 +53,14 @@ p { margin: 0 0 3mm; }
 .cover .top img { height: 17mm; }
 .cover .top .wordmark { font: 700 8.5pt/1.25 var(--display); letter-spacing: 0.24em; text-transform: uppercase; color: var(--cream); margin-left: 4mm; }
 .cover .prepared { position: absolute; left: 20mm; top: 92mm; font: 600 9.5pt/1.4 var(--display); color: var(--cream); }
-.cover .prepared span { font-size: 7.5pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); margin-right: 2mm; }
+.cover .prepared span { font-size: 7.5pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); margin-right: 2mm; } /* dark ground */
 .cover .title { position: absolute; left: 20mm; right: 20mm; top: 108mm; }
-.cover .kicker { font: 700 9pt/1 var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber); margin-bottom: 7mm; }
+.cover .kicker { font: 700 9pt/1 var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber); margin-bottom: 7mm; } /* dark ground */
 .cover h1 { color: var(--cream); font-weight: 800; font-size: 44pt; line-height: 1.02; letter-spacing: -0.01em; max-width: 150mm; }
-.cover h1 span { color: var(--amber); }
+.cover h1 span { color: var(--amber); } /* dark ground */
 .cover .sub { font: 400 14pt/1.45 var(--body); color: #f0dfe6; max-width: 130mm; margin-top: 8mm; }
 .cover .lineup { position: absolute; left: 20mm; right: 64mm; bottom: 24mm; display: flex; flex-wrap: wrap; row-gap: 1mm; font: 600 8pt/1.6 var(--display); letter-spacing: 0.06em; color: var(--cream); }
-.cover .lineup b { flex-basis: 100%; font-weight: 700; font-size: 7pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); margin-bottom: 1.5mm; }
+.cover .lineup b { flex-basis: 100%; font-weight: 700; font-size: 7pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); margin-bottom: 1.5mm; } /* dark ground */
 .cover .lineup span { white-space: nowrap; }
 .cover .lineup span { margin-right: 4.5mm; display: inline-flex; align-items: center; }
 .cover .lineup span::before { content: ""; width: 1.3mm; height: 1.3mm; background: var(--amber); margin-right: 1.8mm; }
@@ -77,7 +77,7 @@ p { margin: 0 0 3mm; }
 /* Page 3 · who we are */
 .mvv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin: 2mm 0 7mm; }
 .mvv > div { background: var(--aubergine); color: var(--cream); padding: 5mm 5mm 5.5mm; border-radius: 1.5mm; }
-.mvv b { display: block; font: 700 7.5pt/1 var(--display); letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-bottom: 2.5mm; }
+.mvv b { display: block; font: 700 7.5pt/1 var(--display); letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-bottom: 2.5mm; } /* dark ground */
 .map-line { margin: 0 0 2.5mm; font: 700 7.2pt/1.5 var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber-text); }
 .mvv b { display: flex; align-items: center; gap: 2.2mm; }
 .mvv b svg { width: 5.5mm; height: 5.5mm; flex: none; fill: none; stroke: var(--amber); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -116,14 +116,14 @@ p { margin: 0 0 3mm; }
 .layer span { font: 600 10pt/1.35 var(--display); color: var(--aubergine); }
 .records { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; }
 .record { background: var(--aubergine); color: var(--cream); padding: 3.5mm 4mm; border-radius: 1mm; }
-.record b { display: block; font: 700 7pt/1.2 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 1mm; }
+.record b { display: block; font: 700 7pt/1.2 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 1mm; } /* dark ground */
 .record b { display: flex; align-items: center; gap: 1.8mm; }
 .record b svg { width: 4.6mm; height: 4.6mm; flex: none; fill: none; stroke: var(--amber); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .record span { font: 600 9.5pt/1.35 var(--display); }
 .band { margin-top: 9mm; background: var(--aubergine); color: var(--cream); padding: 6mm 7mm; border-radius: 1.5mm; position: relative; overflow: hidden; }
 .band::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 18mm; background: var(--amber); clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%); }
 .band p { margin: 0; max-width: 148mm; font: 700 14pt/1.35 var(--display); }
-.band p span { color: var(--amber); }
+.band p span { color: var(--amber); } /* dark ground */
 .band small { display: block; margin-top: 2.5mm; font: 400 9.5pt/1.4 var(--body); color: #f0dfe6; max-width: 135mm; }
 /* Diagrams: the same language as the web preview. */
 .dg { display: block; width: 100%; height: auto; color: var(--ink); }
@@ -233,9 +233,9 @@ __REST_CSS__
     <h2>{{Who we are|Heading}}</h2>
     <p class="lede">{{Who we are|Intro}}</p>
     <div class="mvv">
-      <div><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 12l6.5-6.5M15.5 4.5h3v3"/></svg>Mission</b><p>{{Who we are|Mission}}</p></div>
-      <div><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 9V6.5M6.3 11.3 4.6 9.8M17.7 11.3l1.7-1.5M7.5 20.5h9"/></svg>Vision</b><p>{{Who we are|Vision}}</p></div>
-      <div><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>Values</b><p>{{Who we are|Values}}</p></div>
+      <div><b>{{icon:mission}}Mission</b><p>{{Who we are|Mission}}</p></div>
+      <div><b>{{icon:vision}}Vision</b><p>{{Who we are|Vision}}</p></div>
+      <div><b>{{icon:values}}Values</b><p>{{Who we are|Values}}</p></div>
     </div>
     <div class="glance">
       <div><div class="big">{{Who we are|At a glance|1|label}}</div><div class="lbl">{{Who we are|At a glance|1|text}}</div></div>

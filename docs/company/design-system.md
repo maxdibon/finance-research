@@ -6,7 +6,7 @@ status: living
 released: 2026.10.15
 owner: Commercial lead
 classification: Internal
-review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226, FS-1227, FS-1224]
+review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226, FS-1227, FS-1224, FS-1229]
 last_reviewed: 2026-11-19
 ---
 
@@ -72,9 +72,30 @@ tokens; a new document starts from the template.
 | Line | `#ead9dc` | Table rules, borders |
 | Money | `#0e7f5a` on `#e2f3ec` | Money in diagrams and tags, nothing else |
 
+**Text on its ground** (FS-1229): every pair of text and ground the
+documents use, with its contrast; 4.5:1 at least for body text, 3:1 for
+large text and labels. The check recomputes each ratio from the tokens,
+and refuses light amber as text in the stylesheets unless the line says
+it sits on a dark ground (`/* dark ground */`).
+
+| Text | Ground | Contrast | Use |
+|---|---|---|---|
+| Ink | Paper | 17.0:1 | Body text |
+| Muted | Paper | 7.5:1 | Leads, asides, captions |
+| Aubergine | Paper | 17.6:1 | Titles |
+| Plum | Paper | 14.2:1 | Headings |
+| Amber text | Paper | 5.7:1 | Amber words on a light ground |
+| Cream | Aubergine | 16.7:1 | Text in the bands |
+| Amber | Aubergine | 10.0:1 | Kickers and accents in the bands |
+| Amber | Plum | 8.1:1 | Accents on plum |
+| Amber | Paper | 1.8:1 | Never: light amber is not text on a light ground |
+
 **Type:** Montserrat for display (titles, headings, kickers, labels, in
 capitals with tracking for the small ones); Source Sans 3 for body text at
-10 point. Word documents use Calibri unless the brand fonts are installed.
+10 point. Word documents and decks use Calibri unless the brand fonts are
+installed: every machine that builds documents installs Montserrat and
+Source Sans 3 (both under the SIL Open Font Licence, from Google Fonts;
+FS-1229).
 
 **Page:** A4; side margins 18 mm; the footer band 12 mm high, with the
 page number in its amber corner.
@@ -99,6 +120,7 @@ page number in its amber corner.
 | Corner line-art | `svg.corner` | A drawn curve in a page's or band's corner |
 | Aside | `.wink` | A kind line in the margin of the argument |
 | Illustration | `svg.illo` | Line drawings: plum lines, amber dashes, green money |
+| Icons | design/system/icons.js | The one library of Dibon's line icons, read by the portfolio, the decks and the templates (FS-1229) |
 | Colophon | `.colophon` | The sign-off at the very end |
 
 ## 4 · Documents, and what each starts from
@@ -106,6 +128,9 @@ page number in its amber corner.
 | Document | Starts from | Notes |
 |---|---|---|
 | Portfolio and its editions | design/portfolio-pdf/ | Its own pages and builder; copy only in docs/marketing/portfolio.md |
+| A scope of work | design/system/scope-template.js, through docx.js | Word, since the customer edits it with us; tracked changes on before it goes; fees by reference to the proposal, never in it |
+| Figures and where they come from | design/system/tie-out.html | One page; each figure as the reader's screen shows it, any other view a note beside it (principle 7) |
+| A meeting record | `dibon meeting <customer> <date>` | Internal: written from the raw notes, which stay in the meeting's folder and are never sent; a summary for the customer, if one goes, is a document of its own |
 | A deck for a meeting | design/system/deck-template.ps1, on design/system/deck.ps1 | PowerPoint on the machine; the portfolio's pages borrowed in their own words; its number, version and "draft" in the footer (§7) |
 | A proposal, a one-pager | The template | Cover in the header band; cards and figures inside |
 | A request or checklist to a bank or partner | The template, as the bank letters do | Numbered questions (`ol.q`); a spreadsheet beside it if they will answer in one |
@@ -210,6 +235,8 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
 | MTG | A deck for a meeting |
 | BNK | Requests to banks |
 | INV | An investment product's terms, the questionnaire on them |
+| SOW | A scope of work |
+| TIE | Figures and where they come from |
 
 - **The number is the document,** across its versions; a serial is never
   reused. Numbers given before 5 November 2026 had no type; each keeps its
@@ -309,3 +336,6 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
 - [ ] Sent as a PDF, without notes or hidden slides, unless the reader
       must write in it; an issued file never edited, a change a new version.
 - [ ] Whimsy within §5.
+- [ ] **A second reader** approved it before it left: the commercial lead
+      for anything going to a customer or partner, or their deputy; never
+      its author (FS-1229).

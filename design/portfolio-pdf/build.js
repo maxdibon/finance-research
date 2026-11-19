@@ -37,6 +37,7 @@ if (!CHROME) throw new Error('No Chrome or Edge found for headless printing');
 const { F } = require(path.join(ROOT, 'design', 'portfolio-preview', 'figures.js'));
 const { rest, CSS } = require(path.join(__dirname, 'pages-rest.js'));
 const { load: loadCopy, inline, pair } = require(path.join(__dirname, 'copy.js'));
+const { icon } = require(path.join(ROOT, 'design', 'system', 'icons.js'));
 const copy = loadCopy();
 const R = rest({ F, copy });
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? (process.argv[i + 1] || '').trim() : null; };
@@ -53,7 +54,8 @@ if (only && !DOC.editions[only]) throw new Error(`no edition "${only}"; document
 // {{...|Field|n}}, or the halves of a "Label: text" entry {{...|Field|n|label}}
 // and {{...|Field|n|text}}. An "em:" prefix highlights with <em> instead of
 // <span>. A list the page shows entry by entry must have exactly as many
-// entries as the page has room for.
+// entries as the page has room for. {{icon:name}} draws a line icon from
+// design/system/icons.js, the one source of Dibon's icons.
 const counted = (s) => s.replace('{products}', R.counts.products).replace('{services}', R.counts.services).replace('{Products}', R.word);
 const prods = copy.section('Products').items();
 const listUse = new Map();
@@ -84,6 +86,7 @@ const SPECIAL = {
 };
 const pagesHtml = fs.readFileSync(path.join(__dirname, 'pages.html'), 'utf8').replace(/\{\{(em:)?([^}]+)\}\}/g, (m, em, ref) => {
   if (SPECIAL[ref]) return SPECIAL[ref]();
+  if (ref.startsWith('icon:')) return icon(ref.slice('icon:'.length));
   return inline(counted(resolve(ref)), em ? 'em' : 'span');
 });
 for (const [key, u] of listUse) {

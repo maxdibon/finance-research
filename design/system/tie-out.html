@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- A tie-out: a customer's figures set against where each comes from
+     (docs/company/design-system.md §1, principle 7, "one figure, one source").
+     The figure the reader's own screen shows is the headline; any other view
+     of it is a note beside it, never in its place. Copy this file, replace the
+     made-up figures with the screen's, and print it:
+       node design/system/build.js <copy>.html
+     Totals only: never a customer's name or a single transaction. -->
+<meta name="dibon-footer" content="DC-FS-RP-TIE-000 v1.0 draft · Dibon Consulting · Figures and sources · 19 November 2026">
+<title>Figures and where they come from</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="dibon.css">
+<style>
+  /* The tie: one line of arithmetic per row, the total ruled off beneath */
+  table.tie { margin: 0; font-size: 8.5pt; }
+  table.tie td { white-space: nowrap; }
+  table.tie td:first-child { width: 100%; }
+  table.tie td { border-bottom: none; padding: 0.8mm 1mm; }
+  table.tie td.op { width: 5mm; text-align: center; font: 700 9pt var(--display); color: var(--plum); }
+  table.tie tr.total td { border-top: 0.4mm solid var(--amber); font-weight: 600; color: var(--aubergine); }
+  td.src, p.src { color: var(--muted); }
+  p.src { font-size: 9pt; }
+  table.figures th:nth-child(1) { width: 31mm; }
+  table.figures th:nth-child(2) { width: 31mm; }
+  table.figures th:nth-child(3) { width: 42mm; }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="brand"><img alt="Dibon" src="__LOGO__"><span class="wordmark">Dibon<br>Consulting</span></div>
+  <div class="kicker">Figures and where they come from</div>
+  <h1>&lt;The work&gt;: the figures, and where each comes from</h1>
+  <div class="meta">Prepared for &lt;Organisation&gt; · DC-FS-RP-TIE-000 · v1.0 draft · 19 November 2026</div>
+</header>
+
+<main>
+  <p class="lead">These are the figures as your screen shows them, under the names it gives them. Where we hold another view of a figure, it is a note beside it, never in its place.</p>
+
+  <h2>1 · The figures</h2>
+  <table class="figures">
+    <thead><tr><th>Figure</th><th class="num">As the screen shows it</th><th>Where it comes from</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Transactions compared</td><td class="num">48,000</td><td class="src">The tool's run of &lt;date&gt;, its summary page</td><td>Of these, 1,200 wait for files still to come; on the rest, 97% match.</td></tr>
+      <tr><td>Matched</td><td class="num">45,400</td><td class="src">The same run, same page</td><td>Matched by the tool itself, with no one's help.</td></tr>
+      <tr><td>Unmatched</td><td class="num">2,600</td><td class="src">The same run, same page</td><td>Includes the 1,200 pending.</td></tr>
+      <tr><td>Pending</td><td class="num">1,200</td><td class="src">The same run, same page</td><td>Waiting for files still to come; falls as they arrive.</td></tr>
+      <tr><td>Open exceptions</td><td class="num">1,400</td><td class="src">The exceptions queue on &lt;date&gt;</td><td>Unmatched, less those pending.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2 · How the figures tie</h2>
+  <p>Each sum uses only the figures above, under the screen's own labels. The share that match is our view, so it sits in a note above, not in the table's second column.</p>
+  <div class="cards">
+    <div class="card"><h3>Compared</h3>
+      <table class="tie"><tbody>
+        <tr><td>Matched</td><td class="op"></td><td class="num">45,400</td></tr>
+        <tr><td>Unmatched</td><td class="op">+</td><td class="num">2,600</td></tr>
+        <tr class="total"><td>Transactions compared</td><td class="op">=</td><td class="num">48,000</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card"><h3>Still open</h3>
+      <table class="tie"><tbody>
+        <tr><td>Unmatched</td><td class="op"></td><td class="num">2,600</td></tr>
+        <tr><td>Pending</td><td class="op">&minus;</td><td class="num">1,200</td></tr>
+        <tr class="total"><td>Open exceptions</td><td class="op">=</td><td class="num">1,400</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card"><h3>The share that match</h3>
+      <table class="tie"><tbody>
+        <tr><td>Transactions compared</td><td class="op"></td><td class="num">48,000</td></tr>
+        <tr><td>Pending</td><td class="op">&minus;</td><td class="num">1,200</td></tr>
+        <tr class="total"><td>With every file in</td><td class="op">=</td><td class="num">46,800</td></tr>
+        <tr class="total"><td>Matched &divide; 46,800</td><td class="op">=</td><td class="num">97%</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <p class="src">97% is 45,400 of 46,800, rounded to the nearest whole per cent.</p>
+
+  <div class="note"><p><strong>Totals only:</strong> no customer's name and no single transaction.</p></div>
+</main>
+</body>
+</html>

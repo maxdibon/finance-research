@@ -1843,6 +1843,42 @@ function checkWords(root) {
 // fingerprint where the document is an original or a record; every DR id
 // cited anywhere in docs/ exists.
 const DOC_REGISTER = path.join('docs', 'governance', 'document-register.md');
+// FS-1229: contrast. The design system's "Text on its ground" table is
+// recomputed from its tokens; light amber as a CSS text colour needs the
+// line to say it sits on a dark ground.
+const AMBER_TEXT_FILES = [path.join('design', 'system', 'dibon.css'), path.join('design', 'portfolio-pdf', 'pages.html'), path.join('design', 'portfolio-pdf', 'pages-rest.js')];
+function contrastOf(a, b) {
+  const lin = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const lum = (h) => { const [r, g, bl] = lin(h); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+}
+function checkContrast(root) {
+  const out = [];
+  const rel = path.join('docs', 'company', 'design-system.md');
+  if (!fs.existsSync(path.join(root, rel))) return out;
+  const text = read(root, rel);
+  const tokens = new Map([...text.matchAll(/^\| ([A-Z][a-z]+(?: [a-z]+)?) \| `(#[0-9a-f]{6})`/gm)].map((m) => [m[1], m[2]]));
+  tokens.set('White', '#ffffff');
+  const lines = text.split('\n');
+  const at = lines.findIndex((l) => /^\| Text \| Ground \| Contrast \|/.test(l));
+  if (at < 0) out.push(fail('contrast', rel, 0, 'no "Text on its ground" table (| Text | Ground | Contrast | Use |) in §2'));
+  for (let i = at + 2; at >= 0 && i < lines.length && lines[i].startsWith('|'); i++) {
+    const [txt, ground, given, use] = lines[i].split('|').slice(1, -1).map((s) => s.trim());
+    if (!tokens.has(txt) || !tokens.has(ground)) { out.push(fail('contrast', rel, i + 1, `"${txt}" on "${ground}": not tokens in §2`)); continue; }
+    const r = contrastOf(tokens.get(txt), tokens.get(ground));
+    if (given !== `${r.toFixed(1)}:1`) out.push(fail('contrast', rel, i + 1, `${txt} on ${ground} is ${r.toFixed(1)}:1, not ${given}`));
+    if (!/^Never/.test(use) && r < 3) out.push(fail('contrast', rel, i + 1, `${txt} on ${ground}, ${r.toFixed(1)}:1, is below 3:1; mark it "Never" or choose another pair`));
+  }
+  for (const f of AMBER_TEXT_FILES) {
+    if (!fs.existsSync(path.join(root, f))) continue;
+    read(root, f).split('\n').forEach((l, i) => {
+      if (/(?<![-\w])color:\s*(?:var\(--amber\)|#fbb236)/i.test(l) && !/::marker/.test(l) && !/dark ground/.test(l)) out.push(fail('contrast', f, i + 1, 'light amber as text: on a light ground use var(--amber-text); on a dark ground say so on the line (/* dark ground */)'));
+    });
+  }
+  return out;
+}
+
 // FS-1227: our numbered documents take the design system's words (§7).
 const NUMBERED_STATUSES = ['draft', 'shared', 'agreed', 'issued', 'superseded', 'withdrawn'];
 const DOC_STATUSES = {
@@ -2192,6 +2228,7 @@ function runAll(root) {
     ...checkRunbooks(root),
     ...checkSettings(root),
     ...checkDocRegister(root, files),
+    ...checkContrast(root),
     ...checkStatus(root, files),
     ...checkStatusGlossary(root),
     ...checkVersions(root),

@@ -812,6 +812,16 @@ test('docregister: a DR row below the register\'s table fails', () => {
   assert.deepStrictEqual(names(f), ['docregister']);
 });
 
+test('contrast: a ratio in the design system\'s table that the tokens do not give fails', () => {
+  const f = runWith((d) => patch(d, path.join('docs', 'company', 'design-system.md'), (t) => t.replace(/(\| Ink \| Paper \| )[0-9.]+:1/, '$19.9:1')));
+  assert.deepStrictEqual(names(f), ['contrast']);
+});
+
+test('contrast: light amber as text in the stylesheet, not marked as on a dark ground, fails', () => {
+  const f = runWith((d) => patch(d, path.join('design', 'system', 'dibon.css'), (t) => `${t}\n.lead-accent { color: var(--amber); }\n`));
+  assert.deepStrictEqual(names(f), ['contrast']);
+});
+
 test('docregister: a status its kind does not allow fails', () => {
   // Roan Capital's table follows the register, so it is refreshed too: only
   // the status rule is left to fail.

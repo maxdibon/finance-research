@@ -60,7 +60,7 @@ a { color: var(--plum); }
 .brand { display: flex; align-items: center; gap: 3mm; }
 .brand img { height: 11mm; }
 .wordmark { font: 700 7pt/1.25 var(--display); letter-spacing: 0.22em; text-transform: uppercase; }
-.kicker { margin-top: 7mm; font: 600 7.5pt/1 var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); }
+.kicker { margin-top: 7mm; font: 600 7.5pt/1 var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); } /* dark ground */
 .head h1 { margin: 3mm 0 0; max-width: 140mm; font: 800 19pt/1.2 var(--display); color: #fff; text-wrap: balance; }
 .head .meta { margin-top: 4mm; font: 600 7.5pt/1 var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-dark); }
 

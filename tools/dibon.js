@@ -759,7 +759,10 @@ const word = {
     const row = rowOfBranch();
     if (!row) stop('Start the work first (dibon start "…"), so the meeting has its register row.');
     fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
-    fs.writeFileSync(path.join(ROOT, dir, 'record.md'), `# ${who} · meeting · ${date} · record\n\nInternal (${row}). Not in git: it holds ${who}'s answers. Roles, not names.\n\n| Q | Asked | Where it lands | Answer | Owner | By |\n|---|---|---|---|---|---|\n| 1 | | | | | |\n\n**Afterwards:** each answer with dibon answered; documents with dibon received; a note for ${who} with dibon note.\n`);
+    // FS-1229: one shape for every meeting record. Raw notes and any note-taker's
+    // transcript stay in this folder and are never sent; this record is written
+    // from them, and a summary for the customer, if one goes, is a document of its own.
+    fs.writeFileSync(path.join(ROOT, dir, 'record.md'), `# ${who} · meeting · ${date} · record\n\nInternal (${row}). Not in git: it holds ${who}'s answers. Roles, never names. Written from the raw notes in this folder, which stay here and are never sent.\n\n**Who was there:** for ${who}, (roles); for Dibon, (roles).\n**Notes:** taken by (role). A note-taker used: no / yes, everyone told at the start and agreed (LQ-57).\n\n## Decided\n\n1. \n\n## Actions\n\n| # | Action | Owner (role) | By |\n|---|---|---|---|\n| 1 | | | |\n\n## Asked and answered\n\n| Q | Asked | Where it lands | Answer | Owner | By |\n|---|---|---|---|---|---|\n| 1 | | | | | |\n\n## Shown or sent\n\nEach with its number and a row in the distribution log (design-system §7).\n\n**Afterwards:** each answer with dibon answered; documents with dibon received; a note for ${who} with dibon note. A summary for ${who}, if one goes, is a document of its own, \"shared\", never these notes.\n`);
     const dr = registerRow({ party: who, title: `Meeting record (${date})`, summary: `What was said and agreed at the meeting of ${date}, kept for us`, kind: 'Working', version: '—', status: 'internal', date, from: 'Dibon', where: `\`${dir}/\``, print: '—', rows: row }, id);
     say(`Meeting record opened: ${dir}/record.md (outside git), registered as ${dr}.`);
   },

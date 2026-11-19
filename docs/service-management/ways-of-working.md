@@ -6,8 +6,8 @@ status: living
 released: 2026.10.16
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-701, FS-743, FS-745, FS-746, FS-747, FS-749, FS-750, FS-751, FS-753, FS-755, FS-756, FS-757, FS-846, FS-847, FS-848, FS-849, FS-853, FS-865, FS-902, FS-903, FS-904, FS-905, FS-896, FS-888, FS-889, FS-890, FS-891, FS-892, FS-922, FS-931, FS-1053, FS-1193, FS-1196]
-last_reviewed: 2026-11-14
+review_ids: [FS-701, FS-743, FS-745, FS-746, FS-747, FS-749, FS-750, FS-751, FS-753, FS-755, FS-756, FS-757, FS-846, FS-847, FS-848, FS-849, FS-853, FS-865, FS-902, FS-903, FS-904, FS-905, FS-896, FS-888, FS-889, FS-890, FS-891, FS-892, FS-922, FS-931, FS-1053, FS-1193, FS-1196, FS-1229]
+last_reviewed: 2026-11-19
 ---
 
 # Ways of working
@@ -173,6 +173,11 @@ protected main branch. Nobody pushes to main.
 | Operations | docs/service-management/, operating-model.md, business-continuity.md | Operations lead |
 | Commercial | docs/marketing/, partners.md, competitors.md | Commercial lead |
 | Tools | tools/, design/ | Engineering lead |
+
+**Anything that leaves for a customer or partner** is approved by the
+commercial lead as well, whatever its path, or by their deputy; never by
+its author (design-system §8, FS-1229). GitHub cannot say "whatever its
+path", so the reviewer adds the commercial lead to the pull request.
 
 **Labels** say what a pull request is: `kind::standard`, `kind::normal`,
 `kind::emergency`; `release::R1a`, `release::R1b`; `architecture` (§3).
