@@ -792,6 +792,26 @@ test('docregister: a numbered document with a status outside the design system\'
   assert.deepStrictEqual(names(f), ['docregister']);
 });
 
+test('docregister: a document number whose serial is already used in its kind fails', () => {
+  const f = runWith((d) => patch(d, path.join('docs', 'governance', 'document-register.md'), (t) => t.replace('| DC-FS-QN-INV-006 | Roan Capital: the investment', '| DC-FS-QN-INV-005 | Roan Capital: the investment')));
+  assert.deepStrictEqual(names(f), ['docregister']);
+});
+
+test('docregister: a document number whose type is not a code in the design system fails', () => {
+  const f = runWith((d) => patch(d, path.join('docs', 'governance', 'document-register.md'), (t) => t.replace('| DC-FS-LT-BNK-001 |', '| DC-FS-LT-XYZ-001 |')));
+  assert.deepStrictEqual(names(f), ['docregister']);
+});
+
+test('docregister: the portfolio\'s version file and the register disagreeing fails', () => {
+  const f = runWith((d) => patch(d, path.join('design', 'portfolio-pdf', 'document.json'), (t) => t.replace('"version": "1.3"', '"version": "1.4"')));
+  assert.deepStrictEqual(names(f), ['docregister']);
+});
+
+test('docregister: a DR row below the register\'s table fails', () => {
+  const f = runWith((d) => patch(d, path.join('docs', 'governance', 'document-register.md'), (t) => { const L = t.split('\n'); const i = L.findIndex((l) => l.startsWith('| DR-088 |')); const [r] = L.splice(i, 1); return `${L.join('\n').trimEnd()}\n${r}\n`; }));
+  assert.deepStrictEqual(names(f), ['docregister']);
+});
+
 test('docregister: a status its kind does not allow fails', () => {
   // Roan Capital's table follows the register, so it is refreshed too: only
   // the status rule is left to fail.

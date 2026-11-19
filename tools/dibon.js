@@ -541,7 +541,12 @@ function registerRow(o, customer) {
   const t = read('docs/governance/document-register.md');
   const ids = reg.parse(t).rows.map((r) => +r.id.slice(3));
   const id = `DR-${String(Math.max(...ids) + 1).padStart(3, '0')}`;
-  write('docs/governance/document-register.md', `${t.trimEnd()}\n${reg.row({ ...o, id })}\n`);
+  // FS-1226: after the last DR row, inside the register's table; the end of
+  // the file is below the numbered documents and would render as their table.
+  const lines = t.split('\n');
+  const last = lines.reduce((a, l, i) => (/^\| DR-\d{3} \|/.test(l) ? i : a), -1);
+  lines.splice(last + 1, 0, reg.row({ ...o, id }));
+  write('docs/governance/document-register.md', lines.join('\n'));
   if (customer && fs.existsSync(path.join(ROOT, 'docs', 'customers', `${customer}.md`))) reg.refresh(ROOT, customer);
   return id;
 }

@@ -1894,6 +1894,50 @@ function checkDocRegister(root, files) {
       if (!NUMBERED_STATUSES.includes(c[4])) out.push(fail('docregister', DOC_REGISTER, i + 1, `${c[0]}: status "${c[4]}" is not one of ${NUMBERED_STATUSES.join(', ')} (design-system §7)`));
     }
   }
+  // FS-1226: a document's number. Its kind and type are codes in the design
+  // system's §7, its serial is used once within its kind, every sending in
+  // the distribution log names a number listed here, and the portfolio's rows
+  // agree with its own version file. Every DR row sits in the register's table.
+  {
+    const lines = read(root, DOC_REGISTER).split('\n');
+    const head = lines.findIndex((l) => l.startsWith('| Id | Party |'));
+    let end = head + 2; while (head >= 0 && end < lines.length && lines[end].startsWith('|')) end++;
+    lines.forEach((l, i) => { const m = l.match(/^\| (DR-\d{3}) \|/); if (m && head >= 0 && (i < head || i >= end)) out.push(fail('docregister', DOC_REGISTER, i + 1, `${m[1]}: outside the register's table, so it renders as part of another table`)); });
+    const dsRel = path.join('docs', 'company', 'design-system.md');
+    const ds = fs.existsSync(path.join(root, dsRel)) ? read(root, dsRel) : '';
+    const s7 = ds.slice(Math.max(0, ds.search(/^## 7 /m)), ds.search(/^## 8 /m) > 0 ? ds.search(/^## 8 /m) : undefined);
+    const kinds = new Set([...s7.matchAll(/^\| [^|\n]+ \| ([A-Z]{2}) \|/gm)].map((m) => m[1]));
+    const types = new Set([...s7.matchAll(/^\| ([A-Z]{3}) \| /gm)].map((m) => m[1]));
+    const numbered = new Map(); const serials = new Map();
+    const start = lines.findIndex((l) => l.trim() === '**Numbered documents:**');
+    for (let i = start + 1; start >= 0 && i < lines.length && !/^\*\*/.test(lines[i].trim()); i++) {
+      const c = lines[i].split('|').slice(1, -1).map((s) => s.trim());
+      if (!/^DC-FS-/.test(c[0] || '')) continue;
+      const at = (msg) => out.push(fail('docregister', DOC_REGISTER, i + 1, `${c[0]}: ${msg}`));
+      const m = c[0].match(/^DC-FS-([A-Z]{2})-([A-Z]{3})-(\d{3})$/);
+      if (!m) { at('not a number of the form DC-FS-<kind>-<type>-<serial> (design-system §7)'); continue; }
+      if (numbered.has(c[0])) at('listed twice');
+      numbered.set(c[0], { version: c[3], status: c[4] });
+      if (ds && !kinds.has(m[1])) at(`its kind "${m[1]}" is not a code in design-system §7`);
+      if (ds && !types.has(m[2])) at(`its type "${m[2]}" is not a code in design-system §7; add it there first`);
+      if (c[2] !== m[1]) at(`its Kind column says "${c[2]}", its number "${m[1]}"`);
+      const key = `${m[1]}-${m[3]}`;
+      if (serials.has(key)) at(`serial ${m[3]} is already ${serials.get(key)}'s: a serial is never reused within its kind`); else serials.set(key, c[0]);
+    }
+    const dl = lines.findIndex((l) => l.trim().startsWith('**Distribution log:**'));
+    for (let i = dl + 1; dl >= 0 && i < lines.length && !/^(#|\*\*)/.test(lines[i].trim()); i++) {
+      const c = lines[i].split('|').slice(1, -1).map((s) => s.trim());
+      if (/^DC-FS-/.test(c[0] || '') && !numbered.has(c[0])) out.push(fail('docregister', DOC_REGISTER, i + 1, `${c[0]}: in the distribution log, but not among the numbered documents`));
+    }
+    const djRel = path.join('design', 'portfolio-pdf', 'document.json');
+    if (fs.existsSync(path.join(root, djRel))) {
+      for (const e of Object.values(JSON.parse(read(root, djRel)).editions || {})) {
+        const r = numbered.get(e.id);
+        if (!r) out.push(fail('docregister', DOC_REGISTER, 0, `${e.id}: in ${djRel}, but not among the numbered documents`));
+        else if (r.version !== e.version || r.status !== e.status) out.push(fail('docregister', DOC_REGISTER, 0, `${e.id}: the register says ${r.version}, ${r.status}; ${djRel} says ${e.version}, ${e.status}`));
+      }
+    }
+  }
   // FS-857: each customer page's §6 holds its documents, generated from the
   // register; a stale or missing table fails, and says how to refresh it.
   const custDir = path.join(root, 'docs', 'customers');

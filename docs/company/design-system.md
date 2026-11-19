@@ -52,6 +52,10 @@ tokens; a new document starts from the template.
    check fails on one in the portfolio's copy.
 6. **Look at it.** Render every page and look before sending; measuring is
    not looking.
+7. **One figure, one source.** A figure the reader also sees elsewhere, on
+   a dashboard, a statement or their own records, is shown as they see it
+   and under their label; any other view of it goes in a note beside it,
+   never in its place (FS-1225, FS-1226).
 
 ## 2 · Tokens
 
@@ -102,6 +106,7 @@ page number in its amber corner.
 | Document | Starts from | Notes |
 |---|---|---|
 | Portfolio and its editions | design/portfolio-pdf/ | Its own pages and builder; copy only in docs/marketing/portfolio.md |
+| A deck for a meeting | design/system/deck-template.ps1, on design/system/deck.ps1 | PowerPoint on the machine; the portfolio's pages borrowed in their own words; its number, version and "draft" in the footer (§7) |
 | A proposal, a one-pager | The template | Cover in the header band; cards and figures inside |
 | A request or checklist to a bank or partner | The template, as the bank letters do | Numbered questions (`ol.q`); a spreadsheet beside it if they will answer in one |
 | A letter | The template, `.head.compact`; or Word through docx.js when the reader will edit it | Signature by role |

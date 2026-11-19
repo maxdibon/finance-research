@@ -144,7 +144,7 @@ three before the first commit.
   portfolio were not gone through. No pilot: our team drafts a scope,
   Flex Money adds to it, it goes to the directors with the commercials
   apart, and they decide. Their concern is partners who send no
-  statements. The papers are in clients/flexmoney/meetings/meeting-2026-11-18/,
+  statements. The papers are in clients/flexmoney/ (meeting-2026-11-18/, issued/, originals/),
   outside git: our team's debrief, Flex Money's own review deck, and the
   deck as presented, which is the copy of record for DC-FS-DK-MTG-002
   v1.0. **The deck is not corrected** (his word): they have what was
@@ -190,13 +190,11 @@ three before the first commit.
   next version, one set of status words from the register's own (draft,
   internal, shared, agreed, issued, superseded, withdrawn), the shelf
   (Odoo Documents in Kenya, still to set up) and a fingerprinted Record
-  for every copy that leaves. **Waiting on his word:** registering what we receive,
-  which is still the question of 14 November on Flex Money's documents;
-  one layout for every client's folder; a check on document numbers;
-  "one figure, one source" as a seventh principle; the team's chat
-  (FS-759); and the deck's builder into the design system: it is kept
-  for now in build/proposals/flex-money-deck/, outside git, and builds
-  the draft, not the copy presented.
+  for every copy that leaves. Settled on 19 November too: "one figure,
+  one source" (principle 7), a check on document numbers, a deck template
+  in design/system/, Flex Money's documents registered (DR-080 to
+  DR-088) and one layout for a client's folder. **Waiting on his word:**
+  the shelf's workspace in Odoo, to set up; the team's chat (FS-759).
 - **Legal questions raised since the 14th:** LQ-47 to LQ-53 and LQ-57
   are this session's (LQ-52, real data on a server abroad; LQ-53,
   supplying the system a licensee transacts on; LQ-57, AI note-takers in
