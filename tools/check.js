@@ -1622,7 +1622,7 @@ const LIFECYCLES = {
 function statusesFor(kind) {
   if (kind === 'spec') return SPEC_STATUSES;
   if (kind === 'journey') return JOURNEY_STATUSES;
-  if (kind === 'outreach') return ['draft', 'sent', 'answered', 'withdrawn'];
+  if (kind === 'outreach') return ['draft', 'shared', 'answered', 'withdrawn'];
   if (kind === 'product-version') return ['proposed', 'draft', 'awaiting-approval', 'awaiting-cbk', 'active', 'retired'];
   if (LIFECYCLES.living.includes(kind)) return ['living'];
   if (LIFECYCLES.agreed.includes(kind)) return ['draft', 'agreed', 'superseded'];
@@ -1645,6 +1645,7 @@ function statusSets() {
     Capabilities: { statuses: STATUSES },
     'Register rows (REVIEW.md)': { statuses: REVIEW_STATUSES },
     'Documents held with a party (the document register)': { statuses: [...new Set(Object.values(DOC_STATUSES).flat())] },
+    'Our numbered documents (the document register)': { statuses: NUMBERED_STATUSES },
     'Partner candidates (partners.md)': { statuses: STAGES },
     'Partner decisions (partners.md)': { statuses: DECISION_STATUSES },
     "A document's release line": { statuses: ['unreleased', 'YYYY.MM.DD'] },
@@ -1842,6 +1843,8 @@ function checkWords(root) {
 // fingerprint where the document is an original or a record; every DR id
 // cited anywhere in docs/ exists.
 const DOC_REGISTER = path.join('docs', 'governance', 'document-register.md');
+// FS-1227: our numbered documents take the design system's words (§7).
+const NUMBERED_STATUSES = ['draft', 'shared', 'agreed', 'issued', 'superseded', 'withdrawn'];
 const DOC_STATUSES = {
   Original: ['kept', 'to keep'],
   Record: ['kept', 'to keep'],
@@ -1880,6 +1883,16 @@ function checkDocRegister(root, files) {
     const ids = rows.match(/FS-\d{3,4}/g) || [];
     if (!ids.length) at('no register row (FS id) behind it');
     for (const id of ids) if (!review.has(id)) at(`cites ${id}, which REVIEW.md does not have`);
+  }
+  // FS-1227: each numbered document's status is one of the design system's words.
+  {
+    const lines = read(root, DOC_REGISTER).split('\n');
+    const start = lines.findIndex((l) => l.trim() === '**Numbered documents:**');
+    for (let i = start + 1; start >= 0 && i < lines.length && !/^\*\*/.test(lines[i].trim()); i++) {
+      const c = lines[i].split('|').slice(1, -1).map((s) => s.trim());
+      if (!/^DC-FS-/.test(c[0] || '')) continue;
+      if (!NUMBERED_STATUSES.includes(c[4])) out.push(fail('docregister', DOC_REGISTER, i + 1, `${c[0]}: status "${c[4]}" is not one of ${NUMBERED_STATUSES.join(', ')} (design-system §7)`));
+    }
   }
   // FS-857: each customer page's §6 holds its documents, generated from the
   // register; a stale or missing table fails, and says how to refresh it.

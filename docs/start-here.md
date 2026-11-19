@@ -6,8 +6,8 @@ status: living
 released: 2026.10.16
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-492, FS-534, FS-537, FS-631, FS-637, FS-660, FS-714, FS-719, FS-744, FS-745, FS-753, FS-781, FS-855, FS-896, FS-973, FS-981, FS-1053]
-last_reviewed: 2026-10-30
+review_ids: [FS-492, FS-534, FS-537, FS-631, FS-637, FS-660, FS-714, FS-719, FS-744, FS-745, FS-753, FS-781, FS-855, FS-896, FS-973, FS-981, FS-1053, FS-1227]
+last_reviewed: 2026-11-19
 ---
 
 # Start here
@@ -168,13 +168,14 @@ approves the document.
 |---|---|---|
 | Documents kept current | **living** (kept true as things change; never finished) | Kinds: `register`, `index`, `overview`, `plan`, `delivery`, `product`, `shared-service`, `channel`, `checklist`, `guide`, `service`, `law`. E.g. docs/delivery/delivery-plan.md, docs/governance/document-register.md, this page |
 | Documents that are agreed | **draft** (read it, but do not rely on it yet) · **agreed** (the approving role's go, its code owner in ways-of-working.md §2) · **superseded** (replaced by a later document it names; kept for the record) | Kinds: `architecture`, `policy`, `handbook`, `manual`, `partner-model`, `marketing`, `review` (a component reviewed at a date, superseded by the next review, FS-973). E.g. docs/governance/rules.md (agreed), docs/architecture/README.md (draft) |
-| Outreach letters | **draft** · **sent** (it keeps its own version, as it travels alone) · **answered** (the answer recorded where it belongs) · **withdrawn** (not sent after all, or taken back) | E.g. docs/outreach/liquid-partner-request.md (draft), docs/outreach/api-requests.md (withdrawn) |
+| Outreach letters | **draft** · **shared** (sent to the party for its answer; it keeps its own version, as it travels alone) · **answered** (the answer recorded where it belongs) · **withdrawn** (not sent after all, or taken back) | E.g. docs/outreach/liquid-partner-request.md (draft), docs/outreach/api-requests.md (withdrawn) |
 | Product versions | **proposed** (drafted by Dibon, for the institution to adopt or reject; FS-981) · **draft** (the institution's own, written or adopted by it; private) · **awaiting-approval** (the institution's own) · **awaiting-cbk** (the Central Bank of Kenya's, where the law asks; still private) · **active** (loans are written on it, and its terms are public: decisions, FS-803) · **retired** (no new loans; the loans made under it keep its terms) | E.g. docs/products/roan-capital-30-day-loan-v1.md (draft) |
 | Specs | **draft** · **agreed** (the owner's go; from then on changed only through change enablement) · **building** (code is being written against it) · **built** (its acceptance tests pass) | E.g. docs/specs/lender-rules.md (draft) |
 | Journeys | **draft** · **agreed** (the owner's go) · **validated** (walked through with real users, named in `validated_with`) · **tested** (its acceptance items pass) | E.g. docs/journeys/loan-to-disbursement.md |
 | Capabilities | **Planned** (intended) · **Designed** (specified well enough to build) · **Built** (code exists and its tests pass; not yet in use) · **Live** (a customer uses it). Say "built" or "live" only when it is | E.g. MF-01, AC-05 |
 | Register rows (REVIEW.md) | **OPEN** (rated Critical, High, Medium or Low) · **DECIDED** (decided, and the change made) · **ANSWERED** (a question answered; nothing to change) · **DECLINED** (not done, with the reason) | E.g. FS-202 (open, Critical), FS-852 (decided) |
 | Documents held with a party (the document register) | Originals and records: **to keep** (registered, not yet in the party's folder) · **kept** (as received or sent: read-only, fingerprinted; rules, Dibon 11). Our working documents: **draft** · **shared** (with the party, for comment) · **agreed** (by both sides) · **superseded** (a later version is registered) · **withdrawn** · **internal** (ours alone, never shared) | E.g. DR-007 (kept), DR-018 (draft), DR-016 (internal) |
+| Our numbered documents (the document register) | **draft** (being written; not shared outside) · **shared** (sent to a named party for comment, and logged; still changing) · **agreed** (accepted by both parties: a joint document, or an agreement once signed) · **issued** (released on the owner's word as a version; never edited again) · **superseded** (a newer version issued or agreed; kept as it went) · **withdrawn** (taken back, or abandoned before issue) | The design system's words (§7). E.g. DC-FS-PF-FUL-001 (issued), DC-FS-QN-PRD-005 (draft) |
 | Partner candidates (partners.md) | **Candidate** (named, not contacted) · **Contacted** · **In discussion** · **Onboarding** (terms agreed; integration or paperwork under way) · **Live** · **Unconfirmed** (sources disagree on the stage) · **Parked** · **Declined** | E.g. PT-01, PT-03 (unconfirmed) |
 | Partner decisions (partners.md) | **OPEN** · **DECIDED** (with the criteria it rests on) · **PARKED** | E.g. SD-01 |
 | A document's release line | **unreleased** (new since the last release, or a template) · **YYYY.MM.DD** (the release its content last changed in, such as 2026.10.15; a release moves it, never a person: rules, Dibon 12) | Every document's front matter, e.g. `released: 2026.10.15` |

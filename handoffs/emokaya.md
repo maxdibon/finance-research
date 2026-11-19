@@ -186,10 +186,11 @@ three before the first commit.
 - **Our documents' names, numbers and comments** (FS-1226, FS-1227): the
   design system's §7 now says draft on the page and in the name, an
   issued file never edited, and a PDF for what leaves. **All colleagues
-  will use GitHub** (his word). **Waiting on his word:** three lines on
-  how the next version's drafts are named; one ladder of status (draft,
-  draft for comment, issued, signed, superseded); the shelf for issued
-  files; a fingerprint of each issued file; registering what we receive,
+  will use GitHub** (his word). Settled on 19 November: drafts of the
+  next version, one set of status words from the register's own (draft,
+  internal, shared, agreed, issued, superseded, withdrawn), the shelf
+  (Odoo Documents in Kenya, still to set up) and a fingerprinted Record
+  for every copy that leaves. **Waiting on his word:** registering what we receive,
   which is still the question of 14 November on Flex Money's documents;
   one layout for every client's folder; a check on document numbers;
   "one figure, one source" as a seventh principle; the team's chat

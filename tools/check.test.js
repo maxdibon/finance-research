@@ -787,6 +787,11 @@ test('docregister: citing a DR id the register does not have fails', () => {
   assert.deepStrictEqual(names(f), ['docregister']);
 });
 
+test('docregister: a numbered document with a status outside the design system\'s words fails', () => {
+  const f = runWith((d) => patch(d, path.join('docs', 'governance', 'document-register.md'), (t) => t.replace('| PF | 1.3 | issued |', '| PF | 1.3 | final |')));
+  assert.deepStrictEqual(names(f), ['docregister']);
+});
+
 test('docregister: a status its kind does not allow fails', () => {
   // Roan Capital's table follows the register, so it is refreshed too: only
   // the status rule is left to fail.

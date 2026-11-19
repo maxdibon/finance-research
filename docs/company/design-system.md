@@ -249,7 +249,9 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
   "kept" or "to keep", which says where it sits, not how far it has got.
   "Final" and "signed" are not statuses. Registers and guides that are
   never finished stay "living"; specs and journeys keep the steps they
-  have after "agreed" (building, built; validated, tested).
+  have after "agreed" (building, built; validated, tested), outreach
+  letters keep "answered", and a product version keeps its own, which
+  follow the product at the institution, not the document.
 - **Once issued, a file is not edited.** Any change, however small, is a
   new version with a file of its own (the third place for a correction).
   The copy that was shown or sent is the copy of record, kept as it went.
@@ -258,6 +260,20 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
   by whoever holds it; it stays with us. Where the reader must write in it
   (a questionnaire, a letter they will mark up, §4), the Word file goes,
   and the distribution log says so.
+- **The shelf.** Every issued file, and every copy that leaves, is kept
+  in Odoo Documents, in Kenya: one workspace, "Issued documents", a folder
+  for each document number, each file under its name above. It is where a
+  colleague finds what to send. Not in git, since a copy can carry a
+  customer's figures; not GitHub's releases, which sit outside Kenya and
+  which customers cannot reach. Until the workspace is set up, issued
+  files sit in build/ on the owner's machine, where no colleague can find
+  them (FS-1227).
+- **A fingerprint for every copy that leaves.** The copy that went is
+  kept as a Record in the document register, with the first twelve
+  characters of its SHA-256 (`require('./tools/originals').sha256(file)`),
+  and the distribution log names that row in its Record column. Anyone
+  holding the file can match it; a file on the shelf whose fingerprint
+  differs is not what went (FS-1227).
 - **Who received what** is logged in the document register's
   distribution log (document-register, "Our documents"): the number and
   version, the organisation, the recipient's role, the date, how it went
@@ -277,7 +293,9 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
 - [ ] The footer label says what it is and when.
 - [ ] No register ids, no names (except a named copy's recipient, logged),
       no customer data.
-- [ ] Its number and version in the footer (§7), and its sending logged.
+- [ ] Its number and version in the footer (§7), and its sending logged,
+      with the copy that went kept as a fingerprinted Record and placed on
+      the shelf.
 - [ ] Where it cites regulations, its last page lists them (tools/regulations-page.py for Word; tools/citations.js --external otherwise).
 - [ ] Made from its kind's template, in the right look (§6).
 - [ ] A version for anything a reader will hold, and the status "draft"
