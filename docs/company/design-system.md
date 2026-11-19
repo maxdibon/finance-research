@@ -6,7 +6,7 @@ status: living
 released: 2026.10.15
 owner: Commercial lead
 classification: Internal
-review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226, FS-1227]
+review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226, FS-1227, FS-1224]
 last_reviewed: 2026-11-19
 ---
 
@@ -204,6 +204,7 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
 | BCH | The bank channel proposal |
 | MTG | A deck for a meeting |
 | BNK | Requests to banks |
+| INV | An investment product's terms, the questionnaire on them |
 
 - **The number is the document,** across its versions; a serial is never
   reused. Numbers given before 5 November 2026 had no type; each keeps its
