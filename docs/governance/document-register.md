@@ -6,8 +6,8 @@ status: living
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225]
-last_reviewed: 2026-11-18
+review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225, FS-1228]
+last_reviewed: 2026-11-19
 ---
 
 # Document register
@@ -122,6 +122,7 @@ Record, under its party.
 | DC-FS-QN-PRD-002 | Roan Capital: Motor Vehicle, its questionnaire, parts A to C in one file | QN | 0.2 | draft | — | tools/products/questionnaires.js |
 | DC-FS-QN-PRD-003 | Roan Capital: Title Deed, its questionnaire, parts A to C in one file | QN | 0.2 | draft | — | tools/products/questionnaires.js |
 | DC-FS-QN-ROL-004 | Roan Capital: roles, approvals and going live | QN | 0.2 | draft | — | design/system/docx.js |
+| DC-FS-QN-PRD-005 | Roan Capital: Biashara, our questions, and the loan from first day to last | QN | 1.0 | draft | — | Kept with the client's papers, outside git: a Markdown file built from diagrams drawn by a script beside it (DR-076) |
 | DC-FS-TM-ONB-001 | Onboarding pack for an institution's business customers and partners | TM | 0.1 | draft | — | docs/templates/onboarding-pack.md |
 | DC-FS-TM-FBK-002 | An institution's fallback for a platform outage, starter template (from runbooks/institution-fallback) | TM | 0.1 | draft | — | design/system/docx.js |
 
@@ -149,3 +150,4 @@ CRM opportunity).
 | DR-073 | Roan Capital | Logbook upload process | Roan Capital's logbook steps with NTSA: verify, joint registration, hold, discharge; found in Dibon's shared drive, in drive-2026-11-05/ | Original | — | kept | 2026-11-05 | Dibon's shared drive, found by Eric | `clients/roan-capital/originals/` | `7ee2206df0cc` | FS-1114, FS-1148 |
 | DR-074 | Roan Capital | Scope in natural language | The scope of services for the services agreement, dated 5 November 2026; found in Dibon's shared drive, in drive-2026-11-05/ | Original | — | kept | 2026-11-05 | Dibon's shared drive, found by Eric | `clients/roan-capital/originals/` | `bff6e6c4405e` | FS-1114, FS-1148 |
 | DR-075 | Roan Capital | Email, more questions on Biashara after v0.8 | Our draft follow-up to the Biashara questionnaire's v0.8, which went to Roan Capital on 18 November; not sent. v0.4 on the owner's answers: the credit committee in place of the approval chain, each member approving on the platform and whoever brought a loan in not approving it; each charge's amount, who receives it and how it is shared, with its bank's tariff asked for; the 14-day loan day by day, with cooling-off, grace, default and the collection steps on a timeline; whether the smallest loan should be KES 5,000; one note on v0.8's wording. English only is confirmed and no longer asked | Working | 0.4 | draft | 2026-11-18 | Dibon | `clients/roan-capital/working/` | — | FS-1224 |
+| DR-076 | Roan Capital | Biashara: our questions, and the loan from first day to last (DC-FS-QN-PRD-005) | Our draft for Roan Capital: the loan day by day, drawn as timelines one character a day for the 14-day and 30-day loans, with and without the grace, through to the sale of its security, and a table of who does what at each step; and ten questions: the credit committee, each charge's amount, who receives it and how it is shared, the periods, the 14-day loan's steps, the default run, debt collectors, the auctioneer, household items as security, the guarantor, the smallest loan. Not sent | Working | 1.0 | draft | 2026-11-19 | Dibon | `clients/roan-capital/working/` | — | FS-1228, FS-1224 |

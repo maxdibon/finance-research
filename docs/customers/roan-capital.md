@@ -8,7 +8,7 @@ released: 2026.10.16
 owner: Delivery lead
 classification: Internal
 review_ids: [FS-395, FS-397, FS-398, FS-399, FS-400, FS-401, FS-402, FS-403, FS-413, FS-414, FS-415, FS-423, FS-431, FS-435, FS-449, FS-453, FS-500, FS-516, FS-517, FS-531, FS-532, FS-533, FS-551, FS-556, FS-561, FS-562, FS-565, FS-570, FS-571, FS-574, FS-581, FS-582, FS-583, FS-586, FS-618, FS-619, FS-620, FS-622, FS-674, FS-680, FS-681, FS-755, FS-763, FS-765, FS-767, FS-768, FS-769, FS-773, FS-775, FS-793, FS-805, FS-806, FS-808, FS-811, FS-807, FS-812, FS-827, FS-831, FS-830, FS-835, FS-837, FS-838, FS-845, FS-903, FS-957, FS-965, FS-978, FS-979, FS-981, FS-982, FS-1050, FS-1058, FS-1053, FS-1079, FS-1091, FS-1098, FS-1110, FS-1113, FS-1114, FS-1115, FS-1132, FS-1133, FS-1148]
-last_reviewed: 2026-11-18
+last_reviewed: 2026-11-19
 ---
 
 # Roan Capital — delivery map
@@ -319,6 +319,7 @@ product drafts themselves are in docs/products/ by exception (FS-806).
 | DR-073 | Logbook upload process | Roan Capital's logbook steps with NTSA: verify, joint registration, hold, discharge; found in Dibon's shared drive, in drive-2026-11-05/ | Original | kept | 2026-11-05 | Dibon's shared drive, found by Eric |
 | DR-074 | Scope in natural language | The scope of services for the services agreement, dated 5 November 2026; found in Dibon's shared drive, in drive-2026-11-05/ | Original | kept | 2026-11-05 | Dibon's shared drive, found by Eric |
 | DR-075 | Email, more questions on Biashara after v0.8 | Our draft follow-up to the Biashara questionnaire's v0.8, which went to Roan Capital on 18 November; not sent. v0.4 on the owner's answers: the credit committee in place of the approval chain, each member approving on the platform and whoever brought a loan in not approving it; each charge's amount, who receives it and how it is shared, with its bank's tariff asked for; the 14-day loan day by day, with cooling-off, grace, default and the collection steps on a timeline; whether the smallest loan should be KES 5,000; one note on v0.8's wording. English only is confirmed and no longer asked | Working | draft | 2026-11-18 | Dibon |
+| DR-076 | Biashara: our questions, and the loan from first day to last (DC-FS-QN-PRD-005) | Our draft for Roan Capital: the loan day by day, drawn as timelines one character a day for the 14-day and 30-day loans, with and without the grace, through to the sale of its security, and a table of who does what at each step; and ten questions: the credit committee, each charge's amount, who receives it and how it is shared, the periods, the 14-day loan's steps, the default run, debt collectors, the auctioneer, household items as security, the guarantor, the smallest loan. Not sent | Working | draft | 2026-11-19 | Dibon |
 
 **Earlier versions,** replaced or withdrawn (18):
 

@@ -115,8 +115,12 @@ three before the first commit.
   there): the committee, each charge's amount, who receives it and how
   it is shared, the 14-day loan on a timeline, the smallest loan. It is
   his to read, change and send. The timeline assumes the seven-day grace
-  discussed, which Roan Capital's written answer contradicts. The script
-  that draws the loan diagrams is beside the draft, loan-timeline.js.
+  discussed, which Roan Capital's written answer contradicts. Its
+  questions, with the loan's diagrams through to recovery and who does
+  what, are now one document, DC-FS-QN-PRD-005 v1.0, a draft (DR-076),
+  beside it, built by the scripts in biashara-timeline/ there; v0.4 of
+  the email still has the guarantor called too early (FS-1228), and could
+  become its cover note.
 - **Charges, taxes and the transaction model** (FS-1228; LQ-58): read
   out of the specifications for him. The model's charge is a fee, a tax
   or a rail's charge, and does not say who receives it. Two proposals
