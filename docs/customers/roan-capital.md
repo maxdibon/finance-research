@@ -320,6 +320,7 @@ product drafts themselves are in docs/products/ by exception (FS-806).
 | DR-074 | Scope in natural language | requirements | The scope of services for the services agreement, dated 5 November 2026; found in Dibon's shared drive, in drive-2026-11-05/ | Original | kept | 2026-11-05 | Dibon's shared drive, found by Eric |
 | DR-075 | Email, more questions on Biashara after v0.8 | email | Our draft follow-up to the Biashara questionnaire's v0.8, on the owner's answers: the committee, each charge, the 14-day loan; not sent; v0.4. [Detail](../customers/roan-capital.md#dr-075). | Working | draft | 2026-11-18 | Dibon |
 | DR-079 | Investor terms questionnaire, the copy shared (DC-FS-QN-INV-006) | questionnaire | Our questions on Roan Capital's investment product, shared as a Google Doc on 19 November; this copy a PDF of it; renumbered INV-006. [Detail](../customers/roan-capital.md#dr-079). | Record | to keep | 2026-11-19 | Dibon |
+| DR-089 | Biashara questionnaire v0.9, the copy shared (DC-FS-QN-PRD-001) | questionnaire | The Biashara questionnaire v0.9 as the owner shared it on 19 November at 13:23, a Word file on the shared drive; kept as it went. [Detail](../customers/roan-capital.md#dr-089). | Record | to keep | 2026-11-19 | Dibon |
 
 **Earlier versions,** replaced or withdrawn (19):
 
@@ -436,6 +437,10 @@ The longer story of some documents, kept here so the register's summaries stay o
 #### DR-079
 
 **Investor terms questionnaire, the copy shared (DC-FS-QN-INV-006).** Our questions on Roan Capital's investment product: the lock period and yield options to confirm, then the rate for each, payout or reinvest, cancellation, withdrawal, top-ups and the rest, twenty items. Shared by our delivery lead on 19 November as a Google Doc in Dibon's shared drive; this copy is a PDF downloaded from it the same morning. Its footer read DC-FS-QN-001, the Biashara questionnaire's old number; renumbered on the owner's word, with a type of its own (INV), and remade the same day as a Word file in the house look, to be shared in its place
+
+#### DR-089
+
+**Biashara questionnaire v0.9, the copy shared (DC-FS-QN-PRD-001).** The questionnaire as the owner shared it with Roan Capital on 19 November at 13:23, as a Word file on the shared drive, for its answers the same day: v0.8's items each where it now belongs, and Part D, the loan day by day through to the sale of its security, with six questions. Kept read-only in the client's issued folder as it went; its fingerprint is in the register. Built by a script kept with the client's papers, outside git.
 
 ## 7 · People and roles
 

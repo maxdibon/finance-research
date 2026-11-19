@@ -117,6 +117,7 @@ Each party's documents in a table of their own, the parties in the order they fi
 | DR-075 | Roan Capital | Email, more questions on Biashara after v0.8 | email | Our draft follow-up to the Biashara questionnaire's v0.8, on the owner's answers: the committee, each charge, the 14-day loan; not sent; v0.4. [Detail](../customers/roan-capital.md#dr-075). | Working | 0.4 | draft | 2026-11-18 | Dibon | `clients/roan-capital/working/` | — | FS-1224 |
 | DR-076 | Roan Capital | Biashara: our questions, and the loan from first day to last (DC-FS-QN-PRD-005) | questionnaire | Our draft for Roan Capital: the 14- and 30-day loans day by day, and ten questions; not sent; folded into the questionnaire's v0.9. [Detail](../customers/roan-capital.md#dr-076). | Working | 1.0 | superseded | 2026-11-19 | Dibon | `clients/roan-capital/working/` | — | FS-1228, FS-1224 |
 | DR-079 | Roan Capital | Investor terms questionnaire, the copy shared (DC-FS-QN-INV-006) | questionnaire | Our questions on Roan Capital's investment product, shared as a Google Doc on 19 November; this copy a PDF of it; renumbered INV-006. [Detail](../customers/roan-capital.md#dr-079). | Record | 1.0 | to keep | 2026-11-19 | Dibon | `clients/roan-capital/updates/` | `7dc0e0243746` | FS-1224, FS-1170 |
+| DR-089 | Roan Capital | Biashara questionnaire v0.9, the copy shared (DC-FS-QN-PRD-001) | questionnaire | The Biashara questionnaire v0.9 as the owner shared it on 19 November at 13:23, a Word file on the shared drive; kept as it went. [Detail](../customers/roan-capital.md#dr-089). | Record | 0.9 | to keep | 2026-11-19 | Dibon | `clients/roan-capital/issued/` | `4bf3ef49cb8a` | FS-1224, FS-1228 |
 
 ### Prembly
 
@@ -214,7 +215,7 @@ shared, agreed, issued, superseded or withdrawn, the design system's words
 | DC-FS-DK-MTG-001 | Dibon for SBM Bank, the deck for the meeting of 22 October | DK | 1.0 | issued | 2026-10-22 | build/proposals/ |
 | DC-FS-DK-MTG-002 | Reconciliation today, and the road from here: the deck for the meeting with Flex Money of 18 November | DK | 1.0 | issued | 2026-11-18 | Kept with the client's papers, outside git: the copy of record is the one presented, in the meeting's folder, five figures changed by our team before the meeting (FS-1225); its builder not yet in design/system (FS-1220) |
 | DC-FS-LT-BNK-001 | Requests to banks for statements, alerts and balances, one copy per bank | LT | 0.1 | draft | — | design/outreach-pdf/ |
-| DC-FS-QN-PRD-001 | Roan Capital: the 30-day loan (Biashara), its questionnaire, parts A to C in one file | QN | 0.9 | draft | — | Kept with the client's papers, outside git: v0.9 built from v0.8 by a script beside it; earlier versions by tools/products/questionnaires.js |
+| DC-FS-QN-PRD-001 | Roan Capital: the 30-day loan (Biashara), its questionnaire, parts A to C in one file | QN | 0.9 | shared | — | Kept with the client's papers, outside git: v0.9 built from v0.8 by a script beside it; earlier versions by tools/products/questionnaires.js |
 | DC-FS-QN-PRD-002 | Roan Capital: Motor Vehicle, its questionnaire, parts A to C in one file | QN | 0.2 | draft | — | tools/products/questionnaires.js |
 | DC-FS-QN-PRD-003 | Roan Capital: Title Deed, its questionnaire, parts A to C in one file | QN | 0.2 | draft | — | tools/products/questionnaires.js |
 | DC-FS-QN-ROL-004 | Roan Capital: roles, approvals and going live | QN | 0.2 | draft | — | design/system/docx.js |
@@ -236,3 +237,4 @@ went, with its fingerprint (design-system §7, FS-1227).
 | DC-FS-PF-FUL-001 | 1.3 | HFCB | To confirm | 2026-11-18 | Sent by one of our team (the owner, FS-1225) | Yes | DR-077 |
 | DC-FS-QN-PRD-001 | 0.8 | Roan Capital | Its team (to confirm) | 2026-11-18 | Sent as Word at 16:26, asking it to clarify its answers (the owner, FS-1224) | No | — |
 | DC-FS-QN-INV-006 | 1.0 | Roan Capital | Its CEO and team (to confirm) | 2026-11-19 | Shared as a Google Doc in Dibon's shared drive by our delivery lead, with the status email of that morning | No | DR-079 |
+| DC-FS-QN-PRD-001 | 0.9 | Roan Capital | Its team, for its answers today (to confirm) | 2026-11-19 | Shared by the owner at 13:23 as the Word file on the shared drive | No | DR-089 |
