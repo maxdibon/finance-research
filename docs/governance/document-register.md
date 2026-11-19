@@ -6,7 +6,7 @@ status: living
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225, FS-1228]
+review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225, FS-1228, FS-1227]
 last_reviewed: 2026-11-19
 ---
 
@@ -106,7 +106,9 @@ checked with the owner (FS-840).
 
 FS-1026. Documents Dibon produces for someone outside, by their number
 (design-system §7). A copy kept of one we sent is also a DR row above, a
-Record, under its party.
+Record, under its party. A numbered document's status is one of draft,
+shared, agreed, issued, superseded or withdrawn, the design system's words
+(FS-1227).
 
 **Numbered documents:**
 

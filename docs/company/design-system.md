@@ -6,8 +6,8 @@ status: living
 released: 2026.10.15
 owner: Commercial lead
 classification: Internal
-review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226]
-last_reviewed: 2026-11-18
+review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226, FS-1227]
+last_reviewed: 2026-11-19
 ---
 
 # Design system
@@ -222,6 +222,34 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
   "draft"; drafts of one version are told apart by their dates. No new
   document starts at v0.x. One already running on v0.x keeps it until it
   is next issued, which takes 1.0 (FS-1226).
+  - **When the size of the change is not known yet,** a draft starts at
+    the smallest step that fits (v1.3.1 for a correction, v1.4 for a
+    change) and is renamed before issue if the work grows, from
+    `v1.3.1-draft` to `v1.4-draft`: nothing has gone out under the old
+    name.
+  - **Two drafts made on one day:** the later replaces the earlier under
+    the same name. A draft is a working file; only the latest matters.
+  - **A draft sent to someone for comment** is "shared" and keeps its
+    dated draft name; the distribution log enters each round, so the
+    rounds are told apart by their dates.
+- **One set of words for where a document stands,** the same on the
+  page, in the file's name and in the document register (FS-1227):
+
+  | Status | What it means |
+  |---|---|
+  | draft | Being written; not shared outside |
+  | internal | Finished, but never leaves us: a team review, our own notes |
+  | shared | A draft sent to a named party for comment, and logged; still changing |
+  | agreed | Accepted by whoever must accept it: the owner, for our own pages and specs; both parties, for a joint document such as a scope. An agreement is agreed when it is signed, and the signed copy is kept as a record |
+  | issued | One of our numbered documents released as a version; never edited again |
+  | superseded | A newer version is issued or agreed; the old one is kept as it went |
+  | withdrawn | Taken back after it was shared or issued, or abandoned before |
+
+  A document we only keep, a party's original or a copy we sent, is
+  "kept" or "to keep", which says where it sits, not how far it has got.
+  "Final" and "signed" are not statuses. Registers and guides that are
+  never finished stay "living"; specs and journeys keep the steps they
+  have after "agreed" (building, built; validated, tested).
 - **Once issued, a file is not edited.** Any change, however small, is a
   new version with a file of its own (the third place for a correction).
   The copy that was shown or sent is the copy of record, kept as it went.
