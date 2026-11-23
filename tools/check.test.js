@@ -1828,3 +1828,16 @@ test('notes: an issued portfolio version that no note for readers outside Dibon 
   const f = runWith((d) => patch(d, path.join('changes', '2026-11-18-portfolio-v1-3.md'), (t) => t.replace(/^for: everyone$/m, 'for: team')));
   assert.deepStrictEqual(names(f), ['notes']);
 });
+
+// ── legal questions in sittings (FS-1235) ────────────────────────────────
+const LQS = path.join('docs', 'governance', 'legal-questions.md');
+
+test('legal: an open question in no sitting fails', () => {
+  const f = runWith((d) => patch(d, LQS, (t) => t.replace(/^- LQ-46: .*\n/m, '')));
+  assert.deepStrictEqual(names(f), ['legal']);
+});
+
+test('legal: a question in two sittings fails', () => {
+  const f = runWith((d) => patch(d, LQS, (t) => t.replace(/^(- LQ-46: .*\n)/m, (m) => `${m}- LQ-62: blocks a product design\n`)));
+  assert.deepStrictEqual(names(f), ['legal']);
+});

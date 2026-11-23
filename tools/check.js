@@ -502,6 +502,43 @@ function checkPortfolioNotes(root) {
   return out;
 }
 
+// ── legal questions for counsel (FS-1235) ────────────────────────────────
+// Every open legal question sits in exactly one of the sittings under
+// "For counsel, by sitting", so none waits unasked; a sitting names only
+// questions the register holds.
+const LEGAL_QUESTIONS = path.join('docs', 'governance', 'legal-questions.md');
+
+function checkLegalSittings(root) {
+  if (!fs.existsSync(path.join(root, LEGAL_QUESTIONS))) return [];
+  const text = read(root, LEGAL_QUESTIONS);
+  const at = text.indexOf('\n## For counsel, by sitting');
+  if (at < 0) return [fail('legal', LEGAL_QUESTIONS, 0, 'no "For counsel, by sitting" section: every open question sits in one')];
+  const lines = text.split('\n');
+  const out = [];
+  const open = new Set();
+  const all = new Set();
+  for (const l of lines) {
+    const m = l.match(/^\| (LQ-\d+) \|/);
+    if (!m) continue;
+    all.add(m[1]);
+    if (/\| Open \|/.test(l)) open.add(m[1]);
+  }
+  const placed = new Map();
+  const start = text.slice(0, at).split('\n').length;
+  let sitting = null;
+  for (let i = start; i < lines.length && !/^## (?!For counsel)/.test(lines[i]); i++) {
+    const s = lines[i].match(/^### Sitting (\d+)/);
+    if (s) { sitting = s[1]; continue; }
+    const q = lines[i].match(/^- (LQ-\d+):/);
+    if (!q || !sitting) continue;
+    if (!all.has(q[1])) out.push(fail('legal', LEGAL_QUESTIONS, i + 1, `${q[1]} is in sitting ${sitting} but not in the register`));
+    if (placed.has(q[1])) out.push(fail('legal', LEGAL_QUESTIONS, i + 1, `${q[1]} is in sitting ${placed.get(q[1])} and sitting ${sitting}: one only`));
+    placed.set(q[1], sitting);
+  }
+  for (const id of open) if (!placed.has(id)) out.push(fail('legal', LEGAL_QUESTIONS, 0, `${id} is open but in no sitting: add it under "For counsel, by sitting"`));
+  return out;
+}
+
 // ── decks ────────────────────────────────────────────────────────────────
 // A deck's words live in its Markdown copy, and the deck script holds only
 // the layout (design-system §7, "What leaves Dibon"; FS-1234). A script that
@@ -2449,6 +2486,7 @@ function runAll(root) {
     ...checkDecks(root),
     ...checkFacts(root),
     ...checkPortfolioNotes(root),
+    ...checkLegalSittings(root),
     ...checkCopy(root),
     ...checkClaims(root),
     ...checkDecisions(root),

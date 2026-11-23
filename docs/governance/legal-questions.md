@@ -7,7 +7,7 @@ law: LR-03
 released: 2026.10.16
 owner: Compliance and risk officer
 classification: Internal
-review_ids: [FS-400, FS-624, FS-673, FS-740, FS-742, FS-744, FS-762, FS-807, FS-814, FS-830, FS-899, FS-989, FS-1004, FS-1010, FS-1023, FS-1029, FS-1035, FS-1033, FS-1042, FS-1052, FS-1058, FS-1061, FS-1066, FS-1077, FS-1078, FS-1081, FS-1095, FS-1098, FS-1134, FS-1140, FS-1178, FS-1183, FS-1185, FS-1192, FS-1200, FS-1202, FS-1212, FS-1221, FS-1222, FS-1224, FS-1227, FS-1228, FS-1230, FS-1233]
+review_ids: [FS-400, FS-624, FS-673, FS-740, FS-742, FS-744, FS-762, FS-807, FS-814, FS-830, FS-899, FS-989, FS-1004, FS-1010, FS-1023, FS-1029, FS-1035, FS-1033, FS-1042, FS-1052, FS-1058, FS-1061, FS-1066, FS-1077, FS-1078, FS-1081, FS-1095, FS-1098, FS-1134, FS-1140, FS-1178, FS-1183, FS-1185, FS-1192, FS-1200, FS-1202, FS-1212, FS-1221, FS-1222, FS-1224, FS-1227, FS-1228, FS-1230, FS-1233, FS-1235]
 last_reviewed: 2026-11-23
 ---
 
@@ -103,6 +103,123 @@ lost.
 | LQ-60 | Where a lender takes a borrower's household items as chattels security, as Roan Capital does: which of them are "essential personal effects" that may not be taken in collection (reg 30(1)(k)), and does the bar reach a repossession under the security agreement and the Movable Property Security Rights Act, through a licensed auctioneer? May such items be charged at all, and how is the borrower to be told which may never be taken? | FS-1228; Roan Capital's answers on the Biashara questionnaire (A21) | Institutions | LR-03 reg 30(1)(k); the Movable Property Security Rights Act; the Auctioneers Act and Rules | Open | Nothing designed: the lender rules repeat the bar without saying what it covers | FS-1228, FS-1224 |
 | LQ-61 | May a non-deposit-taking lender run a credit bureau check on someone who offers to invest money with it, who is not a borrower and owes it nothing: is that a purpose the credit reference bureau regulations allow a subscriber to request a report for, and is the lender a subscriber for that purpose? If it may, what must the investor consent to, and be told, under the Data Protection Act, and how long may the report be kept? | FS-1230; Roan Capital's answers on the investor terms (I15) | Institutions | LR-06; the Data Protection Act; LR-03 | Open | Nothing designed: the investor's vetting in the treasury module is not yet written; the bureau lookup is built for borrowers only | FS-1230, FS-1170, LQ-38, LQ-12 |
 | LQ-62 | When a lender sells its loans through a partner (a distributor, a dealer, an agent), or alongside a partner's service (an insurer's cover, a registry's filing): must it disclose to the borrower a commission it pays the partner, or receives from it, and where, in the key information document and the agreement? And when the lender or the partner adds a markup to a third party's cost charged to the borrower, is that cost still "passed on at cost" and outside the APR (reg 59(2)(f)), or is the markup a charge inside the total cost of credit? | FS-1233 | Institutions | LR-03 regs 47, 48 and 59; the Consumer Protection Act; the Insurance Act for an insurer's commission | Open | Nothing designed: the product's partner term does not yet carry who pays whom; our reading is that a markup is inside the APR | FS-1233, LQ-03, LQ-54 |
+
+## For counsel, by sitting
+
+The open questions grouped for our legal partner, so each sitting of
+about an hour settles one subject (FS-1235). Ordered by urgency: what
+blocks Roan Capital's go-live on 30 November, or a submission to CBK,
+comes first. Beside each question, what its answer blocks; **bold** marks
+one that blocks the go-live or a submission. A new question joins a
+sitting when it is raised; the check fails an open question in none, or
+in two.
+
+**Before sitting 6:** LQ-52 asks whether Flex Money must be told of its
+files on a server outside Kenya, and its agreement asks notice of an
+incident within 72 hours. The prototype has already run on its files
+(FS-1221), so that is for a call with counsel now, not for the sitting.
+
+### Sitting 1 · Roan Capital's go-live: hosting, ICT assurance and the policies CBK receives
+
+Settles whether Roan Capital's real borrower data may run on public Azure in South Africa for the soft launch, and what the ICT policy and data protection policy in its CBK pack must say about independent assurance, staff phones and record retention.
+
+- LQ-39: **blocks a CBK submission**
+- LQ-40: **blocks a CBK submission**
+- LQ-41: **blocks a CBK submission**
+- LQ-46: **blocks Roan Capital's go-live**
+
+### Sitting 2 · Roan Capital's pricing, fees and what the borrower is shown
+
+Settles what counts as interest, fee or third-party cost in a non-deposit-taking lender's pricing, which taxes fall on it, and how each is shown in the APR, the key information document and the credit policy CBK approves.
+
+- LQ-03: **blocks a CBK submission**
+- LQ-13: **blocks a CBK submission**
+- LQ-14: **blocks Roan Capital's go-live**
+- LQ-15: **blocks a CBK submission**
+- LQ-33: **blocks a CBK submission**
+- LQ-37: **blocks Roan Capital's go-live**
+- LQ-54: **blocks Roan Capital's go-live**
+- LQ-55: **blocks Roan Capital's go-live**
+- LQ-58: **blocks Roan Capital's go-live**
+- LQ-62: blocks a product design
+
+### Sitting 3 · Security, financed goods and recovery
+
+Settles what security a lender may take (logbooks, household chattels, goods financed as their own security, savings and wallets) and the lawful steps, notices and limits for repossessing and selling it.
+
+- LQ-17: blocks a product design
+- LQ-18: blocks a product design
+- LQ-19: **blocks Roan Capital's go-live**
+- LQ-20: blocks a product design
+- LQ-21: blocks a product design
+- LQ-28: blocks a product design
+- LQ-34: blocks a product design
+- LQ-60: **blocks Roan Capital's go-live**
+
+### Sitting 4 · Investor funds and equity
+
+Settles whether a non-deposit-taking lender may take locked investor money at a promised yield, how that money is taxed, vetted and reported to CBK, and whether Dibon may hold shares in, or charge fees to, the institutions and schemes it serves.
+
+- LQ-38: **blocks a CBK submission**
+- LQ-43: blocks nothing yet
+- LQ-44: blocks nothing yet
+- LQ-56: blocks a product design
+- LQ-61: blocks a product design
+
+### Sitting 5 · Lending conduct: non-performing loans, restructures, guarantors and collection
+
+Settles how the lender regulations' rules on the arrears cap, default timing, restructure notice, guarantor protections and collection contact (channels, hours, agencies) are to be read.
+
+- LQ-01: blocks a product design
+- LQ-02: blocks a product design
+- LQ-04: blocks a product design
+- LQ-05: blocks a product design
+- LQ-06: blocks a product design
+- LQ-07: blocks a product design
+- LQ-10: blocks a product design
+- LQ-16: **blocks a CBK submission**
+- LQ-27: blocks a document we send
+- LQ-59: **blocks a CBK submission**
+
+### Sitting 6 · Flex Money: remittance, outsourcing, its data and its non-disclosure agreement
+
+Settles what Dibon must do about Flex Money's real transaction files on a cloud server outside Kenya, what the non-disclosure agreement allows (AI tools, intellectual property) before a services and data processing agreement is signed, and what CBK and Uganda require when a remittance operator or forex bureau outsources reconciliation or its systems.
+
+- LQ-47: blocks Flex Money's engagement
+- LQ-48: blocks Flex Money's engagement
+- LQ-49: blocks Flex Money's engagement
+- LQ-50: blocks Flex Money's engagement
+- LQ-52: blocks Flex Money's engagement
+- LQ-53: blocks Flex Money's engagement
+
+### Sitting 7 · Data protection, identity and AI on our platform
+
+Settles the lawful basis, processor roles and transfers out of Kenya for the platform's identity, bureau, screening and partner-data flows, for Dibon's own cloud records, and for AI note-takers in meetings.
+
+- LQ-12: blocks a product design
+- LQ-22: blocks a product design
+- LQ-26: blocks a document we send
+- LQ-29: blocks a product design
+- LQ-30: blocks nothing yet
+- LQ-32: blocks a product design
+- LQ-35: blocks a product design
+- LQ-36: blocks a product design
+- LQ-57: blocks Flex Money's engagement
+
+### Sitting 8 · Dibon's own position: payment authorisation, fees and tax, contracts and staff
+
+Settles whether Dibon or its institutions need payment-service or card approvals, how Dibon's platform fee is taxed, and the points in Dibon's own contracts, signing templates, software licence and on-call employment terms.
+
+- LQ-08: blocks a product design
+- LQ-09: blocks a product design
+- LQ-11: blocks a document we send
+- LQ-23: blocks a product design
+- LQ-24: blocks a document we send
+- LQ-25: blocks a document we send
+- LQ-31: blocks a product design
+- LQ-42: blocks a product design
+- LQ-45: blocks Flex Money's engagement
+- LQ-51: blocks nothing yet
 
 ## Regulations cited
 
