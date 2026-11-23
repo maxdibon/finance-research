@@ -237,6 +237,7 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
 | INV | An investment product's terms, the questionnaire on them |
 | SOW | A scope of work |
 | TIE | Figures and where they come from |
+| SHT | A product sheet: one product on one page, from the portfolio's own page |
 
 - **The number is the document,** across its versions; a serial is never
   reused. Numbers given before 5 November 2026 had no type; each keeps its
@@ -336,9 +337,18 @@ there so that a check notices instead.
    a draft is built: the products against docs/modules, "Coming soon"
    against the module, integrations against claims.json, figures against
    their one source (principle 7), and a customer named only with its
-   consent, recorded in docs/customers.md.
+   consent, recorded in docs/customers.md. In all the copy that leaves
+   (docs/marketing/, docs/outreach/), the "facts" check holds three of
+   these: a "Kapu" name is a product we carry; a product coming soon is
+   called so wherever it is named; an integration shown on the owner's
+   v1 decision is never called live (FS-1235).
 3. **A draft is reviewed,** by the second reader (§8), and a change after
-   the review is reviewed again.
+   the review is reviewed again. The review is a row in the document
+   register's "Reviews" table, with the fingerprint of the sources it
+   read, written by
+   `node tools/issue.js reviewed <number> --version <v> --by "<name, role>"`.
+   A copy whose sources have changed since is refused until it is
+   reviewed again (FS-1235).
 4. **A copy that leaves is built from main:** a clean tree whose commit
    is on origin/main, never a branch or an old checkout, so no one sends
    what has not been merged. The commit goes into the file's properties.
@@ -348,6 +358,8 @@ there so that a check notices instead.
 6. **Its sending is logged** in the distribution log, with who of ours
    sent it. A new version is checked against the log: whoever holds the
    old one is considered for the update.
+   `node tools/issue.js holders <number>` lists them, and every copy kept
+   names them (FS-1235).
 
 **By audience,** what is added to the path:
 
@@ -362,12 +374,13 @@ there so that a check notices instead.
 the commit it was built from: in a PDF's Title, or in a Word or
 PowerPoint file's Keywords, which its PDF carries over. Through
 tools/issue.js, each one refuses a copy that leaves unless it is built
-from main, and keeps it.
+from main and reviewed as it stands, and keeps it.
 
 | What | Words from | Built by | Steps built |
 |---|---|---|---|
-| Portfolio and overview | docs/marketing/portfolio.md | design/portfolio-pdf/build.js | All: products against the modules; a named copy built from main, kept, rows printed |
-| Bank channel proposal | docs/marketing/bank-channel-proposal.md; its version and date from this register's numbered documents | design/bank-channel-proposal/build.js | A copy for a bank built from main, kept, rows printed; facts not yet checked |
+| Portfolio and overview | docs/marketing/portfolio.md | design/portfolio-pdf/build.js | All: products against the modules, a review of its sources, a named copy built from main, kept, rows printed |
+| Product sheets, for downloads and to send | docs/marketing/portfolio.md: each product's own page, no other words | design/portfolio-pdf/build.js `--edition sheet`, one PDF per product, or `--product "<name>"` | As the portfolio, whose page it is; a draft (DC-FS-PF-SHT-003 v0.1) until reviewed and issued (FS-1235) |
+| Bank channel proposal | docs/marketing/bank-channel-proposal.md; its version and date from this register's numbered documents | design/bank-channel-proposal/build.js | All: the facts check, a review of its sources, a copy for a bank built from main, kept, rows printed |
 | Letters to banks for their APIs | docs/outreach/ | design/outreach-pdf/build.js | Stamped; a letter sent through `issue.js keep` |
 | Word documents: policies, questionnaires, a scope of work | Templates and drafts in git; a customer's values in its folder, outside git | tools/policies/build.js, tools/products/questionnaires.js, design/system/scope-template.js | Stamped; a copy sent through `issue.js keep` |
 | Decks | Each deck's Markdown copy: docs/marketing/deck-template.md for the example; a real deck's in the customer's folder | A deck script on design/system/deck.ps1; deck-template.ps1 the example | The words in the copy, the script only layout; stamped; `-Pdf` saves the PDF; sent through `issue.js keep` |
@@ -386,10 +399,11 @@ node tools/issue.js keep <file> --client <folder> --party "Organisation" \
   --number <DC-FS-...> --version <v> --type <type>
 ```
 
-Each refuses to build or keep from changed files or from a commit not on
-origin/main (`git fetch` first), keeps the file read-only in
-`clients/<folder>/issued/`, and prints the Record row and the
-distribution-log row to add.
+Each refuses to build or keep from changed files, from a commit not on
+origin/main (`git fetch` first), or without a review of that version
+whose sources are unchanged; keeps the file read-only in
+`clients/<folder>/issued/`; prints the Record row and the
+distribution-log row to add; and names whoever holds an older version.
 
 ## 8 · Before it goes out
 

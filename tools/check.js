@@ -480,6 +480,28 @@ function checkPortfolioProducts(root) {
   return out;
 }
 
+// ── release notes for the portfolio (FS-1235) ────────────────────────────
+// Readers outside Dibon learn what changed in the release notes, which a
+// docs release writes from the change notes "for: everyone". So every
+// issued version of the portfolio has one there, or waiting in changes/,
+// that names it ("v1.3") and the portfolio.
+function checkPortfolioNotes(root) {
+  const dj = path.join(root, 'design', 'portfolio-pdf', 'document.json');
+  if (!fs.existsSync(dj)) return [];
+  let editions;
+  try { editions = Object.values(JSON.parse(fs.readFileSync(dj, 'utf8')).editions || {}); } catch (e) { return []; }
+  const texts = [];
+  const notes = path.join('docs', 'marketing', 'release-notes.md');
+  if (fs.existsSync(path.join(root, notes))) texts.push(read(root, notes));
+  const ch = path.join(root, 'changes');
+  if (fs.existsSync(ch)) for (const f of fs.readdirSync(ch).filter((x) => x.endsWith('.md'))) { const t = read(root, path.join('changes', f)); if (/^for: everyone$/m.test(t)) texts.push(t); }
+  const out = [];
+  for (const v of new Set(editions.filter((e) => e.status === 'issued').map((e) => e.version))) {
+    if (!texts.some((t) => /portfolio/i.test(t) && new RegExp(`\\bv${v.replace('.', '\\.')}\\b`).test(t))) out.push(fail('notes', path.join('design', 'portfolio-pdf', 'document.json'), 0, `the portfolio's v${v} is issued, but no release note for readers outside Dibon names it: add a change note "for: everyone" that does`));
+  }
+  return out;
+}
+
 // ── decks ────────────────────────────────────────────────────────────────
 // A deck's words live in its Markdown copy, and the deck script holds only
 // the layout (design-system §7, "What leaves Dibon"; FS-1234). A script that
@@ -519,6 +541,61 @@ function checkDecks(root) {
         if (/[A-Za-z]+\s+[A-Za-z]+\s+[A-Za-z]+/.test(s) && !known.has(s)) out.push(fail('decks', rel, i + 1, `words in a deck script, "${s.slice(0, 40)}": put them in its copy, ${m[1]}`));
       }
     });
+  }
+  return out;
+}
+
+// ── facts ────────────────────────────────────────────────────────────────
+// What leaves Dibon states its facts as the registers hold them
+// (design-system §7, "What leaves Dibon", step 2; FS-1235). In the copy
+// that leaves, beyond the portfolio's own checks: a "Kapu" name is a
+// product the portfolio or a module carries; a product the portfolio marks
+// "Coming soon" is called coming soon wherever it is named; and an
+// integration the portfolio shows on the owner's v1 decision, not a live
+// one (claims.json), is never said, in the same sentence, to be live or in
+// production.
+const OUTWARD_COPY = [path.join('docs', 'marketing'), path.join('docs', 'outreach')];
+
+function checkFacts(root) {
+  if (!fs.existsSync(path.join(root, PORTFOLIO_COPY))) return [];
+  const out = [];
+  const names = new Set();
+  const soon = new Set();
+  const copy = read(root, PORTFOLIO_COPY).split('\n');
+  copy.forEach((l, i) => {
+    const m = l.match(/^#{2,3} (.+)$/);
+    if (!m) return;
+    names.add(m[1].trim());
+    for (let j = i + 1; j < copy.length && !/^#/.test(copy[j]); j++) if (/^\*\*Status:\*\* Coming soon/.test(copy[j])) soon.add(m[1].trim());
+  });
+  for (const f of fs.readdirSync(path.join(root, 'docs', 'modules')).filter((x) => x.endsWith('.md') && !x.startsWith('_'))) {
+    const n = (read(root, path.join('docs', 'modules', f)).match(/^name:\s*(.+)$/m) || [])[1];
+    if (n) names.add(n.trim());
+  }
+  let v1 = [];
+  try { v1 = JSON.parse(read(root, CLAIMS)).filter((c) => c.basis === 'v1').map((c) => c.claim); } catch (e) { /* the claims check reports it */ }
+  for (const dir of OUTWARD_COPY) {
+    if (!fs.existsSync(path.join(root, dir))) continue;
+    for (const f of fs.readdirSync(path.join(root, dir)).filter((x) => x.endsWith('.md'))) {
+      const rel = path.join(dir, f);
+      if (rel === PORTFOLIO_COPY) continue;
+      const lines = read(root, rel).replace(/^---\n[\s\S]*?\n---\n/, (fm) => '\n'.repeat(fm.split('\n').length - 1)).split('\n');
+      // A paragraph: lines up to a blank one, a heading or a new field.
+      let start = 0;
+      const paras = [];
+      lines.forEach((l, i) => {
+        if (l.trim() === '' || /^#/.test(l) || /^\*\*[^*]+:\*\*/.test(l) || /^- /.test(l)) { if (i > start) paras.push({ at: start, text: lines.slice(start, i).join(' ') }); start = /^#/.test(l) || l.trim() === '' ? i + 1 : i; }
+      });
+      paras.push({ at: start, text: lines.slice(start).join(' ') });
+      for (const p of paras) {
+        for (const m of p.text.matchAll(/\bKapu [A-Z][A-Za-z]+(?: [A-Z][a-z]+)?/g)) {
+          const n = m[0];
+          if (!names.has(n) && !names.has(n.split(' ').slice(0, 2).join(' '))) out.push(fail('facts', rel, p.at + 1, `"${n}" is no product the portfolio or a module carries`));
+        }
+        for (const s of soon) if (p.text.includes(s) && !/coming soon/i.test(p.text)) out.push(fail('facts', rel, p.at + 1, `${s} is "Coming soon" in the portfolio: say so where it is named`));
+        for (const sentence of p.text.split(/(?<=[.!?])\s+/)) if (/\b(live|in production)\b/i.test(sentence)) for (const c of v1) if (sentence.includes(c)) out.push(fail('facts', rel, p.at + 1, `${c} is shown on the owner's v1 decision, not as live (claims.json): it is not "live" or "in production"`));
+      }
+    }
   }
   return out;
 }
@@ -2113,6 +2190,18 @@ function checkDocRegister(root, files) {
       if (c.length !== 9) out.push(fail('docregister', DOC_REGISTER, i + 1, `${c[0]}: ${c.length} cells in the distribution log, expected 9`));
       else if (!c[5] || c[5] === '—') out.push(fail('docregister', DOC_REGISTER, i + 1, `${c[0]}: Sent by is empty; name our person and role, or write "To confirm"`));
     }
+    // FS-1235: a review names a numbered document, one of the team as its
+    // reader, a date and its sources' fingerprint (tools/issue.js reviewed).
+    const team = require('./register').team(root);
+    for (const r of require('./issue').reviews(root)) {
+      const at = (msg) => out.push(fail('docregister', DOC_REGISTER, r.line, `review of ${r.number} v${r.version}: ${msg}`));
+      if (r.cells !== 6) at(`${r.cells} cells, expected 6`);
+      if (!numbered.has(r.number)) at('not among the numbered documents');
+      if (!team.has((r.by || '').split(/[ ,]/)[0])) at(`"${r.by}" is not one of the team in ways-of-working §1, by first name and role`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date)) at(`"${r.date}" is not a date, year first`);
+      if (!/^[0-9a-f]{12}$/.test(r.fingerprint)) at('its fingerprint is not twelve hexadecimal characters: write the row with node tools/issue.js reviewed');
+      if (!r.sources.length) at('no sources named');
+    }
     const djRel = path.join('design', 'portfolio-pdf', 'document.json');
     if (fs.existsSync(path.join(root, djRel))) {
       for (const e of Object.values(JSON.parse(read(root, djRel)).editions || {})) {
@@ -2358,6 +2447,8 @@ function runAll(root) {
     ...checkOnboarding(root),
     ...checkPortfolioProducts(root),
     ...checkDecks(root),
+    ...checkFacts(root),
+    ...checkPortfolioNotes(root),
     ...checkCopy(root),
     ...checkClaims(root),
     ...checkDecisions(root),

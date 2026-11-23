@@ -6,15 +6,16 @@ status: living
 released: 2026.10.15
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-390, FS-395, FS-413, FS-414, FS-416, FS-419, FS-420, FS-443, FS-612, FS-674, FS-680, FS-720, FS-721, FS-835, FS-837, FS-838, FS-915, FS-991, FS-1000, FS-1171, FS-1195, FS-1231]
-last_reviewed: 2026-11-19
+review_ids: [FS-390, FS-395, FS-413, FS-414, FS-416, FS-419, FS-420, FS-443, FS-612, FS-674, FS-680, FS-720, FS-721, FS-835, FS-837, FS-838, FS-915, FS-991, FS-1000, FS-1171, FS-1195, FS-1231, FS-1235]
+last_reviewed: 2026-11-23
 ---
 
 # Customers — who we deliver to, and what each depends on
 
 **What this tracks:** every institution we have delivered to or are
 delivering to, its stage, and the capabilities its delivery depends on
-(FS-413). Partners are in docs/market/partners.md; prospects are not tracked yet.
+(FS-413). Partners are in docs/market/partners.md; prospects, institutions we are
+talking to that are not yet customers, are under "Prospects" below (FS-1235).
 
 **Rules for this file:**
 
@@ -50,13 +51,26 @@ together.
 | Id | Customer | Type | Products | Stage | Last event | Next step | Owner | Delivery file | Refs |
 |---|---|---|---|---|---|---|---|---|---|
 | CU-01 | Roan Capital | Microfinance lender | Kapu MFI on Kapu Core | In delivery | 2026-10-15: product and operations meeting; delivery 0.5 (the 30-day loan drafted and checked, its application form in versions 0.1 and 0.2, documents registered) | Answers from the meeting into the delivery map and the product draft; the licence, CBK's approval of pricing and consent to processors at a senior management meeting | Delivery lead | [customers/roan-capital.md](customers/roan-capital.md) | FS-395, FS-397 to FS-403, FS-414, FS-431, FS-435, FS-453 |
-| CU-02 | Onit Bank (ONIT Microfinance Bank, formerly Maisha Microfinance, renamed in 2024; it launched M-Fanisi with Airtel Money in 2017: FS-991) | Microfinance bank | Kapu Collect and Kapu Pay Gateway, with W-Harambee as the partner; the bank's core is Craft Silicon's Bankers' Realm (FS-612) | Past | 2026-06: production ended after Feb 2025 to Jun 2026; the bank chose more traditional banking services | A conversation on what it is working towards with M-Fanisi, its savings and loans on Airtel Money: wallet savings and loans on our lending and deposits services, its core kept as the record (integrated mode), recon around it; first, where its 2026 choice leads (FS-991). The production record is named with the owner's permission (FS-391) | Commercial lead | — | FS-384, FS-390, FS-391, FS-392; partners PT-39 |
+| CU-02 | Onit Bank (ONIT Microfinance Bank, formerly Maisha Microfinance, renamed in 2024; it launched M-Fanisi with Airtel Money in 2017: FS-991) | Microfinance bank | Kapu Collect and Kapu Pay Gateway, with W-Harambee as the partner; the bank's core is Craft Silicon's Bankers' Realm (FS-612) | Past | 2026-06: production ended after Feb 2025 to Jun 2026; the bank chose more traditional banking services | A conversation on what it is working towards with M-Fanisi, its savings and loans on Airtel Money: wallet savings and loans on our lending and deposits services, its core kept as the record (integrated mode), recon around it; first, where its 2026 choice leads (FS-991). The production record is named with the owner's permission (FS-391) | Commercial lead | [customers/onit-bank.md](customers/onit-bank.md) | FS-384, FS-390, FS-391, FS-392; partners PT-39 |
 | CU-03 | KCB | Bank | Since 2021: MobiReg (Meliora's CRM) and its maintenance; the Tiara SMS gateway (Meliora's), its upgrade and migration; USSD and digital lending (retailer finance, KOPA float, term loans, SAHL) on Dibon's menu platform; the Sopra loan engine; the bank's cores, Temenos T24 and Sopra Banking, worked with (FS-612); an account mandate API (tested, not live). Ongoing in 2026: Tiara enhancements, CVM integration, migration from Sopra to GDP APIs, MobiReg Project X and e-mobility | Live | 2026-10-05: project list read: 20 engagements since 2021, 5 of them active or ongoing (FS-443). KCB moved USSD to a platform of its own; the lending and SMS work continued. 2026-10-27: KCB is moving its digital lending, retailer finance among it, to a platform it built itself (FS-1000) | Confirm that the contract lets us name KCB (FS-420); owner compiling the details of the supply | Commercial lead | [customers/kcb.md](customers/kcb.md) | FS-416, FS-418, FS-419, FS-420; partners PT-19, PT-20, FS-443 |
-| CU-04 | National Bank of Kenya (NBK) | Bank | Since 2021: an SMS gateway system, supplied, installed and upgraded (with international SMS termination), with support and maintenance; transactional and promotional SMS (SDP and SMPP); SMS and email templates; shortcodes and a USSD code in 2026 | Live | 2026-10-05: project list read: 6 engagements since 2021, 5 of them active or ongoing (FS-443) | Confirm that the contract lets us name NBK (FS-420) | Commercial lead | — | FS-417, FS-419, FS-420; partners PT-20, FS-443 |
+| CU-04 | National Bank of Kenya (NBK) | Bank | Since 2021: an SMS gateway system, supplied, installed and upgraded (with international SMS termination), with support and maintenance; transactional and promotional SMS (SDP and SMPP); SMS and email templates; shortcodes and a USSD code in 2026 | Live | 2026-10-05: project list read: 6 engagements since 2021, 5 of them active or ongoing (FS-443) | Confirm that the contract lets us name NBK (FS-420) | Commercial lead | [customers/nbk.md](customers/nbk.md) | FS-417, FS-419, FS-420; partners PT-20, FS-443 |
 | CU-05 | Lofty Corban | Fund manager (investments, retirement benefits; insurance a new line), regulated by CMA, RBA and IRA | Reconciliation & Observability, then approval chains; messaging for its notices | In discussion | 2026-10-14: introduction and a demo of the reconciliation platform; Dibon's NDA sent 16 October | Its answers to the open questions (its fund system's interface, volumes, statement access); a short follow-up from Dibon | Commercial lead | [customers/lofty-corban.md](customers/lofty-corban.md) | FS-915 to FS-919 |
 | CU-06 | An interiors business (named in Dibon's client references, kept out of the repository) | Business | The business suite: Odoo as its ERP, implemented and supported | Live | 2026-11-14: read from Dibon's client references, where it is ongoing (FS-1195) | What is installed and under what agreement; whether it may be named | Odoo lead | — | FS-1195; business-suite |
-| CU-07 | Standard Investment Bank | Investment bank | Its website, built and maintained; no Kapu product yet | Live | 2026-11-14: read from Dibon's client references, where it is ongoing (FS-1195) | Confirm that we may name it; whether reconciliation or messaging is worth a conversation, as with Lofty Corban | Commercial lead | — | FS-1195 |
+| CU-07 | Standard Investment Bank | Investment bank | Its website, built and maintained; no Kapu product yet | Live | 2026-11-14: read from Dibon's client references, where it is ongoing (FS-1195) | Confirm that we may name it; whether reconciliation or messaging is worth a conversation, as with Lofty Corban | Commercial lead | [customers/standard-investment-bank.md](customers/standard-investment-bank.md) | FS-1195 |
 | CU-08 | Flex Money | Money remittance operator and forex bureau | Reconciliation & Observability, from a prototype run on its files; treasury later | In discussion | 2026-11-18: its senior management saw the prototype; no pilot, a scope document next (FS-1225) | The scope document, drafted by us and added to by Flex Money; the commercials apart | Commercial lead | [customers/flex-money.md](customers/flex-money.md) | FS-1200, FS-1225 |
+
+## Prospects
+
+Institutions we are talking to that are not yet customers (FS-1235). A
+prospect has no CU id and no delivery map; when an engagement starts, its
+row moves up with the next CU id and its map opens. Named here, inside
+Dibon, under the same rule as customers (rule 3); its people by role. What
+we have sent each one is in the document register's distribution log.
+
+| Prospect | Type | Last event | What we have shown or sent | Next step | Owner | Refs |
+|---|---|---|---|---|---|---|
+| SBM Bank | Bank | 2026-10-22: met; Dibon introduced, the deck presented by Eric and Jimmy | The meeting's deck (DC-FS-DK-MTG-001); the portfolio v1.2 (its sending to confirm) | What it asked for at the meeting: how we hold data, the slides, SME Recon as a referral or a bundle | Commercial lead | FS-910 |
+| HFCB | Bank | 2026-11-18: the portfolio v1.3, a named copy, sent by Jimmy (DR-077) | DC-FS-PF-FUL-001 v1.3 | Where to start, in its working folder outside git | Commercial lead | FS-1223 |
 
 ## What each customer depends on
 

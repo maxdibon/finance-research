@@ -36,9 +36,10 @@ function source(root) {
   return { commit, clean: dirty === '', changed: dirty ? dirty.split('\n').length : 0, hasMain, onMain };
 }
 
-function refusals(root) {
+function refusals(root, doc) {
   const s = source(root);
   const out = [];
+  if (doc && doc.number) { const r = reviewRefusal(root, doc.number, doc.version); if (r) out.push(r); }
   if (!s.clean) out.push(`${s.changed} tracked file(s) changed and not committed: a copy that leaves is built from a commit`);
   if (!s.hasMain) out.push('no origin/main here: fetch it first');
   else if (!s.onMain) out.push(`commit ${s.commit} is not on origin/main: what leaves is built from what is merged, so a branch or an old checkout cannot send a stale copy (FS-1234)`);
@@ -79,6 +80,101 @@ function numbered(root, id) {
   return { version: row[3], status: row[4], issued: row[5] };
 }
 
+// ── A review, recorded against what it read (FS-1235) ──────────────────────
+// design-system §7, "What leaves Dibon", step 3: a draft is reviewed by the
+// second reader (§8), and a change after the review is reviewed again. The
+// review is a row in the document register's "Reviews" table: the number
+// and version, who reviewed it, the date, the sources it read, and their
+// fingerprint. A copy that leaves is refused when its number and version
+// have no review, or when its sources have changed since.
+const crypto = require('crypto');
+const REGISTER = path.join('docs', 'governance', 'document-register.md');
+const REVIEWS_HEADER = '| Number | Version | Reviewed by | Date | Sources | Fingerprint |';
+// The sources of what a builder in git makes; anything else names its own with --source.
+const SOURCES = [
+  [/^DC-FS-PF-/, ['docs/marketing/portfolio.md', 'design/portfolio-pdf/document.json', 'design/portfolio-pdf/pages.html', 'design/portfolio-pdf/pages-rest.js']],
+  [/^DC-FS-PR-BCH-/, ['docs/marketing/bank-channel-proposal.md', 'design/bank-channel-proposal/build.js']],
+  [/^DC-FS-LT-BNK-/, ['docs/outreach/bank-api-requests-2026-10.md', 'design/outreach-pdf/build.js']],
+];
+const sourcesFor = (number) => { const s = SOURCES.find(([re]) => re.test(number)); return s ? s[1] : null; };
+
+// The sources' fingerprint: each path and its text, line endings as in git.
+function sourceFingerprint(root, files) {
+  const h = crypto.createHash('sha256');
+  for (const f of [...files].map((x) => x.split('\\').join('/')).sort()) {
+    const p = path.resolve(root, f);
+    if (!fs.existsSync(p)) throw new Error(`${f}, a source of the review, does not exist`);
+    h.update(`${f}\0${fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n')}\0`);
+  }
+  return h.digest('hex').slice(0, 12);
+}
+
+const registerLines = (root) => fs.readFileSync(path.join(root, REGISTER), 'utf8').split(/\r?\n/);
+
+function reviews(root) {
+  const lines = registerLines(root);
+  const at = lines.findIndex((l) => l.trim() === REVIEWS_HEADER);
+  if (at < 0) return [];
+  const out = [];
+  for (let i = at + 2; i < lines.length && lines[i].startsWith('|'); i++) {
+    const c = lines[i].split('|').slice(1, -1).map((s) => s.trim());
+    out.push({ line: i + 1, number: c[0], version: c[1], by: c[2], date: c[3], sources: (c[4] || '').split(',').map((s) => s.trim().replace(/^`|`$/g, '')).filter(Boolean), fingerprint: (c[5] || '').replace(/`/g, ''), cells: c.length });
+  }
+  return out;
+}
+
+// Why a copy of this number and version may not leave, or null.
+function reviewRefusal(root, number, version) {
+  const r = reviews(root).filter((x) => x.number === number && x.version === version).pop();
+  if (!r) return `${number} v${version} has no review recorded: its second reader reviews it, then node tools/issue.js reviewed ${number} --version ${version} --by "<name, role>"`;
+  let now;
+  try { now = sourceFingerprint(root, r.sources); } catch (e) { return e.message; }
+  if (now !== r.fingerprint) return `${number} v${version} has changed since ${r.by}'s review on ${r.date}: review it again`;
+  return null;
+}
+
+function addReview(root, { number, version, by, date, sources }) {
+  const fp = sourceFingerprint(root, sources);
+  const row = `| ${number} | ${version} | ${by} | ${date} | ${sources.map((s) => `\`${s.split('\\').join('/')}\``).join(', ')} | \`${fp}\` |`;
+  const p = path.join(root, REGISTER);
+  const raw = fs.readFileSync(p, 'utf8');
+  const crlf = raw.includes('\r\n');
+  const lines = raw.replace(/\r\n/g, '\n').split('\n');
+  const at = lines.findIndex((l) => l.trim() === REVIEWS_HEADER);
+  if (at < 0) throw new Error(`${REGISTER} has no Reviews table`);
+  let end = at + 2;
+  while (end < lines.length && lines[end].startsWith('|')) end++;
+  lines.splice(end, 0, row);
+  const t = lines.join('\n');
+  fs.writeFileSync(p, crlf ? t.replace(/\n/g, '\r\n') : t);
+  return { row, fingerprint: fp };
+}
+
+// ── Who holds which version (FS-1235) ────────────────────────────────────
+// design-system §7, step 6: when a new version is issued, whoever holds an
+// older one is considered for the update. From the distribution log.
+const older = (a, b) => { const x = String(a).split('.').map(Number); const y = String(b).split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
+
+function holders(root, number) {
+  const lines = registerLines(root);
+  const at = lines.findIndex((l) => l.startsWith("| Number | Version | To | Recipient's role |"));
+  if (at < 0) return [];
+  let current = null;
+  try { current = numbered(root, number).version; } catch (e) { /* not numbered */ }
+  const out = [];
+  for (let i = at + 2; i < lines.length && lines[i].startsWith('|'); i++) {
+    const c = lines[i].split('|').slice(1, -1).map((s) => s.trim());
+    if (c[0] !== number) continue;
+    out.push({ version: c[1], to: c[2], role: c[3], date: c[4], by: c[5], how: c[6], older: current ? older(c[1], current) : false, current });
+  }
+  return out;
+}
+
+const holdersNote = (root, number) => {
+  const old = holders(root, number).filter((h) => h.older);
+  return old.length ? `Holding an older version of ${number}, to consider for this one: ${old.map((h) => `${h.to} (v${h.version}, ${h.date})`).join('; ')}` : null;
+};
+
 // What a builder writes into the file's properties: the PDF's Title from a
 // page, a Word or PowerPoint file's Keywords, which their PDFs carry over.
 function stamp(root) {
@@ -100,23 +196,27 @@ function waiting(root) {
   return { count: commits.length, oldest: commits.length ? commits[commits.length - 1].split(' ')[1] : null, newest: commits[0] || null, outward };
 }
 
-module.exports = { source, refusals, keep, rows, stamp, numbered, waiting };
+module.exports = { source, refusals, keep, rows, stamp, numbered, waiting, sourcesFor, sourceFingerprint, reviews, reviewRefusal, addReview, holders, holdersNote, REVIEWS_HEADER };
 
 // From the command line, for the builders that do not keep their own
 // copies (the decks, the Word documents, the letters to banks):
 //
 //   node tools/issue.js stamp
 //   node tools/issue.js waiting      what waits on the owner's merge
+//   node tools/issue.js holders <number>   who holds which version of it
+//   node tools/issue.js reviewed <number> --version <v> --by "<name, role>" [--source <file> ...]
+//       the second reader's review, recorded against its sources' fingerprint
 //   node tools/issue.js keep <file> --client <folder> --party "<Organisation>"
 //       --number <DC-FS-...> --version <v> --type <the register's type> [--title "<title>"] [--date YYYY-MM-DD]
 //
-// keep refuses as a named copy's build does: changed files, or a commit not
-// on origin/main.
+// keep refuses as a named copy's build does: changed files, a commit not
+// on origin/main, or no review of that number and version, or one whose
+// sources have changed since.
 if (require.main === module) {
   const ROOT = path.join(__dirname, '..');
   const argv = process.argv.slice(2);
   const opt = (n) => { const i = argv.indexOf(n); return i >= 0 ? (argv[i + 1] || '').trim() : ''; };
-  const usage = 'usage: node tools/issue.js stamp\n       node tools/issue.js keep <file> --client <folder> --party "<Organisation>" --number <DC-FS-...> --version <v> --type <type> [--title "<title>"] [--date YYYY-MM-DD]';
+  const usage = 'usage: node tools/issue.js stamp | waiting | holders <number>\n       node tools/issue.js reviewed <number> --version <v> --by "<name, role>" [--source <file> ...] [--date YYYY-MM-DD]\n       node tools/issue.js keep <file> --client <folder> --party "<Organisation>" --number <DC-FS-...> --version <v> --type <type> [--title "<title>"] [--date YYYY-MM-DD]';
   try {
     if (argv[0] === 'stamp') process.stdout.write(stamp(ROOT));
     else if (argv[0] === 'waiting') {
@@ -133,7 +233,7 @@ if (require.main === module) {
       if (need.length) throw new Error(`keep needs ${need.join(', ')}\n${usage}`);
       const { TYPES } = require('./docregister');
       if (!TYPES.includes(opt('--type'))) throw new Error(`--type "${opt('--type')}" is not one of the register's types: ${TYPES.join(', ')}`);
-      const no = refusals(ROOT);
+      const no = refusals(ROOT, { number: opt('--number'), version: opt('--version') });
       if (no.length) throw new Error(`not keeping a copy to send:\n  ${no.join('\n  ')}`);
       const file = path.resolve(argv[1]);
       if (!fs.existsSync(file)) throw new Error(`no file ${argv[1]}`);
@@ -141,6 +241,25 @@ if (require.main === module) {
       const r = rows({ id: opt('--number'), version: opt('--version'), date: opt('--date') || new Date().toISOString().slice(0, 10), party: opt('--party'), title: opt('--title') || path.basename(file).replace(/\.[^.]+$/, ''), kind: opt('--type'), fingerprint: kept.fingerprint, client: opt('--client'), commit: source(ROOT).commit });
       console.log(`kept ${path.relative(ROOT, kept.dest)}, read-only, fingerprint ${kept.fingerprint}. Send that file.`);
       console.log(`document register, the party's table:\n${r.record}\ndistribution log, once sent:\n${r.distribution}`);
+      const note = holdersNote(ROOT, opt('--number'));
+      if (note) console.log(note);
+    } else if (argv[0] === 'reviewed' && argv[1] && !argv[1].startsWith('--')) {
+      const number = argv[1];
+      const version = opt('--version');
+      const by = opt('--by');
+      if (!version || !by) throw new Error(`reviewed needs --version and --by\n${usage}`);
+      const reg = numbered(ROOT, number);
+      const given = argv.map((a, i) => (a === '--source' ? argv[i + 1] : null)).filter(Boolean);
+      const sources = given.length ? given : sourcesFor(number);
+      if (!sources) throw new Error(`${number} has no builder in git that names its sources: give each with --source <file>`);
+      const team = require('./register').team(ROOT);
+      if (!team.has(by.split(/[ ,]/)[0])) throw new Error(`--by "${by}": the reviewer is one of the team in ways-of-working §1, by first name and role`);
+      const { row, fingerprint } = addReview(ROOT, { number, version, by, date: opt('--date') || new Date().toISOString().slice(0, 10), sources });
+      console.log(`recorded the review of ${number} v${version} (the register has v${reg.version}, ${reg.status}); its sources' fingerprint is ${fingerprint}:\n${row}\nCommit it; a copy that leaves is then built from main.`);
+    } else if (argv[0] === 'holders' && argv[1]) {
+      const h = holders(ROOT, argv[1]);
+      if (!h.length) console.log(`no sending of ${argv[1]} in the distribution log`);
+      for (const x of h) console.log(`${x.to}: v${x.version}, ${x.date}, sent by ${x.by}${x.older ? ` (older than v${x.current})` : ''}`);
     } else throw new Error(usage);
   } catch (e) { console.error(e.message); process.exit(1); }
 }

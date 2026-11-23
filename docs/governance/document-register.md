@@ -211,6 +211,7 @@ shared, agreed, issued, superseded or withdrawn, the design system's words
 |---|---|---|---|---|---|---|
 | DC-FS-PF-FUL-001 | Dibon Financial Services Portfolio (the full edition) | PF | 1.3 | issued | 2026-11-18 | design/portfolio-pdf/ |
 | DC-FS-PF-OVR-002 | Dibon Financial Services Overview (the short edition) | PF | 1.3 | issued | 2026-11-18 | design/portfolio-pdf/ |
+| DC-FS-PF-SHT-003 | Product sheets: one page for each product, the portfolio's own page, for downloads and to send | PF | 0.1 | draft | — | design/portfolio-pdf/ (`--edition sheet`) |
 | DC-FS-PR-BCH-001 | Bank channel proposal | PR | 1.0 | issued | 2026-10-05 | design/bank-channel-proposal/ |
 | DC-FS-DK-MTG-001 | Dibon for SBM Bank, the deck for the meeting of 22 October | DK | 1.0 | issued | 2026-10-22 | build/proposals/ |
 | DC-FS-DK-MTG-002 | Reconciliation today, and the road from here: the deck for the meeting with Flex Money of 18 November | DK | 1.0 | issued | 2026-11-18 | Kept with the client's papers, outside git: the copy of record is the one presented, in the meeting's folder, five figures changed by our team before the meeting (FS-1225); its builder not yet in design/system (FS-1220) |
@@ -239,3 +240,13 @@ went, with its fingerprint (design-system §7, FS-1227).
 | DC-FS-QN-PRD-001 | 0.8 | Roan Capital | Its team (to confirm) | 2026-11-18 | Betty, delivery lead | Sent as Word at 16:26, asking it to clarify its answers (the owner, FS-1224) | No | — |
 | DC-FS-QN-INV-006 | 1.0 | Roan Capital | Its CEO and team (to confirm) | 2026-11-19 | Betty, delivery lead | Shared as a Google Doc in Dibon's shared drive by our delivery lead, with the status email of that morning | No | DR-079 |
 | DC-FS-QN-PRD-001 | 0.9 | Roan Capital | Its team, for its answers today (to confirm) | 2026-11-19 | Eric, team lead | Shared at 13:23 as the Word file on the shared drive | No | DR-089 |
+
+**Reviews:** each review of a numbered document's version by its second
+reader (design-system §8), before a copy of it leaves: who reviewed it,
+when, the sources read, and their fingerprint. `node tools/issue.js
+reviewed` writes the row. A copy whose sources have changed since its
+review is refused until it is reviewed again (design-system §7, step 3;
+FS-1235).
+
+| Number | Version | Reviewed by | Date | Sources | Fingerprint |
+|---|---|---|---|---|---|

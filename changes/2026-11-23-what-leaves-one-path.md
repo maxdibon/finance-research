@@ -1,6 +1,6 @@
 ---
 kind: minor
-for: everyone
+for: team
 rows: [FS-1234]
 by: Claude for Eric (Assistant)
 ---

@@ -5,6 +5,8 @@
 //   node design/portfolio-pdf/build.js --edition short      one edition
 //   node design/portfolio-pdf/build.js --for "Organisation" --client <folder>
 //   node design/portfolio-pdf/build.js --html-only          pages, no PDF
+//   node design/portfolio-pdf/build.js --edition sheet [--product "Kapu Collect"]
+//                                                           product sheets, one page each (FS-1235)
 //
 // Every word comes from docs/marketing/portfolio.md (FS-352). document.json
 // names each edition: its id, title, version, status, issue date and the pages it
@@ -144,12 +146,16 @@ const pages = blocks.map((html) => {
 });
 if (productIndex !== prods.length) throw new Error(`the layout has ${productIndex} product pages; the copy has ${prods.length} products`);
 
-function edition(name) {
-  const E = DOC.editions[name];
+// An edition with "one": true is a product sheet (FS-1235): one product's
+// page, the same words and layout as the portfolio's, built once for each
+// product, or for --product "<name>" alone.
+function edition(name, product) {
+  const E0 = DOC.editions[name];
+  const E = product ? { ...E0, title: `${product}: ${E0.title}` } : E0;
   for (const k of E.pages) if (!pages.some((p) => p.key === k)) throw new Error(`edition "${name}" lists page "${k}", which the layout does not have`);
-  const kept = pages.filter((p) => E.pages.includes(p.key));
-  // Number by position: the cover is unnumbered, the rest count from 2.
-  let n = 1;
+  const kept = pages.filter((p) => E.pages.includes(p.key) && (!product || p.product === product));
+  // Number by position: the cover is unnumbered, the rest count from 2; a sheet's one page is 1.
+  let n = product ? 0 : 1;
   const numbered = kept.map((p) => (p.key === 'cover' ? { ...p, num: null } : { ...p, num: String(++n).padStart(2, '0') }));
   const toc = [];
   for (const p of numbered) {
@@ -175,6 +181,8 @@ function edition(name) {
       h = h.replace(/^(<section class="page[^"]*")( id="p\w+")?/, `$1 id="p${p.num}"`)
         .replace(/<span class="num">[^<]*<\/span>/, `<span class="num">${p.num}</span>`);
     }
+    // A sheet stands alone: its eyebrow names the sheet, not "1 of 10" of the portfolio.
+    if (product) h = h.replace(/<p class="eyebrow">[^<]*<\/p>/, () => `<p class="eyebrow">${inline(E0.title)}</p>`);
     return h;
   }).join('\n\n');
   const html = (all.slice(0, first) + body + all.slice(last))
@@ -192,12 +200,21 @@ function edition(name) {
 const slug = (s) => s.normalize('NFKD').replace(/[^\w\s.-]/g, '').trim().replace(/\s+/g, '-');
 
 fs.mkdirSync(OUT, { recursive: true });
+const onlyProduct = arg('--product');
+if (onlyProduct && !prods.some((p) => p.title === onlyProduct)) throw new Error(`no product "${onlyProduct}" in the copy; it has ${prods.map((p) => p.title).join(', ')}`);
+const jobs = [];
 for (const name of only ? [only] : Object.keys(DOC.editions)) {
-  const { E, html, docRef, count } = edition(name);
-  const htmlOut = path.join(OUT, `portfolio-${name}.html`);
+  if (DOC.editions[name].one) for (const p of prods) { if (!onlyProduct || p.title === onlyProduct) jobs.push([name, p.title]); }
+  else if (!onlyProduct) jobs.push([name, null]);
+}
+for (const [name, product] of jobs) {
+  const { E, html, docRef, count } = edition(name, product);
+  const htmlOut = path.join(OUT, `portfolio-${name}${product ? `-${slug(product)}` : ''}.html`);
   fs.writeFileSync(htmlOut, html);
   const pdfOut = path.join(OUT, `${slug(E.title)}-v${E.version}${E.status === "draft" ? "-draft" : ""}-${E.issued}${recipient ? `-for-${slug(recipient)}` : ''}.pdf`);
   if (htmlOnly) console.log(`built ${path.relative(ROOT, htmlOut)} (${count} pages); no PDF printed (--html-only)`);
+  // A copy that leaves has a review of exactly these sources (design-system §7, step 3; FS-1235).
+  if (recipient) { const rr = issue.reviewRefusal(ROOT, E.id, E.version); if (rr) throw new Error(`not issuing a copy for ${recipient}: ${rr}`); }
   const printed = htmlOnly ? null : printPdf(htmlOut, pdfOut);
   if (recipient) {
     if (!printed) { console.log('no copy kept: --html-only printed no PDF'); continue; }
@@ -205,8 +222,11 @@ for (const name of only ? [only] : Object.keys(DOC.editions)) {
     const r = issue.rows({ id: E.id, version: E.version, date: E.issued, party: recipient, title: E.title, kind: 'portfolio', fingerprint: kept.fingerprint, client, commit: SRC.commit });
     console.log(`kept ${path.relative(ROOT, kept.dest)}, read-only, fingerprint ${kept.fingerprint}, built from ${SRC.commit}. Send that file.`);
     console.log(`document register, the party's table:\n${r.record}\ndistribution log, once sent:\n${r.distribution}`);
+    const note = issue.holdersNote(ROOT, E.id);
+    if (note) console.log(note);
     continue;
   }
+  if (product) { if (!htmlOnly) continue; console.log(`built ${path.relative(ROOT, htmlOut)}`); continue; }
   const webOut = path.join(OUT, `portfolio-${name}-web.html`);
   fs.writeFileSync(webOut, web(html, `${E.title} · ${docRef}`, count));
   console.log(`built ${path.relative(ROOT, webOut)} (${count} pages)`);

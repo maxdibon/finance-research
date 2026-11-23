@@ -13,7 +13,7 @@ const test = require('node:test');
 const { runAll } = require('./check');
 
 const ROOT = path.join(__dirname, '..');
-const COPY = ['README.md', 'REVIEW.md', 'review', 'CHANGELOG.md', 'HANDOFF.md', 'docs', path.join('sources', 'kapu'), path.join('design', 'portfolio-pdf'), path.join('design', 'system'), 'code',
+const COPY = ['README.md', 'REVIEW.md', 'review', 'CHANGELOG.md', 'HANDOFF.md', 'docs', 'changes', path.join('sources', 'kapu'), path.join('design', 'portfolio-pdf'), path.join('design', 'system'), 'code',
   path.join('sources', 'confidential', 'protected-names.txt')];
 
 // A fresh copy of the checked files, perturbed by `edit`, then checked.
@@ -803,7 +803,8 @@ test('docregister: a document number whose type is not a code in the design syst
 });
 
 test('docregister: the portfolio\'s version file and the register disagreeing fails', () => {
-  const f = runWith((d) => patch(d, path.join('design', 'portfolio-pdf', 'document.json'), (t) => t.replace('"version": "1.3"', '"version": "1.4"')));
+  // The draft sheets' version: an issued one changed would also want a release note (the "notes" check).
+  const f = runWith((d) => patch(d, path.join('design', 'portfolio-pdf', 'document.json'), (t) => t.replace('"version": "0.1"', '"version": "0.2"')));
   assert.deepStrictEqual(names(f), ['docregister']);
 });
 
@@ -1780,4 +1781,50 @@ test('register: trim moves a long row\'s earlier dated notes to its history file
   assert.doesNotMatch(after, /\*\*2026-10-01:\*\*/);
   const h = fs.readFileSync(path.join(d, 'review', 'history', 'FS-1200-1299.md'), 'utf8');
   assert.match(h, /## FS-1234\n\n\*\*2026-10-01:\*\* first\. \[a link\]\(\.\.\/\.\.\/docs\/x\.md\)\n\n\*\*2026-10-02:\*\* second\./);
+});
+
+// ── facts, reviews and holders (FS-1235) ─────────────────────────────────
+const BCP = path.join('docs', 'marketing', 'bank-channel-proposal.md');
+
+test('facts: a Kapu name no product carries fails', () => {
+  const f = runWith((d) => patch(d, BCP, (t) => t.replace("Dibon's SME Recon:", () => "Dibon's Kapu Ledger:")));
+  assert.deepStrictEqual(names(f), ['facts']);
+});
+
+test('facts: a product coming soon, named without saying so, fails', () => {
+  const f = runWith((d) => patch(d, BCP, (t) => t.replace("Dibon's SME Recon:", () => "Dibon's SME Recon and Kapu Treasury:")));
+  assert.deepStrictEqual(names(f), ['facts']);
+});
+
+test('facts: an integration shown on the v1 decision, called live, fails', () => {
+  const f = runWith((d) => patch(d, BCP, (t) => t.replace('M-Pesa, Airtel Money, T-Kash and cards', () => 'M-Pesa, Airtel Money (live), T-Kash and cards')));
+  assert.deepStrictEqual(names(f), ['facts']);
+});
+
+test('docregister: a review row not written by the tool fails', () => {
+  const f = runWith((d) => patch(d, path.join('docs', 'governance', 'document-register.md'), (t) => `${t.replace(/\s*$/, '')}\n| DC-FS-PF-FUL-001 | 1.3 | Eric, team lead | 2026-11-23 | \`docs/marketing/portfolio.md\` | \`not-a-print\` |\n`));
+  assert.deepStrictEqual(names(f), ['docregister']);
+});
+
+test('issue: a review holds until a source changes, then refuses', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'review-'));
+  fs.mkdirSync(path.join(d, 'docs', 'governance'), { recursive: true });
+  fs.writeFileSync(path.join(d, 'copy.md'), 'the words\n');
+  fs.writeFileSync(path.join(d, 'docs', 'governance', 'document-register.md'), `# Register\n\n**Reviews:**\n\n${issue.REVIEWS_HEADER}\n|---|---|---|---|---|---|\n`);
+  assert.match(issue.reviewRefusal(d, 'DC-FS-XX-YYY-001', '1.0'), /no review recorded/);
+  issue.addReview(d, { number: 'DC-FS-XX-YYY-001', version: '1.0', by: 'Jimmy, commercial lead', date: '2026-11-23', sources: ['copy.md'] });
+  assert.strictEqual(issue.reviewRefusal(d, 'DC-FS-XX-YYY-001', '1.0'), null);
+  fs.writeFileSync(path.join(d, 'copy.md'), 'the words, changed\n');
+  assert.match(issue.reviewRefusal(d, 'DC-FS-XX-YYY-001', '1.0'), /changed since Jimmy, commercial lead's review on 2026-11-23/);
+});
+
+test('issue: holders name who has an older version than the register\'s', () => {
+  const h = issue.holders(ROOT, 'DC-FS-PF-FUL-001');
+  assert.ok(h.some((x) => x.to === 'SBM Bank' && x.older));
+  assert.ok(h.some((x) => x.version === '1.3' && !x.older));
+});
+
+test('notes: an issued portfolio version that no note for readers outside Dibon names fails', () => {
+  const f = runWith((d) => patch(d, path.join('changes', '2026-11-18-portfolio-v1-3.md'), (t) => t.replace(/^for: everyone$/m, 'for: team')));
+  assert.deepStrictEqual(names(f), ['notes']);
 });

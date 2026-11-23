@@ -356,7 +356,11 @@ days. `node tools/issue.js waiting` says how many commits wait, since
 when, and which files that leave Dibon wait with them. Nothing that
 leaves is issued from a branch (design-system §7), so a portfolio, a
 proposal or a deck waits on the merge: on 23 November, 67 commits from
-17 November waited, portfolio v1.3 among them.
+17 November waited, portfolio v1.3 among them. When change notes "for:
+everyone" wait in changes/, the merge is followed by a docs release
+(`node tools/cut.js docs`), so the release notes reach readers outside
+Dibon: none had been cut since 15 October, so portfolio v1.2 and v1.3
+never reached them (FS-1235).
 
 **Claude's work is a conversation, private until the owner says
 otherwise** (FS-886). Claude works only on its own branch, its commits

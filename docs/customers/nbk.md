@@ -1,0 +1,102 @@
+---
+id: nbk
+name: NBK — delivery map
+kind: delivery
+status: living
+released: unreleased
+owner: Delivery lead
+classification: Internal
+review_ids: [FS-417, FS-419, FS-420, FS-443, FS-1235]
+last_reviewed: 2026-11-23
+---
+
+# NBK · delivery map
+
+Customer CU-04 in docs/customers.md: National Bank of Kenya, a bank, with
+Dibon since 2021. The source is the project list read on 5 October 2026
+(FS-443) and the documents we hold (§6). Whether its contract lets us name
+it outside Dibon is to confirm (FS-420). Statuses are not repeated here:
+each capability's status is in its module.
+
+**At a glance** (FS-1053)
+
+| | |
+|---|---|
+| Customer | CU-04, a bank; live |
+| What we deliver | Its SMS gateway, supplied, installed, upgraded and maintained; a USSD code in 2026 (§1) |
+| Its products | None on Kapu (§5) |
+| Where it runs | Its own environment (to confirm) |
+| Now | Six engagements since 2021, five of them active or ongoing |
+| Waiting on it | None recorded (§4) |
+| Waiting on us | Whether its contract lets us name it (FS-420) |
+| Its last release | 2026.11.23, to stamp (§8) |
+| Document code | To agree (FS-1091) |
+
+## 1 · The engagement
+
+Since 2021: an SMS gateway, supplied, installed and upgraded, with
+international SMS termination, and its support and maintenance;
+transactional and promotional SMS; SMS and email templates; shortcodes,
+and a USSD code in 2026. We have also described for it a system that
+reconciles its automated channels and handles their exceptions (DR-033):
+what reconciliation and observability could do for it is a conversation
+to have.
+
+## 2 · Requirements against capabilities
+
+What NBK uses of ours, as the customers register records it. Each is
+what NBK is working towards.
+
+| Id | Requirement | Capabilities | Fit | Notes |
+|---|---|---|---|---|
+| NB-01 | A USSD code with menus of its own | OC-03 | Covered | 2026 |
+
+## 3 · Out of scope
+
+- **Its SMS gateway:** a system we supplied and maintain, not part of the
+  portfolio.
+
+## 4 · Open answers
+
+### Open
+
+By who answers (FS-1053); the numbers never change.
+
+None recorded.
+
+### Answered
+
+| # | Question | Raised | Status |
+|---|---|---|---|
+
+## 5 · Its products
+
+None on Kapu.
+
+## 6 · Documents
+
+Where its documents are held, then the table: every document registered
+for it in the document register, generated (FS-857); those in force
+first, and those replaced or withdrawn after, under "Earlier versions"
+(FS-1053). Register a
+document there, or with dibon received or dibon meeting, never here.
+
+*Generated from the [document register](../governance/document-register.md) by tools/docregister.js: edit the register, never this table.*
+
+| Id | Title | Type | Summary | Kind | Status | Date | From |
+|---|---|---|---|---|---|---|---|
+| DR-033 | Automated channels reconciliation and exception handling system | proposal | A system for reconciling automated channels and handling their exceptions, described for NBK | Record | to keep | 2026-10-01 | Dibon (to confirm) |
+
+## 7 · People and roles
+
+**Dibon:** Jimmy, commercial lead. **NBK,** by role: its digital channels
+team, its IT; its people's names are in Dibon's Odoo.
+
+## 8 · Changelog
+
+### 2026.11.23 · minor
+
+**Changed:** this map opened, from the customers register and the
+documents we hold (FS-1235).
+
+**Status:** to stamp

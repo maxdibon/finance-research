@@ -18,6 +18,16 @@
       "issued": "2026-11-18",
       "minutes": "20 to 25",
       "pages": ["cover", "who", "problems", "how", "glance", "who-for", "deployment", "security", "working"]
+    },
+    "sheet": {
+      "id": "DC-FS-PF-SHT-003",
+      "title": "Product sheet",
+      "version": "0.1",
+      "status": "draft",
+      "issued": "2026-11-23",
+      "minutes": "2",
+      "pages": ["products"],
+      "one": true
     }
   }
 }

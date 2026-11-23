@@ -47,6 +47,8 @@ const copy = load(COPY);
 const REG = issue.numbered(ROOT, copy.section('Document').get('Reference'));
 const version = REG.version;
 const issued = /^\d{4}-\d{2}-\d{2}$/.test(REG.issued) ? REG.issued : new Date().toISOString().slice(0, 10);
+// A copy for a bank has a review of exactly these sources (design-system §7, step 3; FS-1235).
+if (bank) { const rr = issue.reviewRefusal(ROOT, copy.section('Document').get('Reference'), version); if (rr) throw new Error(`not issuing a copy for ${bank}: ${rr}`); }
 if (bank && REG.status !== 'issued') throw new Error(`${copy.section('Document').get('Reference')} v${version} is ${REG.status} in the register; issue it before preparing a copy for anyone`);
 
 // "[Bank]" becomes the bank's name, or "your bank" ("Your bank" where a
@@ -190,4 +192,6 @@ if (bank) {
   const r = issue.rows({ id: D.get('Reference'), version, date: issued, party: bank, title: 'Bank channel proposal', kind: 'proposal', fingerprint: kept.fingerprint, client, commit: issue.source(ROOT).commit });
   console.log(`kept ${path.relative(ROOT, kept.dest)}, read-only, fingerprint ${kept.fingerprint}. Send that file.`);
   console.log(`document register, the party's table:\n${r.record}\ndistribution log, once sent:\n${r.distribution}`);
+  const note = issue.holdersNote(ROOT, D.get('Reference'));
+  if (note) console.log(note);
 }
