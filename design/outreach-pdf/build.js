@@ -19,6 +19,9 @@ const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..');
 const SOURCE = path.join(ROOT, 'docs', 'outreach', 'bank-api-requests-2026-10.md');
 const OUT = path.join(ROOT, 'build', 'outreach');
+// Every build carries its commit in the PDF's Title (design-system §7, FS-1234).
+const issue = require(path.join(ROOT, 'tools', 'issue.js'));
+const STAMP = issue.stamp(ROOT);
 const CHROME = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -77,7 +80,7 @@ const logo = `data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'design', 
 function page({ kicker, title, html }) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>${esc(title)}</title>
+<title>${esc(title)}, ${STAMP}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;600&display=swap">
@@ -164,6 +167,9 @@ for (const [letter, kicker, name] of [
   fs.writeFileSync(htmlOut, page({ kicker, title, html }));
   printPdf(htmlOut, path.join(OUT, `${name}-${issued}.pdf`));
 }
+
+// A letter leaves as the kept copy: node tools/issue.js keep, from main.
+console.log('to send one: node tools/issue.js keep build/outreach/<file>.pdf --client <folder> --party "<Bank>" --number DC-FS-LT-BNK-001 --version <v> --type letter');
 
 // The same questions as spreadsheets to answer, one per bank (FS-730).
 const py = process.platform === 'win32' ? 'py' : 'python3';

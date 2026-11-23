@@ -1740,3 +1740,22 @@ test('issue: a kept copy is read-only, and never replaced by other content', () 
   assert.throws(() => issue.keep(d, f, 'acme'), /never replaced/);
   assert.throws(() => issue.keep(d, f, 'nobody'), /does not exist/);
 });
+
+const DECK = path.join('design', 'system', 'deck-template.ps1');
+
+test('decks: words typed into a deck script, not its copy, fail', () => {
+  const f = runWith((d) => patch(d, DECK, (t) => t.replace('[void](Add-BlanksSlide)', () => "[void](Add-Text $s 48 120 410 24 'Some words typed here' 18 $PLUM -Bold)\n[void](Add-BlanksSlide)")));
+  assert.deepStrictEqual(names(f), ['decks']);
+});
+
+test('decks: a deck script that names no Markdown copy fails', () => {
+  const f = runWith((d) => patch(d, DECK, (t) => t.replace(/\$DeckCopy = Join-Path \$dir '[^']+'/, () => '$DeckCopy = $null')));
+  assert.deepStrictEqual(names(f), ['decks']);
+});
+
+test('issue: the stamp names the commit, and says when the tree has changes', () => {
+  const { d } = repo();
+  assert.match(issue.stamp(d), /^built from [0-9a-f]{7}$/);
+  fs.writeFileSync(path.join(d, 'a.md'), 'three\n');
+  assert.match(issue.stamp(d), /with changes$/);
+});

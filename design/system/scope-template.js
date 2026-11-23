@@ -231,6 +231,8 @@ const doc = new Document({
   creator: 'Dibon Company Limited',
   title: 'Scope of work for <Organisation>',
   subject: `${NUMBER} ${VERSION} ${STATUS}`,
+  // The commit it was built from, carried into its PDF (design-system §7, FS-1234).
+  keywords: require(path.join(__dirname, '..', '..', 'tools', 'issue.js')).stamp(path.join(__dirname, '..', '..')),
   styles: ds.styles,
   numbering: ds.numbering,
   features: args.includes('--track') ? { trackRevisions: true } : undefined,

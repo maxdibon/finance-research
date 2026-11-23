@@ -358,26 +358,36 @@ there so that a check notices instead.
 | Partners, such as banks as rails or channels | The commercial lead, and the technical lead for a specification | PDF | A signed agreement before anything confidential; integrations as claims.json has them |
 | The public: downloads from our website, marketing | The commercial lead and the owner | PDF, not named | No customer named without consent, none of a customer's figures; the website carries the current issued version only, a superseded one taken down |
 
-**Where each kind stands** on the path. The portfolio has every step
-built (FS-1234); the others follow it, one builder at a time, through
-tools/issue.js.
+**Where each kind stands** on the path (FS-1234). Every builder stamps
+the commit it was built from: in a PDF's Title, or in a Word or
+PowerPoint file's Keywords, which its PDF carries over. Through
+tools/issue.js, each one refuses a copy that leaves unless it is built
+from main, and keeps it.
 
 | What | Words from | Built by | Steps built |
 |---|---|---|---|
-| Portfolio and overview | docs/marketing/portfolio.md | design/portfolio-pdf/build.js | All: products against the modules, built from main, the commit stamped, kept, rows printed |
-| Bank channel proposal | docs/marketing/bank-channel-proposal.md | design/bank-channel-proposal/build.js | The words; the rest to follow |
-| Letters to banks for their APIs | docs/outreach/ | design/outreach-pdf/build.js | The words; the rest to follow |
-| Word documents: policies, questionnaires, a scope of work | The customer's working Markdown, outside git; design/system/scope-template.js | design/system/docx.js, institution-docx.js | Kept and fingerprinted by hand; the rest to follow |
-| Decks | Inside the deck script, for now; to move to Markdown | design/system/deck.ps1 | Kept and fingerprinted by hand; the rest to follow |
+| Portfolio and overview | docs/marketing/portfolio.md | design/portfolio-pdf/build.js | All: products against the modules; a named copy built from main, kept, rows printed |
+| Bank channel proposal | docs/marketing/bank-channel-proposal.md; its version and date from this register's numbered documents | design/bank-channel-proposal/build.js | A copy for a bank built from main, kept, rows printed; facts not yet checked |
+| Letters to banks for their APIs | docs/outreach/ | design/outreach-pdf/build.js | Stamped; a letter sent through `issue.js keep` |
+| Word documents: policies, questionnaires, a scope of work | Templates and drafts in git; a customer's values in its folder, outside git | tools/policies/build.js, tools/products/questionnaires.js, design/system/scope-template.js | Stamped; a copy sent through `issue.js keep` |
+| Decks | Each deck's Markdown copy: docs/marketing/deck-template.md for the example; a real deck's in the customer's folder | A deck script on design/system/deck.ps1; deck-template.ps1 the example | The words in the copy, the script only layout; stamped; `-Pdf` saves the PDF; sent through `issue.js keep` |
 
-A named copy of the portfolio:
+A named copy of the portfolio, or of the bank channel proposal:
 
 ```
 node design/portfolio-pdf/build.js --edition full --for "Organisation" --client <folder>
+node design/bank-channel-proposal/build.js --for "Bank" --client <folder>
 ```
 
-It refuses to build from changed files or from a commit not on
-origin/main (`git fetch` first), keeps the PDF in
+Any other file that leaves, once built and looked at:
+
+```
+node tools/issue.js keep <file> --client <folder> --party "Organisation" \
+  --number <DC-FS-...> --version <v> --type <type>
+```
+
+Each refuses to build or keep from changed files or from a commit not on
+origin/main (`git fetch` first), keeps the file read-only in
 `clients/<folder>/issued/`, and prints the Record row and the
 distribution-log row to add.
 

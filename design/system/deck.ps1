@@ -48,8 +48,53 @@ $CREAM = Rgb 'fff2eb'; $PAPER = Rgb 'fffaf6'; $INK = Rgb '23122a'; $MUTED = Rgb 
 $LINE = Rgb 'ead9dc'; $WHITE = Rgb 'ffffff'; $BLANK = Rgb 'ffe7b8'; $SOFT = Rgb 'cbb8d0'
 $FONT = 'Calibri'
 
-# The deck's settings: the caller's $Deck, with defaults for anything it left out.
+# The deck's words (design system section 7, "What leaves Dibon"): a deck script sets $DeckCopy to
+# its Markdown copy before dot-sourcing this file, and holds only the layout. The copy's "## Deck"
+# section becomes $Deck; Get-CopyText, Get-CopyList, Get-CopyPair and Get-CopyItems read the rest,
+# and stop the build when the copy lacks what the layout asks for.
 if (-not ($Deck -is [hashtable])) { $Deck = @{} }
+$DeckWords = $null
+if ($DeckCopy) {
+  $was = [Console]::OutputEncoding; [Console]::OutputEncoding = [Text.Encoding]::UTF8
+  try { $json = & node (Join-Path $PSScriptRoot 'deck-copy.js') $DeckCopy } finally { [Console]::OutputEncoding = $was }
+  if ($LASTEXITCODE -ne 0) { throw "could not read the deck's copy, $DeckCopy" }
+  $DeckWords = ($json -join "`n") | ConvertFrom-Json
+  foreach ($k in @('Number', 'Version', 'Status', 'For', 'Date', 'Classification', 'Title')) { $Deck[$k] = [string]$DeckWords.deck.$k }
+}
+function Get-CopySlide([string]$slide) {
+  if (-not $DeckWords) { throw 'no copy: set $DeckCopy to the deck''s Markdown copy before dot-sourcing deck.ps1' }
+  $s = $DeckWords.slides.$slide
+  if (-not $s) { throw "the copy $DeckCopy has no '## $slide'" }
+  return $s
+}
+function Get-ItemText($item, [string]$field) {
+  $v = $item.fields.$field
+  if ($null -eq $v -or $v -is [array]) { throw "'$($item.title)' in $DeckCopy has no **${field}:** line of text" }
+  return [string]$v
+}
+function Get-ItemList($item, [string]$field, [int]$count = -1) {
+  $v = $item.fields.$field
+  if ($null -eq $v) { throw "'$($item.title)' in $DeckCopy has no **${field}:** list" }
+  $v = [string[]]@($v)
+  if ($count -ge 0 -and $v.Count -ne $count) { throw "'$($item.title)' **${field}:** in $DeckCopy has $($v.Count) items; the layout has room for $count" }
+  return ,$v
+}
+function Get-CopyText([string]$slide, [string]$field) { $s = Get-CopySlide $slide; return (Get-ItemText ([pscustomobject]@{ title = "## $slide"; fields = $s.fields }) $field) }
+function Get-CopyList([string]$slide, [string]$field, [int]$count = -1) { $s = Get-CopySlide $slide; return (Get-ItemList ([pscustomobject]@{ title = "## $slide"; fields = $s.fields }) $field $count) }
+# A line in two halves, "the first | the second", for a band's plum and amber parts or a blank's caption and name.
+function Split-CopyPair([string]$text, [string]$sep = ' | ') {
+  $i = $text.IndexOf($sep)
+  if ($i -lt 0) { throw "'$text' in $DeckCopy needs two parts, split by '$sep'" }
+  return ,@($text.Substring(0, $i), $text.Substring($i + $sep.Length))
+}
+function Get-CopyPair([string]$slide, [string]$field) { return (Split-CopyPair (Get-CopyText $slide $field)) }
+function Get-CopyItems([string]$slide, [int]$count = -1) {
+  $items = @((Get-CopySlide $slide).items)
+  if ($count -ge 0 -and $items.Count -ne $count) { throw "'## $slide' in $DeckCopy has $($items.Count) cards; the layout has room for $count. Change the layout first, then the copy" }
+  return ,$items
+}
+
+# The deck's settings: $Deck, from the copy or the caller, with defaults for anything left out.
 $DeckDefaults = @{
   Number = 'DC-FS-DK-MTG-000'; Version = '1.0'; Status = 'draft'; For = ''
   Date = (Get-Date).ToString('yyyy-MM-dd'); Classification = 'Confidential'; Title = 'Deck'
@@ -108,13 +153,26 @@ function Start-Deck {
   $script:DeckPres.PageSetup.SlideWidth = 960; $script:DeckPres.PageSetup.SlideHeight = 540
   return $script:DeckPres
 }
-# Saves the deck; with a folder, also exports each slide to PNG (s01.png ...) to look at.
-function Save-Deck([string]$Out, [string]$Render) {
+# Saves the deck, with the commit it was built from in its Keywords (design system section 7); with
+# -Pdf, also the PDF beside it, the copy that leaves; with a folder, each slide as PNG (s01.png ...)
+# to look at. To send the PDF: node tools/issue.js keep <the PDF> --client <folder> and the rest.
+function Save-Deck([string]$Out, [string]$Render, [switch]$Pdf) {
   if (-not $Out) { $Out = Join-Path $DeckRoot ('build\deck\' + (Get-DeckFileName) + '.pptx') }
   $path = Resolve-DeckPath $Out
   $dir = Split-Path $path -Parent
   if (-not (Test-Path $dir)) { [void](New-Item -ItemType Directory -Force $dir) }
+  $stamp = & node (Join-Path $DeckRoot 'tools\issue.js') stamp
+  if ($LASTEXITCODE -ne 0 -or -not $stamp) { throw 'could not read the commit to stamp: node tools/issue.js stamp' }
+  # Office's document properties answer only late-bound calls from PowerShell.
+  $props = $script:DeckPres.BuiltInDocumentProperties
+  $kw = [System.__ComObject].InvokeMember('Item', [Reflection.BindingFlags]::GetProperty, $null, $props, @('Keywords'))
+  [void][System.__ComObject].InvokeMember('Value', [Reflection.BindingFlags]::SetProperty, $null, $kw, @([string]$stamp))
   $script:DeckPres.SaveAs($path)
+  if ($Pdf) {
+    $pdfPath = [IO.Path]::ChangeExtension($path, '.pdf')
+    $script:DeckPres.SaveAs($pdfPath, 32)
+    "pdf: $pdfPath  ($stamp)"
+  }
   if ($Render) {
     $png = Resolve-DeckPath $Render
     if (-not (Test-Path $png)) { [void](New-Item -ItemType Directory -Force $png) }

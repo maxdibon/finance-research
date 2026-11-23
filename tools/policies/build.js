@@ -109,6 +109,7 @@ const label = `${values.institution} · ${title.replace(/^.*?·\s*/, '')} · v${
 const doc = new docx.Document({
   creator: values.institution_legal || values.institution,
   title: `${values.institution} · ${title} · v${values.version}`,
+  keywords: require(path.join(ROOT, 'tools', 'issue.js')).stamp(ROOT), // the commit, carried into its PDF (design-system §7)
   styles: t.styles,
   numbering: t.numbering,
   sections: sections.filter((s) => s.children.length).map((s) => ({ properties: s.orientation === 'landscape' ? t.landscape : t.portrait, footers: { default: t.footer(label) }, children: s.children })),

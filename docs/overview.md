@@ -6,8 +6,8 @@ status: living
 released: 2026.10.16
 owner: Solution architect
 classification: Internal
-review_ids: [FS-572, FS-627, FS-631, FS-633, FS-639, FS-641, FS-647, FS-660, FS-714, FS-719, FS-720, FS-744, FS-745, FS-753, FS-771, FS-806, FS-960, FS-962, FS-973, FS-1006, FS-1012, FS-1021, FS-1032, FS-1037, FS-1047, FS-1045, FS-1050, FS-1053, FS-1074, FS-1076, FS-1079, FS-1087, FS-1097, FS-1171, FS-1207]
-last_reviewed: 2026-11-17
+review_ids: [FS-572, FS-627, FS-631, FS-633, FS-639, FS-641, FS-647, FS-660, FS-714, FS-719, FS-720, FS-744, FS-745, FS-753, FS-771, FS-806, FS-960, FS-962, FS-973, FS-1006, FS-1012, FS-1021, FS-1032, FS-1037, FS-1047, FS-1045, FS-1050, FS-1053, FS-1074, FS-1076, FS-1079, FS-1087, FS-1097, FS-1171, FS-1207, FS-1234]
+last_reviewed: 2026-11-23
 ---
 
 # Overview — what we offer, and where everything is
@@ -225,6 +225,7 @@ what each person goes through is in [the journeys](journeys/README.md).
 |---|---|
 | Every word of the portfolio PDF | [marketing/portfolio.md](marketing/portfolio.md) |
 | Every word of the two-page bank channel proposal | [marketing/bank-channel-proposal.md](marketing/bank-channel-proposal.md) |
+| Every word of the example deck, the start of every deck's copy | [marketing/deck-template.md](marketing/deck-template.md) |
 | Our prices for USSD codes, SMS shortcodes, sender IDs and bulk SMS | [market/messaging-prices.md](market/messaging-prices.md) |
 | How banks can offer SME Recon and the business suite to their customers | [bank-channel.md](market/bank-channel.md) |
 | Drafts to partners, operators and regulators | [outreach](outreach/README.md) |

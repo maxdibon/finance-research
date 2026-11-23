@@ -478,6 +478,49 @@ function checkPortfolioProducts(root) {
   return out;
 }
 
+// ── decks ────────────────────────────────────────────────────────────────
+// A deck's words live in its Markdown copy, and the deck script holds only
+// the layout (design-system §7, "What leaves Dibon"; FS-1234). A script that
+// builds a deck names its copy, and a quoted phrase of three words or more
+// in it must be a heading or a label of that copy, never words of its own.
+const DECK_LIB = path.join('design', 'system', 'deck.ps1');
+
+function checkDecks(root) {
+  const out = [];
+  const scripts = [];
+  const walk = (rel) => {
+    for (const e of fs.readdirSync(path.join(root, rel), { withFileTypes: true })) {
+      const r = path.join(rel, e.name);
+      if (e.isDirectory()) walk(r);
+      else if (e.name.endsWith('.ps1') && r !== DECK_LIB) scripts.push(r);
+    }
+  };
+  if (fs.existsSync(path.join(root, 'design'))) walk('design');
+  const { parse } = require('../design/portfolio-pdf/copy.js');
+  for (const rel of scripts) {
+    const text = read(root, rel);
+    if (!/\bStart-Deck\b/.test(text)) continue;
+    const m = text.match(/\$DeckCopy\s*=\s*Join-Path\s+\$dir\s+'([^']+\.md)'/);
+    if (!m) { out.push(fail('decks', rel, 0, 'a deck script reads its words from a Markdown copy: set $DeckCopy = Join-Path $dir \'<copy>.md\' before dot-sourcing deck.ps1')); continue; }
+    const copyRel = m[1].split('\\').join(path.sep);
+    if (!fs.existsSync(path.join(root, copyRel))) { out.push(fail('decks', rel, 0, `its copy ${m[1]} does not exist`)); continue; }
+    const known = new Set();
+    for (const s of parse(read(root, copyRel), copyRel)) {
+      known.add(s.title); Object.keys(s.fields).forEach((k) => known.add(k));
+      for (const it of s.items) { known.add(it.title); Object.keys(it.fields).forEach((k) => known.add(k)); }
+    }
+    text.split('\n').forEach((line, i) => {
+      if (/^\s*#/.test(line) || /\bthrow\b/.test(line)) return;
+      const code = line.replace(/\s#\s.*$/, '');
+      for (const q of code.matchAll(/'((?:[^']|'')*)'|"([^"]*)"/g)) {
+        const s = (q[1] !== undefined ? q[1] : q[2]).split("''").join("'");
+        if (/[A-Za-z]+\s+[A-Za-z]+\s+[A-Za-z]+/.test(s) && !known.has(s)) out.push(fail('decks', rel, i + 1, `words in a deck script, "${s.slice(0, 40)}": put them in its copy, ${m[1]}`));
+      }
+    });
+  }
+  return out;
+}
+
 // ── claims ───────────────────────────────────────────────────────────────
 // Every integration the portfolio shows as integrated (an "Integrated:" entry
 // on the Integrations page of the copy) is listed in claims.json with its
@@ -2312,6 +2355,7 @@ function runAll(root) {
     ...checkPublic(root),
     ...checkOnboarding(root),
     ...checkPortfolioProducts(root),
+    ...checkDecks(root),
     ...checkCopy(root),
     ...checkClaims(root),
     ...checkDecisions(root),

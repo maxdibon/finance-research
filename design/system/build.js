@@ -38,6 +38,9 @@ html = html.replace(linked, style);
 
 const logo = `data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'design', 'brand', 'dibon_logo_white.png')).toString('base64')}`;
 html = html.split('__LOGO__').join(logo);
+// The commit it was built from, in the PDF's Title (design-system §7, FS-1234).
+const STAMP = require(path.join(ROOT, 'tools', 'issue.js')).stamp(ROOT);
+html = html.replace(/<title>([^<]*)<\/title>/, (m, t) => `<title>${t}, ${STAMP}</title>`);
 
 fs.mkdirSync(OUT, { recursive: true });
 const base = path.basename(src, '.html');

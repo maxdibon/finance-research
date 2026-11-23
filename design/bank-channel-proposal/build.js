@@ -3,9 +3,14 @@
 // this file holds only the layout. Same brand as the portfolio.
 //
 //   node design/bank-channel-proposal/build.js
-//   node design/bank-channel-proposal/build.js --for "Name of Bank"
+//   node design/bank-channel-proposal/build.js --for "Name of Bank" --client <folder>
 //
-// Writes build/proposals/<name>.html and .pdf.
+// Writes build/proposals/<name>.html and .pdf. A copy for a bank is the copy
+// that leaves, so it takes the path in design-system §7 (FS-1234): built only
+// from a clean tree whose commit is on origin/main, kept read-only in
+// clients/<folder>/issued/ with its fingerprint, and the register rows printed;
+// that kept file is what is sent. Every build carries its commit in the
+// PDF's Title.
 
 'use strict';
 
@@ -26,11 +31,23 @@ const args = process.argv.slice(2);
 const forIdx = args.indexOf('--for');
 const bank = forIdx >= 0 ? args[forIdx + 1] : '';
 if (forIdx >= 0 && !bank) throw new Error('--for needs a name');
+const issue = require(path.join(ROOT, 'tools', 'issue.js'));
+const cIdx = args.indexOf('--client');
+const client = cIdx >= 0 ? (args[cIdx + 1] || '') : '';
+if (bank) {
+  if (!client) throw new Error("--for needs --client <folder>: the bank's folder in clients/, where the copy is kept");
+  const no = issue.refusals(ROOT);
+  if (no.length) throw new Error(`not issuing a copy for ${bank}:\n  ${no.join('\n  ')}`);
+}
+const STAMP = issue.stamp(ROOT);
 
 const copy = load(COPY);
-const meta = fs.readFileSync(COPY, 'utf8').match(/^version: (\S+)$/m)[1];
-const version = meta.split('.').slice(0, 2).join('.');
-const issued = fs.readFileSync(COPY, 'utf8').match(/^last_reviewed: (\S+)$/m)[1];
+// Its version and issue date are the document register's, by its number:
+// the copy stopped carrying a version on 15 October (FS-837).
+const REG = issue.numbered(ROOT, copy.section('Document').get('Reference'));
+const version = REG.version;
+const issued = /^\d{4}-\d{2}-\d{2}$/.test(REG.issued) ? REG.issued : new Date().toISOString().slice(0, 10);
+if (bank && REG.status !== 'issued') throw new Error(`${copy.section('Document').get('Reference')} v${version} is ${REG.status} in the register; issue it before preparing a copy for anyone`);
 
 // "[Bank]" becomes the bank's name, or "your bank" ("Your bank" where a
 // sentence starts), before the text is escaped.
@@ -54,7 +71,7 @@ const footer = (n) => `<footer class="footer"><span class="brand"><img alt="Dibo
 
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>${t(D.get('Title'))}</title>
+<title>${t(D.get('Title'))}, ${STAMP}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;600&display=swap">
@@ -168,4 +185,9 @@ execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer
 if (!fs.existsSync(tmp) || fs.statSync(tmp).size === 0) throw new Error('Chrome produced no PDF');
 fs.renameSync(tmp, pdfOut);
 console.log(`built ${path.relative(ROOT, pdfOut)} (${fs.statSync(pdfOut).size} bytes)`);
-if (bank) console.log(`distribution log: ${issued} · ${base}.pdf · prepared for ${bank}`);
+if (bank) {
+  const kept = issue.keep(ROOT, pdfOut, client);
+  const r = issue.rows({ id: D.get('Reference'), version, date: issued, party: bank, title: 'Bank channel proposal', kind: 'proposal', fingerprint: kept.fingerprint, client, commit: issue.source(ROOT).commit });
+  console.log(`kept ${path.relative(ROOT, kept.dest)}, read-only, fingerprint ${kept.fingerprint}. Send that file.`);
+  console.log(`document register, the party's table:\n${r.record}\ndistribution log, once sent:\n${r.distribution}`);
+}

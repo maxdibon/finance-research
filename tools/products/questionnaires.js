@@ -159,7 +159,7 @@ const partCounts = (key) => {
 const footerFor = (key) => ds.footer(`${number ? `${number}${docVersion ? ` v${docVersion}` : ''} · ` : ''}Dibon Consulting · ${inst} · ${product}, ${oneFile ? 'part' : 'group'} ${key} · ${longDate}`);
 const thanks = () => ds.p(`Thank you. Once all three ${oneFile ? 'parts' : 'groups'} are answered, the product goes to two of ${inst}'s people for approval, then to CBK, where its pricing needs approval (reg 55), and only then is it offered to borrowers.`, { before: 240 });
 async function write(sections, subject, title, file, report) {
-  const doc = new Document({ creator: 'Dibon Company Limited', title, subject, styles: ds.styles, numbering: ds.numbering, sections });
+  const doc = new Document({ creator: 'Dibon Company Limited', title, subject, keywords: require(path.join(ROOT, 'tools', 'issue.js')).stamp(ROOT), styles: ds.styles, numbering: ds.numbering, sections });
   const entries = zip.read(await Packer.toBuffer(doc));
   const after = swapFields(entries.get('word/document.xml').toString('utf8'));
   const left = (after.match(/@@FIELD\d+@@/g) || []).length;

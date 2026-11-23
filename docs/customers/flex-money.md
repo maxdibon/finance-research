@@ -7,7 +7,7 @@ released: unreleased
 owner: Delivery lead
 classification: Internal
 review_ids: [FS-1200, FS-1201, FS-1210, FS-1221, FS-1222, FS-1225, FS-1231]
-last_reviewed: 2026-11-19
+last_reviewed: 2026-11-23
 ---
 
 # Flex Money · delivery map
@@ -31,7 +31,7 @@ status is in its module.
 | Where it runs | The prototype on a cloud server outside Kenya, to move (LQ-52); production not decided |
 | Now | A scope document, drafted by us and added to by Flex Money, then its directors decide |
 | Waiting on it | 5 open answers (§4) |
-| Waiting on us | 2 (§4) |
+| Waiting on us | 3 (§4) |
 | Its last release | 2026.11.19, to stamp (§8) |
 | Document code | To agree (FS-1091) |
 
@@ -91,6 +91,7 @@ By who answers (FS-1053); the numbers never change.
 |---|---|---|---|
 | 6 | The provenance marked "to confirm" on its documents (DR-082, DR-085 to DR-088) | 2026-11-19 | Open |
 | 7 | The scope document, the one-page tie of the figures, and the commercials | 2026-11-18 | Open |
+| 8 | Is the deck emailed on 20 November the file we keep as DR-083? If not, it is kept as an Original of its own | 2026-11-23 | Open |
 
 ### Answered
 
@@ -118,12 +119,20 @@ document there, or with dibon received or dibon meeting, never here.
 | DR-080 | July 2026 statements, as shared (an archive) | statement | Its agency, partner and payout statements for July 2026, as it shared them in its Drive folder; real transactions, held on the NDA alone (LQ-48) | Original | kept | 2026-11-14 | Flex Money's finance team |
 | DR-081 | June 2026 statements, as shared (an archive) | statement | Its statements for June 2026, from the same Drive folder; without its largest partner's files | Original | kept | 2026-11-14 | Flex Money's finance team |
 | DR-082 | A third archive from its Drive folder | statement | To confirm: what it holds beside the June and July archives; downloaded the same day | Original | kept | 2026-11-14 | Flex Money's finance team |
-| DR-083 | Its review of our demonstration, for a director | review | Flex Money's own deck after the meeting of 18 November: what to watch, what to ask of us, four gated steps to production (DC-FS-DK-MTG-002) | Original | kept | 2026-11-18 | Flex Money |
+| DR-083 | Flex Reconciliation: Dibon demo review and next stage, its review of our demonstration | review | Flex Money's review of our demo (DC-FS-DK-MTG-002): what to watch, what to ask of us, four gated steps to production; sent to Jimmy, commercial lead, on 20 November. [Detail](../customers/flex-money.md#dr-083). | Original | kept | 2026-11-18 | Flex Money |
 | DR-084 | Mutual NDA of 12 August, as signed by Dibon | agreement | Signed and stamped for Dibon; Flex Money's name and signature blank in our copy. To confirm: its countersigned copy | Record | to keep | 2026-08-12 | Dibon |
 | DR-085 | Operational briefing | note | Our account of discovery with its operations and finance teams. To confirm: whether it went to Flex Money | Working | draft | file dated 2026-11-14 | Dibon |
 | DR-086 | Discovery meeting agenda | meeting | Our agenda for discovery in August, promising a process map, a gap analysis, a recommended solution and a roadmap; shared with Flex Money (to confirm) | Working | shared | file dated 2026-11-14 | Dibon |
 | DR-087 | Discovery questionnaire | questionnaire | Our questions for its teams at discovery; shared with Flex Money (to confirm) | Working | shared | file dated 2026-11-14 | Dibon |
 | DR-088 | Roles and permissions for the reconciliation tool, a draft | specification | Roles drafted for the prototype; it names Dibon wrongly. To confirm: whose it is; if Flex Money's, it is kept as an original | Working | draft | file dated 2026-11-14 | To confirm |
+
+### Notes on its documents
+
+The longer story of some documents, kept here so the register's summaries stay one sentence (FS-1231). Each is linked from its row.
+
+#### DR-083
+
+**Flex Reconciliation: Dibon demo review and next stage.** Flex Money's own deck after the meeting of 18 November, prepared for one of its directors: what to watch, what to ask of us, and four gated steps to production. We first held it from the meeting's folder. Flex Money sent it officially by email on Friday 20 November 2026 at 14:09, under the subject "Automation of Reconciliations", from a member of its team (role to confirm) to Jimmy, commercial lead, copied to two others. Whether the attachment is this very file, fingerprint 009ee6e6a8ac, is to confirm (§4, 8).
 
 ## 7 · People and roles
 
@@ -134,7 +143,7 @@ who reconcile today; its treasury; its operations, at the branches.
 
 ## 8 · Changelog
 
-### 2026.11.19 · minor
+### 2026.11.23 · minor
 
 **Decided:** no pilot; a scope document, then the commercials, then its
 directors' decision (FS-1225).
@@ -143,6 +152,7 @@ directors' decision (FS-1225).
 (FS-1231).
 
 **Exchanged:** its documents filed (DR-080 to DR-088); the deck shown on
-18 November (DR-078).
+18 November (DR-078); its review of our demonstration, received
+officially by email on 20 November (DR-083).
 
 **Status:** to stamp
