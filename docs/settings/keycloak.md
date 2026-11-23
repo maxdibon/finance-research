@@ -7,8 +7,8 @@ law: LR-17
 released: unreleased
 owner: Security lead
 classification: Internal
-review_ids: [FS-1050, FS-1055, FS-1056, FS-1094, FS-1101]
-last_reviewed: 2026-11-05
+review_ids: [FS-1050, FS-1055, FS-1056, FS-1094, FS-1101, FS-1233]
+last_reviewed: 2026-11-23
 ---
 
 # Keycloak · baseline settings
@@ -61,6 +61,7 @@ are its file, `deployments/<deployment>/keycloak.md`.
 | S33 | The institution's administrators | Two, named by role, who manage its users | Per deployment | No one administrator alone (JN-18) | Its decision, recorded; the grants by the provisioning service | K7 |
 | S34 | SMS sender | The institution's sender ID, through our messaging service | Per deployment | Customers know who is writing | Messaging's configuration, from git | K5 |
 | S35 | Temporary accounts | Each temporary person's account carries its sponsor and an end date, set when it is made; a daily job disables every account past its end date and raises an event; an extension is a new approval (access-keycloak §6, FS-1101) | Mandatory | No outsider keeps access past their work | The account's attributes; the daily job, from git | The disabled accounts' events |
+| S36 | Money decisions | A passkey held on a registered, managed phone, its attestation checked against the authenticators the institution allows; it confirms every decision that moves money, the phone showing what is approved (approval-engine rule 15); a phone lost or replaced is revoked at once; until the institution's approvers have registered their phones, S12's code stands | Mandatory | An approval comes from the person, on a device the institution knows (FS-1233) | The WebAuthn policy and the registered devices, from git | K1 |
 
 ## 3 · How it is applied
 

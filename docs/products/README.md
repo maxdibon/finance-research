@@ -7,8 +7,8 @@ law: LR-03
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-802, FS-805, FS-806, FS-816, FS-817, FS-823, FS-825, FS-989, FS-1029, FS-1039, FS-1043, FS-1049, FS-1058]
-last_reviewed: 2026-10-30
+review_ids: [FS-802, FS-805, FS-806, FS-816, FS-817, FS-823, FS-825, FS-989, FS-1029, FS-1039, FS-1043, FS-1049, FS-1058, FS-1233]
+last_reviewed: 2026-11-23
 ---
 
 # Products
@@ -48,6 +48,15 @@ default period within reg 57, no early-repayment charge, and the rest),
 both in [code/lender-rules/](../../code/lender-rules/README.md). The
 read-back checks a typed value before writing it, and reports any rule
 the answers would break.
+
+**What Roan Capital's questionnaires taught** (FS-1233). Its Biashara questionnaire went through nine versions in a month, the last two made outside the tools below, so their counts were kept by hand. From now on:
+
+- **Every round goes through the tools,** built from the draft and read back into it; a version made by hand is a gap in the record.
+- **Each round shows what changed since the last,** item by item, read from the draft's history.
+- **One question in one place:** a further question goes in the item it belongs to, never in a new part that repeats it; what is decided moves to "Already settled", and the first page's counts are taken from the document.
+- **Choices, not prose:** where an answer can be a value, the item offers the values; "case by case" is an answer of its own, asking who decides, within what limits, and that the reason is recorded.
+- **The loan's timeline drawn from the draft,** each period and step on one page, as v0.9 of Biashara showed it.
+- **What we are confirming with counsel** may close the questionnaire, read from the legal questions that touch what it cites (FS-1232: waiting on the owner's word).
 
 | Step | Run | Notes |
 |---|---|---|

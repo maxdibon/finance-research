@@ -12,8 +12,8 @@ depends_on: [kapu-core-fineract, access-keycloak, event-bus-kafka, transactions]
 used_by: [recon, staff-workspace, lending-service, deposits-service, kapu-console, product-versions, rails]
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-492, FS-494, FS-495, FS-498, FS-516, FS-532, FS-547, FS-586, FS-587, FS-588, FS-606, FS-622, FS-625, FS-627, FS-642, FS-661, FS-667, FS-769, FS-770, FS-792, FS-793, FS-802, FS-965, FS-983, FS-1018, FS-1032, FS-1053, FS-1054, FS-1056, FS-1058, FS-1154, FS-1155, FS-1157]
-last_reviewed: 2026-11-09
+review_ids: [FS-492, FS-494, FS-495, FS-498, FS-516, FS-532, FS-547, FS-586, FS-587, FS-588, FS-606, FS-622, FS-625, FS-627, FS-642, FS-661, FS-667, FS-769, FS-770, FS-792, FS-793, FS-802, FS-965, FS-983, FS-1018, FS-1032, FS-1053, FS-1054, FS-1056, FS-1058, FS-1154, FS-1155, FS-1157, FS-1233]
+last_reviewed: 2026-11-23
 ---
 
 # Approval engine — build specification
@@ -107,6 +107,7 @@ extra: the engine holds the facts already.
   frozen onto it at submission (MD-03).
 - **Decision:** one person's approve, decline or return on one step, with
   a comment, the time, and how they authenticated (MD-05, MD-10).
+- **Stand-in:** a member named to take an absent member's place on a quorum step, for that step only; a decision taken as a stand-in says whom it stands for (rule 14; FS-1233).
 
 ## 3 · Data model
 
@@ -238,6 +239,8 @@ Each rule has a test in §14.
 | 0 to the threshold | Credit Officer (not the originator); then the Business Credit Committee, quorum 3 of 3, unanimous |
 | The threshold and above | The same, then the Head Office Committee |
 | Any tier, flagged `limit_override` | Then the override authority, last |
+14. **Stand-ins** (FS-1233). A quorum step may name a stand-in for each member. When a member is away, recorded by the institution's administrator or their own calendar, their stand-in decides in their place on that step: one stand-in for one member, never someone rules 2 and 3 bar, and the decision recorded as taken for the member. So a committee of four that needs three approvals is not left waiting on one absence, and rule 13 counts stand-ins when it warns of a role left too thin.
+15. **Money decided on a registered device** (FS-1233). A decision on a step marked `moves_money` is confirmed with a passkey held on a phone the institution has registered and manages: a company phone, or a member of staff's own phone with a work profile, as the institution's ICT policy allows. Before the approver confirms, the phone shows the amount, the payee and the account the decision covers, read from the request's content hash (§7, item 2), so what is shown is what is approved. This replaces rule 12's one-time code once the institution's approvers have registered their phones; until then rule 12 stands. A committee that meets in a room decides the same way, each member on their own phone during the meeting; no one records another's decision. Keycloak enforces it (settings S36).
 
 ## 5 · States
 
@@ -326,6 +329,7 @@ decision.
 8. Logged: email sent, link opened (time, IP, user agent), sign-in,
    step-up, decision. A spent or expired nonce presented again is a
    security event (SE-18).
+9. **Not by WhatsApp or any chat** (FS-1233). A chat carries at most the same notice and link as the email, once the institution's messages may use it (messaging MS-06); a decision is never taken in a chat, whose messages leave Kenya, are easily forwarded and bind nothing to the approver.
 
 ## 8 · Security and audit
 

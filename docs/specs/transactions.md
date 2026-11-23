@@ -11,8 +11,8 @@ depends_on: [event-bus-kafka]
 used_by: [recon, lending-service, deposits-service, approval-engine, kapu-core-fineract, rails]
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1119, FS-1120, FS-1121, FS-1122, FS-1123, FS-1124, FS-1125, FS-1126, FS-1127, FS-1128, FS-1129, FS-1131, FS-1137, FS-1142, FS-1143, FS-1144, FS-1145, FS-1146, FS-1149, FS-1150, FS-1151, FS-1152, FS-1153, FS-1154, FS-1155, FS-1163, FS-1164, FS-1171, FS-1187, FS-1188]
-last_reviewed: 2026-11-11
+review_ids: [FS-1119, FS-1120, FS-1121, FS-1122, FS-1123, FS-1124, FS-1125, FS-1126, FS-1127, FS-1128, FS-1129, FS-1131, FS-1137, FS-1142, FS-1143, FS-1144, FS-1145, FS-1146, FS-1149, FS-1150, FS-1151, FS-1152, FS-1153, FS-1154, FS-1155, FS-1163, FS-1164, FS-1171, FS-1187, FS-1188, FS-1233]
+last_reviewed: 2026-11-23
 ---
 
 # Transactions — build specification
@@ -276,6 +276,11 @@ money arriving; journeys none yet.
    puts them before the transfer; the rail's charges as it reported them
    are in the footer. Amounts are rounded only where a product term says;
    a remainder goes to the last line, so the lines always sum (FS-1126).
+   Each charge names who receives it (the lender, a partner, a third
+   party, a tax authority); one charge shared between receivers carries
+   each one's part, and the parts sum to the charge (FS-1233). The
+   schema follows in code; until it does, a charge's receiver is the
+   transaction's payee.
 9. **Dates and times.** Three dates on every money record, as the
    architecture sets them (architecture README §10): the value date, the
    business date and our created time; the booking time beside them.

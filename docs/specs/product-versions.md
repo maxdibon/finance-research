@@ -12,8 +12,8 @@ depends_on: [approval-engine, kapu-core-fineract]
 used_by: [lender-rules, lending-service, recon, staff-workspace]
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-800, FS-801, FS-802, FS-803, FS-805, FS-808, FS-813, FS-814, FS-816, FS-817, FS-823, FS-825, FS-978, FS-981, FS-991, FS-1058, FS-1054]
-last_reviewed: 2026-10-30
+review_ids: [FS-800, FS-801, FS-802, FS-803, FS-805, FS-808, FS-813, FS-814, FS-816, FS-817, FS-823, FS-825, FS-978, FS-981, FS-991, FS-1058, FS-1054, FS-1233]
+last_reviewed: 2026-11-23
 ---
 
 # Product versions — build specification
@@ -156,6 +156,14 @@ allowed values; the schema in the code repository enforces it
 matters is shown beside it wherever an institution is asked about it, in
 the form and in the questionnaires (FS-816).
 
+**What Roan Capital's first product taught the vocabulary** (FS-1233). In one month its rate, fees, insurance, grace, payout hours, approvals and security all changed, and none of it needed code, because the terms are data. What it showed missing is written into the rows below, and five rules hold across them:
+
+- **Every amount names who pays it and who receives it,** and a charge shared between receivers names each one's part: the institution, a partner, a third party, a tax authority (transactions rule 8).
+- **Every period names what it counts from** (disbursement, a due date, the last due date, the day default begins) **and what it starts or stops** (default interest, a collection step, non-performing). One collection ladder then serves every term, and the loan's day-by-day timeline is drawn from the version itself.
+- **Every rate names its period.** A number without one is refused where it is entered.
+- **Any term may vary by amount, in bands:** fees, security, an investor's yield, an approval tier. The bands of one term cover its whole range, with no gap and no overlap, checked when the version is saved, as approval tiers are (approval-engine MD-01).
+- **Every term says who must approve a change to it,** shown beside it in the form, so a product owner sees the cost of a change before making it (below the tables).
+
 **A · The product's terms:** in the document, published once active.
 
 | Term | Values | Why it matters |
@@ -166,23 +174,23 @@ the form and in the questionnaires (FS-816).
 | Facility | A term loan; or a credit line: when its limit renews (monthly, from new purchases, for example), what sets it (assessed, a partner's purchases, salary, a multiple of deposits, a mobile operator's data on the customer), and how long each draw runs (FS-989, FS-991) | Whether the borrower takes one loan, or draws on a limit again and again |
 | Repayment source | Who repays: the borrower; the employer, by check-off; the buyer of an invoice; a share of the borrower's till takings, and what share; automatic recovery on the due date from the borrower's savings or wallet, with their consent, and from which (FS-989, FS-991) | Where repayments come from, which the borrower must know before signing |
 | Interest method | Flat; or reducing balance, with equal instalments or equal principal | How interest is worked out; it changes the total cost of credit |
-| Interest rate and its unit | A number, with its period: for the term, a day, a month or a year | The loan's price; published, and pricing needs CBK's approval (reg 55) |
+| Interest rate and its unit | A number, with its period: for the term, a day, a month or a year; a number without its period is refused (FS-1233) | The loan's price; published, and pricing needs CBK's approval (reg 55) |
 | Rate type | Fixed; or variable: a benchmark (KESONIA, the Central Bank Rate) plus a margin, and when it resets | Whether the price can change during the loan, and how |
 | Rate by risk class | One rate, or a rate per risk class (decisioning DE-04): the page shows the range, each borrower's key information document their own (reg 59(2)(c)) | Lets the price follow the borrower's risk; the page shows the range (reg 59(2)(c)) |
 | Interest basis | The day count (actual days over 365, or 30 over 360) and when interest accrues | Decides interest to the shilling, so every system agrees |
-| Fees | Each fee: a fixed amount, a percentage of principal, or tiers by amount; once per loan or once per client (a membership fee); taken at disbursement, added to the schedule, or paid upfront before the application, and whether it is refundable | Part of the total cost of credit and the APR, each shown in the key information document |
+| Fees | Each fee: a fixed amount, a percentage of principal, or tiers by amount; once per loan or once per client (a membership fee); taken at disbursement, added to the schedule, or paid upfront before the application, and whether it is refundable; when it applies (every loan, the first loan only, once per client) and on which amounts (by band, or none below an amount); who pays it and who receives it, each receiver's part where it is shared (FS-1233) | Part of the total cost of credit and the APR, each shown in the key information document |
 | Tax on fees | Excise duty on each fee as the law sets it: 20% of fees charged by financial institutions and by digital lenders, not on interest or insurance premiums (Excise Duty Act, First Schedule, Part II; LQ-14) | What the law adds to fees, shown in the total cost of credit |
 | Who pays the rail's charges | The borrower or the institution, for M-Pesa's and the bank's own charges on repayments and payouts | Whether M-Pesa's and the bank's charges add to what the borrower pays |
-| Third-party costs | Each: valuation, registration at the collateral registry, a tracking device, insurance premiums; passed on at cost and outside the APR (reg 59(2)(f); LQ-03) | Costs passed on at cost, shown apart from the APR |
+| Third-party costs | Each: valuation, registration at the collateral registry, a tracking device, insurance premiums; passed on at cost and outside the APR (reg 59(2)(f); LQ-03); a markup added to one, by the institution or the partner, makes it a fee inside the APR as we read reg 59(2)(f) (LQ-62; FS-1233) | Costs passed on at cost, shown apart from the APR |
 | Insurance | As a fee, or a third party's premium; credit life, and what happens to the loan on a death (JN-14) | What protects the loan, and what happens to it on a death |
-| Grace | Days after a due date before default interest starts | When default interest starts after a missed instalment |
+| Grace | Days after a due date before default interest starts; whether they follow each instalment's due date or the last only (FS-1233) | When default interest starts after a missed instalment |
 | Default interest | Rate, period (a day), base (principal outstanding, or the overdue amount), from which day past due | The charge on a late payment; it counts within the cap (reg 29) |
 | Default period | The days past due at which a loan becomes non-performing: at most 30 for a loan contracted for 30 days or less, 90 for a longer one (reg 57(1)); stated in the credit policy and the agreement (57(2), (3)) | When a late loan becomes non-performing, which starts the cap (reg 57) |
-| Collateral | Unsecured; or the types accepted (a vehicle, chattels, land, deposits; the goods financed, their title kept until paid; receivables; salary, by check-off), the loan-to-value, and the steps each needs (MF-03, FS-989) | What secures the loan, and the steps each type needs |
+| Collateral | Unsecured; or the types accepted (a vehicle, chattels, land, deposits; the goods financed, their title kept until paid; receivables; salary, by check-off), the loan-to-value, and the steps each needs (MF-03, FS-989); by amount band (none below an amount); the value counted (a share of a desktop valuation, Roan Capital's half); items that may never be charged or taken (reg 30(1)(k); LQ-60) (FS-1233) | What secures the loan, and the steps each type needs |
 | Guarantors | How many; each guarantee's limit; for a Sacco, deposits pledged (reg 42; MF-37) | Who else answers for the loan, and for how much (reg 42) |
 | Restructuring | Allowed or not; how often; any fee, inside the cap (reg 54(7); MF-09) | Whether a borrower in difficulty can have new terms (reg 54(7)) |
 | Statements | How often the borrower and each guarantor receive one (reg 47(2); MF-37, MF-38) | How often borrower and guarantor are told where the loan stands (reg 47(2)) |
-| Collection ladder | Its stages by day (MF-39) | What happens on each day a loan is late, and who acts |
+| Collection ladder | Its stages, each counted from an anchor (the last due date, the day default begins), so one ladder serves every term; each stage's actions and who acts (MF-39; FS-1233) | What happens on each day a loan is late, and who acts |
 | Holiday rule | Whether a due date on a holiday moves, and which way (KC-15) | Whether a due date on a holiday moves |
 | Rounding | Precision and rule | Keeps every system's figures identical |
 | Languages | Of the key information document and the agreement: English, Swahili | The languages a borrower reads the terms in |
@@ -205,14 +213,18 @@ stay internal, as decisioning's risk classes do.
 
 | Setting | Values | Why it matters |
 |---|---|---|
-| Approval chain | By amount tier (mandates MD-01) | Who must approve each loan, by amount |
+| Approval chain | By amount tier (mandates MD-01); a committee as a quorum step, with named stand-ins for its members (approval-engine rule 14; FS-1233) | Who must approve each loan, by amount |
 | Documents | The checklist (identity ID-02) | What a borrower must provide |
 | Disbursement | The channels: M-Pesa or a bank, and which account | How the money is paid out, and from where |
 | Payee | Who receives the money: the borrower; or a third party (a supplier, dealer, school, hospital, insurer, agro-dealer, merchant), only from an approved list and against a proof (an invoice, a proforma, a quotation, a fee structure, a premium notice); whether any part goes to the borrower (FS-989) | Whether the money reaches the borrower, or pays for what the loan was for |
-| Partner | The third party (a distributor, dealer, school, hospital, insurer, employer, produce buyer, merchant, or a mobile operator whose wallet carries the product) and its part: whether it shares data, and how the borrower consents to it (each partner apart, the default; once for partners named at the time, never future ones; or off, only where another lawful basis is recorded by decision: FS-1004) (with the borrower's consent), what it pays towards the price, any first loss it takes, whether returned goods are refunded to the loan (FS-989) | What the partner owes the lender, and the borrower |
+| Partner | The third party (a distributor, dealer, school, hospital, insurer, employer, produce buyer, merchant, or a mobile operator whose wallet carries the product) and its part: whether it shares data, and how the borrower consents to it (each partner apart, the default; once for partners named at the time, never future ones; or off, only where another lawful basis is recorded by decision: FS-1004) (with the borrower's consent), what it pays towards the price, any first loss it takes, whether returned goods are refunded to the loan (FS-989); and its economics apart from what the borrower pays: who pays whom (a commission the institution pays the partner or receives from it, a discount a merchant pays), on what basis (per loan, a share of principal, interest or a fee), when it is earned, whether it is clawed back on default or early repayment, and how it is settled (treasury TR-27) (LQ-62; FS-1233) | What the partner owes the lender, and the borrower |
 | Cut-off | When payments stop being released (Roan Capital: 23:00 to 04:00, RC-21) | When payouts stop being released |
 | Purposes | The list a borrower chooses from | The reasons a borrower can choose from |
 | Bureau reporting | When the product's loans are reported (crb, phase 2) | When the product's loans are reported to the bureaus |
+
+**Who must approve a change** (FS-1233), shown beside each term in the form: a change to a price or a credit term of group A needs two of the institution's people, then the Central Bank's prior written approval and thirty days' notice to borrowers (reg 55; lender-rules §2.4 says which terms that reaches); a change to group B needs two people and the credit policy brought in line; a change to group C needs two people, and takes effect for new loans.
+
+**An investment product is not in this vocabulary** (FS-1233). Money an institution owes its investors has terms of its own: the lock (a minimum, and the investor's choice above it), yields by amount band, each with its period, payout or reinvestment, notice to withdraw, each top-up a new contract with its own lock, the tax withheld, and its currency (Roan Capital's answers, FS-1230). They belong to the investor-funds capability, still to write (specs README), in the same form: one version, a vocabulary, two approvals; and whether an institution may take such money at all is LQ-38.
 
 **Never terms, whatever an institution wants:** a minimum interest period
 or any charge on early repayment (reg 56(3), (4); FS-807, LQ-13); default
@@ -297,7 +309,7 @@ its drafts (docs/products/).
 | reg 25 | reg 25(2)(f), reg 25(2)(s) | A written credit policy, consistent with the law, stating among other things the cooling-off period (25(2)(f)) and how the borrower's ability to repay is determined (25(2)(s)) |
 | reg 28 | reg 28(1)(b), reg 28(1)(c) | Applications considered under the credit policy, ability to repay assessed and no reckless lending (28(1)); a refusal given at once, with reasons (28(2)); a loan may be restructured on the borrower's request or with prior notice (28(3)) |
 | reg 29 | reg 29 | What can be recovered on a non-performing loan is capped at the principal then owing, interest up to that principal, and reasonable recovery costs; the cap is measured from the last time the loan became non-performing (29(3)); interest under a court order after the order is outside it (29(4)) |
-| reg 30 | reg 30 | No harassing, shaming or threatening collection: nothing posted to shame a borrower (30(1)(d)), no messages to their contacts (30(1)(e)), no calls outside working hours, no taking of essential personal effects (30(1)(k)); no charges not disclosed in the contract (30(2)); land security recovered under the Land Act (30(3)); thirty days' notice before selling movable security (30(4)) |
+| reg 30 | reg 30, reg 30(1)(k) | No harassing, shaming or threatening collection: nothing posted to shame a borrower (30(1)(d)), no messages to their contacts (30(1)(e)), no calls outside working hours, no taking of essential personal effects (30(1)(k)); no charges not disclosed in the contract (30(2)); land security recovered under the Land Act (30(3)); thirty days' notice before selling movable security (30(4)) |
 | reg 42 | reg 42 | A guarantor's consent sought and obtained before the appointment; recourse to a guarantor only after non-judicial recovery from the borrower is exhausted, and after fourteen days' notice of the default |
 | reg 47 | reg 47(1)(d), reg 47(2) | Product information fair, clear and current, and easily available at branches, websites and every channel (47(1)(d)); the lender says it is regulated by the Central Bank, and shows its company name |
 | reg 48 | reg 48 | A key information document for each product: its benefits, risks, terms and conditions, in summary |
