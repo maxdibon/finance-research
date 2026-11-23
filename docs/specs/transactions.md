@@ -8,7 +8,7 @@ released: unreleased
 release: R1
 implements: [rails, recon-observability, core]
 depends_on: [event-bus-kafka]
-used_by: [recon, lending-service, deposits-service, approval-engine, kapu-core-fineract, rails]
+used_by: [recon, lending-service, deposits-service, approval-engine, kapu-core-fineract, rails, investor-funds]
 owner: Solution architect
 classification: Internal
 review_ids: [FS-1119, FS-1120, FS-1121, FS-1122, FS-1123, FS-1124, FS-1125, FS-1126, FS-1127, FS-1128, FS-1129, FS-1131, FS-1137, FS-1142, FS-1143, FS-1144, FS-1145, FS-1146, FS-1149, FS-1150, FS-1151, FS-1152, FS-1153, FS-1154, FS-1155, FS-1163, FS-1164, FS-1171, FS-1187, FS-1188, FS-1233]
@@ -90,8 +90,9 @@ reads them all and keeps the index that finds a transaction by any id.
 [recon-observability](../modules/recon-observability.md) and
 [core](../modules/core.md); depends on [event-bus-kafka](event-bus-kafka.md);
 used by [recon](recon.md), whose night checks run the link rules (§9),
-[lending-service](lending-service.md) and
-[deposits-service](deposits-service.md), which mint and write
+[lending-service](lending-service.md),
+[deposits-service](deposits-service.md) and
+[investor-funds](investor-funds.md), which mint and write
 transactions, [approval-engine](approval-engine.md), which approves their
 bodies, and [kapu-core-fineract](kapu-core-fineract.md), whose fields map to
 them, and [rails](rails.md), which carries them to each rail and mints
@@ -278,15 +279,17 @@ money arriving; journeys none yet.
    a remainder goes to the last line, so the lines always sum (FS-1126).
    Each charge names who receives it (the lender, a partner, a third
    party, a tax authority); one charge shared between receivers carries
-   each one's part, and the parts sum to the charge (FS-1233). The
-   schema follows in code; until it does, a charge's receiver is the
-   transaction's payee.
+   each one's part, and the parts sum to the charge (FS-1233): from
+   model 1.1, `receiver` on each charge and `shares` when it is shared
+   (dictionary TF-17); a tax is received by the tax authority. A
+   partner's commission paid apart from the borrower's charges is a
+   transaction of its own (product-versions §4, Partner).
 9. **Dates and times.** Three dates on every money record, as the
    architecture sets them (architecture README §10): the value date, the
    business date and our created time; the booking time beside them.
    Times are RFC 3339 in UTC; a rail's own time is kept as it reported
    it (`reported_at`).
-10. **Versions.** The model is MAJOR.MINOR (1.0 now). A minor version only
+10. **Versions.** The model is MAJOR.MINOR (1.1 now). A minor version only
     adds; a reader validates data against the version its event names
     (`dataschema`), reads the fields it knows and holds the rest. A major
     version removes or changes a type or unit, under new event names
@@ -318,7 +321,7 @@ reconciliation its books.
 [examples.json](../../code/transactions/examples.json)):
 
 ```
-  header   model_version  1.0
+  header   model_version  1.1
            id        { txid 01a1bf1b-...-000000000001, reference 8YCC826SG20,
                        idempotency_key loan-L00042-disburse-1 }
            what      { kind disbursement, institution example-mfi, account loan L00042 }
@@ -326,7 +329,8 @@ reconciliation its books.
            links     [ ]
   ---------------------------------------------------------- fixed at creation
   body     money     { amount KES 100,000, amount_type send, direction out,
-                       charges [ fee 5,000 deducted, excise 1,000 deducted ] }
+                       charges [ fee 5,000 deducted, to the lender,
+                                 excise 1,000 deducted, to the tax authority ] }
            parties   { payer the institution, payee the borrower,
                        source its B2C shortcode, destination the borrower's wallet,
                        with the alias as entered and the name returned }

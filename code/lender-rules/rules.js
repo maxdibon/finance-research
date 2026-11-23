@@ -12,6 +12,25 @@
 const has = (v) => v !== undefined && v !== null;
 const DAYS = { day: 1, week: 7, month: 30 };
 
+// Bands of one term by amount (FS-1233): sorted, each in order, none
+// overlapping, none leaving a gap (amounts are whole shillings, so a band
+// to 19999 is followed by one from 20000), and together covering the
+// amount limits when they are known. A band where nothing applies is
+// written as one, with an amount of 0 or the types that apply.
+function bandProblems(label, bands, a) {
+  const out = [];
+  const s = [...bands].filter((b) => has(b.from) && has(b.to)).sort((x, y) => x.from - y.from);
+  s.forEach((b, i) => {
+    if (b.from > b.to) out.push(`${label}: a band from ${b.from} to ${b.to}`);
+    if (i && b.from <= s[i - 1].to) out.push(`${label}: bands overlap at ${b.from}`);
+    if (i && b.from > s[i - 1].to + 1) out.push(`${label}: nothing from ${s[i - 1].to + 1} to ${b.from - 1}`);
+  });
+  if (s.length && a && has(a.min) && s[0].from > a.min) out.push(`${label}: nothing from the minimum, ${a.min}, to ${s[0].from - 1}`);
+  if (s.length && a && has(a.max) && s[s.length - 1].to < a.max) out.push(`${label}: nothing from ${s[s.length - 1].to + 1} to the maximum, ${a.max}`);
+  return out;
+}
+const exactlyOne = (x, keys) => keys.filter((k) => has(x[k])).length === 1;
+
 const RULES = [
   {
     id: 'amount-limits-in-order',
@@ -121,7 +140,9 @@ const RULES = [
       const out = [];
       c.stages.forEach((s, i) => {
         if (has(s.from) && has(s.to) && s.from > s.to) out.push(`${s.stage} runs from day ${s.from} to day ${s.to}`);
-        if (i && has(s.from) && has(c.stages[i - 1].from) && s.from < c.stages[i - 1].from) out.push(`${s.stage} starts before ${c.stages[i - 1].stage}`);
+        const p = c.stages[i - 1];
+        const same = i && (s.counted_from || c.counted_from) === (p.counted_from || c.counted_from);
+        if (same && has(s.from) && has(p.from) && s.from < p.from) out.push(`${s.stage} starts before ${p.stage}`);
       });
       return out.length ? out.join('; ') : null;
     },
@@ -155,6 +176,67 @@ const RULES = [
     source: 'product-versions §4, Collateral (FS-989)',
     check: ({ collateral: c, payee: p }) => (c && Array.isArray(c.types) && c.types.includes('financed_goods') && !(p && p.to === 'third_party')
       ? 'goods financed as their own security are paid for to whoever sells them' : null),
+  },
+  {
+    id: 'one-price-per-band',
+    source: 'product-versions §4, Fees (FS-1233)',
+    check: ({ fees }) => {
+      if (!Array.isArray(fees)) return null;
+      const bad = fees.filter((f) => Array.isArray(f.tiers) && f.tiers.some((b) => !exactlyOne(b, ['amount', 'percent'])));
+      return bad.length ? `${bad.map((f) => f.name).join(', ')}: each band needs exactly one of an amount or a percent` : null;
+    },
+  },
+  {
+    id: 'bands-cover-the-range',
+    source: 'product-versions §4, the rules across terms (FS-1233)',
+    check: ({ fees, collateral: c, amount_limits: a }) => {
+      const out = [];
+      for (const f of (Array.isArray(fees) ? fees : []).filter((x) => Array.isArray(x.tiers))) out.push(...bandProblems(f.name, f.tiers, a).filter((m) => !/overlap|a band from/.test(m)));
+      if (c && Array.isArray(c.bands)) out.push(...bandProblems('collateral', c.bands, a));
+      return out.length ? out.join('; ') : null;
+    },
+  },
+  {
+    id: 'receivers-share-the-whole',
+    source: 'product-versions §4, Fees; transactions rule 8 (FS-1233)',
+    check: ({ fees }) => {
+      if (!Array.isArray(fees)) return null;
+      const bad = fees.filter((f) => Array.isArray(f.receivers) && f.receivers.every((r) => has(r.percent))
+        && Math.abs(f.receivers.reduce((s, r) => s + r.percent, 0) - 100) > 1e-9);
+      return bad.length ? `${bad.map((f) => f.name).join(', ')}: the receivers' shares do not add up to the whole fee` : null;
+    },
+  },
+  {
+    id: 'a-markup-is-not-at-cost',
+    source: 'reg 59(2)(f), as we read it; LQ-62 (FS-1233)',
+    check: ({ third_party_costs: c }) => {
+      if (!c || !Array.isArray(c.items)) return null;
+      const bad = c.items.filter((x) => x.kind === 'third_party_at_cost' && has(x.markup));
+      return bad.length ? `${bad.map((x) => x.name).join(', ')}: a cost with a markup is not passed on at cost; it is a fee, inside the APR` : null;
+    },
+  },
+  {
+    id: 'a-quorum-or-a-count',
+    source: 'product-versions §4, Approval chain; approval-engine rule 14 (FS-1233)',
+    check: ({ approval_chain: c }) => {
+      if (!c || !Array.isArray(c.stages)) return null;
+      const bad = c.stages.filter((s) => has(s.quorum) && has(s.min_approvals));
+      return bad.length ? `${bad.map((s) => s.role).join(', ')}: a stage gives a quorum or a number of approvals, not both` : null;
+    },
+  },
+  {
+    id: 'partner-economics-priced',
+    source: 'product-versions §4, Partner; treasury TR-27 (FS-1233)',
+    check: ({ partner: p }) => {
+      if (!p || !Array.isArray(p.economics)) return null;
+      const out = [];
+      for (const e of p.economics) {
+        if (!exactlyOne(e, ['amount', 'percent'])) out.push(`${e.name}: needs exactly one of an amount or a percent`);
+        if (has(e.payer) && e.payer === e.payee) out.push(`${e.name}: paid by ${e.payer} to itself`);
+        if (e.payer === 'borrower' || e.payee === 'borrower') out.push(`${e.name}: what the borrower pays is a fee, not the partner's economics`);
+      }
+      return out.length ? out.join('; ') : null;
+    },
   },
   {
     id: 'cut-off-is-a-window',

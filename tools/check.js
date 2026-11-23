@@ -1541,6 +1541,34 @@ function tablesOf(text) {
   });
   return out;
 }
+// FS-1233: the approval engine's rules on one decision, in a typed form
+// with worked examples (code/approvals/), as lender rules' are: the schema
+// in the validator's subset; every example valid against it and refused by
+// the rule it names, or by none; every rule refusing at least one, and at
+// least one example accepted.
+const APPROVALS = path.join('code', 'approvals');
+function checkApprovals(root) {
+  if (!fs.existsSync(path.join(root, APPROVALS))) return [];
+  const { validate, subsetProblems } = require('./products/validate');
+  const SCHEMA_FILE = path.join(APPROVALS, 'decision.schema.json');
+  const EXAMPLES = path.join(APPROVALS, 'rules.examples.json');
+  const out = [];
+  let schema;
+  let examples;
+  try { schema = JSON.parse(read(root, SCHEMA_FILE)); } catch (e) { return [fail('approvals', SCHEMA_FILE, 0, `cannot be read: ${e.message}`)]; }
+  try { examples = JSON.parse(read(root, EXAMPLES)); } catch (e) { return [fail('approvals', EXAMPLES, 0, `cannot be read: ${e.message}`)]; }
+  for (const msg of subsetProblems(schema)) out.push(fail('approvals', SCHEMA_FILE, 0, msg));
+  const { RULES, refuse } = require(path.join(root, APPROVALS, 'rules.js'));
+  for (const e of examples) {
+    for (const msg of validate(schema, e.case, { root: schema })) out.push(fail('approvals', EXAMPLES, 0, `${e.id}: ${msg}`));
+    const r = refuse(e.case);
+    if ((r ? r.id : null) !== e.refused_by) out.push(fail('approvals', EXAMPLES, 0, `${e.id}: refused by ${r ? r.id : 'no rule'}, but says ${e.refused_by || 'no rule'}`));
+  }
+  for (const r of RULES) if (!examples.some((e) => e.refused_by === r.id)) out.push(fail('approvals', EXAMPLES, 0, `rule ${r.id} refuses no example`));
+  if (!examples.some((e) => e.refused_by === null)) out.push(fail('approvals', EXAMPLES, 0, 'no example the engine accepts'));
+  return out;
+}
+
 function checkTransactions(root) {
   if (!fs.existsSync(path.join(root, TX_DICT))) return [];
   const { validate, subsetProblems } = require('./products/validate');
@@ -2300,6 +2328,7 @@ function runAll(root) {
     ...checkSpecs(root),
     ...checkProducts(root),
     ...checkTransactions(root),
+    ...checkApprovals(root),
     ...checkBriefs(root),
     ...checkDeployments(root),
     ...checkRunbooks(root),

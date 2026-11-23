@@ -9,7 +9,7 @@ released: 2026.10.16
 release: R1
 implements: [mandates]
 depends_on: [kapu-core-fineract, access-keycloak, event-bus-kafka, transactions]
-used_by: [recon, staff-workspace, lending-service, deposits-service, kapu-console, product-versions, rails]
+used_by: [recon, staff-workspace, lending-service, deposits-service, kapu-console, product-versions, rails, investor-funds]
 owner: Chief Technology and Innovation Officer
 classification: Internal
 review_ids: [FS-492, FS-494, FS-495, FS-498, FS-516, FS-532, FS-547, FS-586, FS-587, FS-588, FS-606, FS-622, FS-625, FS-627, FS-642, FS-661, FS-667, FS-769, FS-770, FS-792, FS-793, FS-802, FS-965, FS-983, FS-1018, FS-1032, FS-1053, FS-1054, FS-1056, FS-1058, FS-1154, FS-1155, FS-1157, FS-1233]
@@ -82,7 +82,7 @@ extra: the engine holds the facts already.
 **Related:** implements [mandates](../modules/mandates.md); depends on
 [kapu-core-fineract](kapu-core-fineract.md),
 [access-keycloak](access-keycloak.md), [event-bus-kafka](event-bus-kafka.md) and
-[transactions](transactions.md), whose body it approves by its hash; used by [kapu-console](kapu-console.md), [deposits-service](deposits-service.md), [lending-service](lending-service.md), [recon](recon.md), which compares approvals with the ledger, [rails](rails.md), which checks each approval's hash before sending, and [staff-workspace](staff-workspace.md), where staff decide; journeys
+[transactions](transactions.md), whose body it approves by its hash; used by [kapu-console](kapu-console.md), [deposits-service](deposits-service.md), [investor-funds](investor-funds.md), [lending-service](lending-service.md), [recon](recon.md), which compares approvals with the ledger, [rails](rails.md), which checks each approval's hash before sending, and [staff-workspace](staff-workspace.md), where staff decide; journeys
 [JN-02](../journeys/manual-identity-check.md),
 [JN-04](../journeys/loan-to-disbursement.md),
 [JN-05](../journeys/guarantor.md) and
@@ -136,6 +136,14 @@ for unbounded), `currency` (KES).
 (bool), `moves_money` (bool), `sla_hours` (int, null), `escalate_after_hours`
 (int, null), `escalate_to_role` (text, null).
 
+**stand_in** (FS-1233): `step_def_id`, `member_sub`, `stand_in_sub`;
+one stand-in for one member. **absence**: `sub`, `from`, `to`, `recorded_by`
+(the administrator, or the member's calendar).
+
+**device** (FS-1233): `sub`, `credential_id` (the passkey's, from
+Keycloak), `registered_at`, `registered_by`, `revoked_at` (null); a
+phone the institution has registered and manages (rule 15).
+
 **flag_rule**: `mandate_id`, `flag` (e.g. `limit_override`),
 `authority_role`.
 
@@ -164,11 +172,17 @@ frozen for quorum steps), `due_at`, `escalated_at`.
 **decision**: `id`, `request_id`, `seq`, `actor_sub`, `actor_roles`,
 `decision` (`approve`, `decline`, `return`), `comment`, `decided_at`,
 `acr` (authentication level), `auth_time`, `channel` (`console`,
-`email`, `app`), `event_id` (the signed traceability event, RO-24).
+`email`, `app`), `event_id` (the signed traceability event, RO-24);
+`for_sub` (null, or the member a stand-in decided for), `device_id`
+(null, or the registered phone) and `shown_hash` (the content hash the
+phone showed), FS-1233.
 
 ## 4 · Rules
 
-Each rule has a test in §14.
+Each rule has a test in §14. Rules 2, 3, 6, 8, 12, 14 and 15, on one
+decision as it arrives, have a typed form with worked examples that the
+engine's tests must pass: [code/approvals](../../code/approvals/README.md)
+(FS-1233).
 
 1. **Resolution.** On submission the engine finds the active mandate
    for subject type and product (falling back to `*`), picks the tier by
@@ -231,6 +245,8 @@ Each rule has a test in §14.
     administrator and the manager are told at once, and the role shows
     as short in the administrator's view until filled. The same check
     runs nightly.
+14. **Stand-ins** (FS-1233). A quorum step may name a stand-in for each member. When a member is away, recorded by the institution's administrator or their own calendar, their stand-in decides in their place on that step: one stand-in for one member, never someone rules 2 and 3 bar, and the decision recorded as taken for the member. So a committee of four that needs three approvals is not left waiting on one absence, and rule 13 counts stand-ins when it warns of a role left too thin.
+15. **Money decided on a registered device** (FS-1233). A decision on a step marked `moves_money` is confirmed with a passkey held on a phone the institution has registered and manages: a company phone, or a member of staff's own phone with a work profile, as the institution's ICT policy allows. Before the approver confirms, the phone shows the amount, the payee and the account the decision covers, read from the request's content hash (§7, item 2), so what is shown is what is approved. This replaces rule 12's one-time code once the institution's approvers have registered their phones; until then rule 12 stands. A committee that meets in a room decides the same way, each member on their own phone during the meeting; no one records another's decision. Keycloak enforces it (settings S36).
 
 **Roan Capital in R1** (RC-12, RC-16), all configuration:
 
@@ -239,8 +255,6 @@ Each rule has a test in §14.
 | 0 to the threshold | Credit Officer (not the originator); then the Business Credit Committee, quorum 3 of 3, unanimous |
 | The threshold and above | The same, then the Head Office Committee |
 | Any tier, flagged `limit_override` | Then the override authority, last |
-14. **Stand-ins** (FS-1233). A quorum step may name a stand-in for each member. When a member is away, recorded by the institution's administrator or their own calendar, their stand-in decides in their place on that step: one stand-in for one member, never someone rules 2 and 3 bar, and the decision recorded as taken for the member. So a committee of four that needs three approvals is not left waiting on one absence, and rule 13 counts stand-ins when it warns of a role left too thin.
-15. **Money decided on a registered device** (FS-1233). A decision on a step marked `moves_money` is confirmed with a passkey held on a phone the institution has registered and manages: a company phone, or a member of staff's own phone with a work profile, as the institution's ICT policy allows. Before the approver confirms, the phone shows the amount, the payee and the account the decision covers, read from the request's content hash (§7, item 2), so what is shown is what is approved. This replaces rule 12's one-time code once the institution's approvers have registered their phones; until then rule 12 stands. A committee that meets in a room decides the same way, each member on their own phone during the meeting; no one records another's decision. Keycloak enforces it (settings S36).
 
 ## 5 · States
 
@@ -462,6 +476,10 @@ STRIDE for security, LINDDUN for privacy (platform-security SE-16):
 | A22 | A request in progress | The originator opens it | They see the current step, who holds it, how long it has waited and when it is due | FS-494 |
 | A23 | A three-member unanimous committee | One member's exit is recorded | The exit goes ahead; the administrator and the manager are told the committee is short; a move of a second member warns its approver first | Rule 13, FS-769 |
 | A24 | A joiner recorded on Wednesday, starting Monday | Their position's roles are approved on Friday | The roles are mapped on Monday, not before; the joiner is told by email (T42) | access-keycloak §6, FS-770 |
+| A25 | A committee of four needing three; one member recorded away, with a named stand-in | The stand-in approves | Counted in the member's place, recorded as for them | Rule 14; code/approvals AE6 |
+| A26 | The same member, not recorded away | Their stand-in tries to decide | Refused; the member decides for themselves | Rule 14; AE7 |
+| A27 | Phones registered; a money step | An approver confirms with a passkey on a registered phone that shows the amount, payee and account | Accepted; the phone and the hash it showed are recorded | Rule 15; AE16 |
+| A28 | Phones registered; a money step | An approver uses a one-time code, an unregistered phone, or a phone that showed another request | Refused | Rule 15; AE17 to AE19 |
 
 ## 15 · Open questions
 

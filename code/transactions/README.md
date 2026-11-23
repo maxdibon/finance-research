@@ -1,6 +1,6 @@
 # Transactions: the model's typed form
 
-**Model version 1.0** (FS-1131). The typed form of
+**Model version 1.1** (FS-1131; who receives each charge, FS-1233). The typed form of
 [the transactions spec](../../docs/specs/transactions.md) and
 [its field dictionary](../../docs/transaction-fields.md). As with
 [lender rules](../lender-rules/README.md), these files move to the code

@@ -7,8 +7,8 @@ law: LR-03
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-800, FS-801, FS-802, FS-806, FS-807, FS-814, FS-815, FS-816, FS-817, FS-823, FS-826, FS-831, FS-830, FS-934, FS-981, FS-1044, FS-1058, FS-1061, FS-1113]
-last_reviewed: 2026-11-05
+review_ids: [FS-800, FS-801, FS-802, FS-806, FS-807, FS-814, FS-815, FS-816, FS-817, FS-823, FS-826, FS-831, FS-830, FS-934, FS-981, FS-1044, FS-1058, FS-1061, FS-1113, FS-1233]
+last_reviewed: 2026-11-23
 ---
 
 # Roan Capital · Biashara, the 30-day loan · product version 1 · proposed
@@ -183,6 +183,7 @@ the schema in the code repository (product-versions §4), not here.
         "once_per": "loan",
         "taken": "disbursement",
         "tiers": [
+          {"from": 3000, "to": 5000, "amount": 0},
           {"from": 5001, "to": 9999, "amount": 500},
           {"from": 10000, "to": 100000, "amount": 1000}
         ]

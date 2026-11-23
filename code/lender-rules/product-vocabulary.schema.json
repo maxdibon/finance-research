@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://dibon.co.ke/schemas/lender-rules/product-vocabulary/0.1.0",
-  "title": "Product vocabulary, version 0.1.0",
-  "description": "The typed form of each term in lender-rules §2.4 (FS-823, FS-825). One property per term, keyed by its name in lower case with underscores. Written in the subset tools/products/validate.js reads.",
+  "$id": "https://dibon.co.ke/schemas/lender-rules/product-vocabulary/0.2.0",
+  "title": "Product vocabulary, version 0.2.0",
+  "description": "The typed form of each term in lender-rules §2.4 (FS-823, FS-825). One property per term, keyed by its name in lower case with underscores. Written in the subset tools/products/validate.js reads. 0.2.0 (FS-1233): who pays and who receives each amount, bands by amount, the anchors of periods, stand-ins on a committee, and a partner's own economics.",
   "$defs": {
     "kes": {"type": "number", "minimum": 0},
     "currency": {"const": "KES"},
@@ -11,11 +11,20 @@
     "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
     "time": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
     "per": {"enum": ["term", "day", "week", "month", "year"]},
+    "party": {"enum": ["borrower", "institution", "partner", "third_party", "tax_authority"]},
+    "receiver": {
+      "type": "object",
+      "required": ["party", "percent"],
+      "additionalProperties": false,
+      "properties": {"party": {"$ref": "#/$defs/party"}, "name": {"$ref": "#/$defs/name"}, "percent": {"$ref": "#/$defs/percent"}}
+    },
+    "anchor": {"enum": ["disbursement", "due_date", "last_due_date", "default_start"]},
+    "collateral_type": {"enum": ["unsecured", "vehicle", "chattels", "land", "deposits", "financed_goods", "receivables", "salary"]},
     "tier": {
       "type": "object",
-      "required": ["from", "to", "amount"],
+      "required": ["from", "to"],
       "additionalProperties": false,
-      "properties": {"from": {"$ref": "#/$defs/kes"}, "to": {"$ref": "#/$defs/kes"}, "amount": {"$ref": "#/$defs/kes"}}
+      "properties": {"from": {"$ref": "#/$defs/kes"}, "to": {"$ref": "#/$defs/kes"}, "amount": {"$ref": "#/$defs/kes"}, "percent": {"$ref": "#/$defs/percent"}}
     },
     "term_length": {
       "type": "object",
@@ -136,7 +145,9 @@
           "currency": {"$ref": "#/$defs/currency"},
           "once_per": {"enum": ["loan", "first_loan", "repeat_loan", "client"]},
           "taken": {"enum": ["disbursement", "schedule", "upfront"]},
-          "refundable": {"type": "boolean"}
+          "refundable": {"type": "boolean"},
+          "payer": {"$ref": "#/$defs/party"},
+          "receivers": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/receiver"}}
         }
       }
     },
@@ -167,7 +178,17 @@
             "type": "object",
             "required": ["name", "kind"],
             "additionalProperties": false,
-            "properties": {"name": {"$ref": "#/$defs/name"}, "kind": {"enum": ["institution_fee", "third_party_at_cost"]}}
+            "properties": {
+              "name": {"$ref": "#/$defs/name"},
+              "kind": {"enum": ["institution_fee", "third_party_at_cost"]},
+              "paid_to": {"$ref": "#/$defs/name"},
+              "markup": {
+                "type": "object",
+                "required": ["by"],
+                "additionalProperties": false,
+                "properties": {"by": {"enum": ["institution", "partner"]}, "amount": {"$ref": "#/$defs/kes"}, "percent": {"$ref": "#/$defs/percent"}}
+              }
+            }
           }
         }
       }
@@ -189,7 +210,7 @@
       "type": "object",
       "required": ["days"],
       "additionalProperties": false,
-      "properties": {"days": {"$ref": "#/$defs/days"}}
+      "properties": {"days": {"$ref": "#/$defs/days"}, "follows": {"enum": ["each_instalment", "last_instalment"]}}
     },
     "default_interest": {
       "type": "object",
@@ -214,8 +235,30 @@
       "required": ["types"],
       "additionalProperties": false,
       "properties": {
-        "types": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["unsecured", "vehicle", "chattels", "land", "deposits", "financed_goods", "receivables", "salary"]}},
-        "loan_to_value": {"$ref": "#/$defs/percent"}
+        "types": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/collateral_type"}},
+        "loan_to_value": {"$ref": "#/$defs/percent"},
+        "bands": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "types"],
+            "additionalProperties": false,
+            "properties": {
+              "from": {"$ref": "#/$defs/kes"},
+              "to": {"$ref": "#/$defs/kes"},
+              "types": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/collateral_type"}},
+              "loan_to_value": {"$ref": "#/$defs/percent"}
+            }
+          }
+        },
+        "valued_at": {
+          "type": "object",
+          "required": ["basis", "share"],
+          "additionalProperties": false,
+          "properties": {"basis": {"enum": ["market_value", "forced_sale_value", "desktop_valuation", "purchase_price"]}, "share": {"$ref": "#/$defs/percent"}}
+        },
+        "never_taken": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/name"}}
       }
     },
     "guarantors": {
@@ -244,7 +287,7 @@
       "required": ["counted_from", "stages"],
       "additionalProperties": false,
       "properties": {
-        "counted_from": {"enum": ["disbursement", "due_date"]},
+        "counted_from": {"$ref": "#/$defs/anchor"},
         "stages": {
           "type": "array",
           "minItems": 1,
@@ -252,7 +295,14 @@
             "type": "object",
             "required": ["stage", "from", "to"],
             "additionalProperties": false,
-            "properties": {"stage": {"$ref": "#/$defs/name"}, "from": {"$ref": "#/$defs/days"}, "to": {"$ref": "#/$defs/days"}}
+            "properties": {
+              "stage": {"$ref": "#/$defs/name"},
+              "from": {"$ref": "#/$defs/days"},
+              "to": {"$ref": "#/$defs/days"},
+              "counted_from": {"$ref": "#/$defs/anchor"},
+              "actions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/name"}},
+              "by": {"$ref": "#/$defs/name"}
+            }
           }
         }
       }
@@ -358,7 +408,13 @@
             "type": "object",
             "required": ["role"],
             "additionalProperties": false,
-            "properties": {"role": {"$ref": "#/$defs/name"}, "quorum": {"enum": ["one", "majority", "all"]}, "above": {"$ref": "#/$defs/kes"}}
+            "properties": {
+              "role": {"$ref": "#/$defs/name"},
+              "quorum": {"enum": ["one", "majority", "all"]},
+              "min_approvals": {"type": "integer", "minimum": 1},
+              "stand_ins": {"type": "boolean"},
+              "above": {"$ref": "#/$defs/kes"}
+            }
           }
         }
       }
@@ -397,7 +453,27 @@
         "consent": {"enum": ["each_partner", "named_partners", "off"]},
         "pays_towards_price": {"$ref": "#/$defs/percent"},
         "first_loss": {"$ref": "#/$defs/percent"},
-        "refunds_returns_to_loan": {"type": "boolean"}
+        "refunds_returns_to_loan": {"type": "boolean"},
+        "economics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "payer", "payee", "basis", "earned", "settled"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"$ref": "#/$defs/name"},
+              "payer": {"$ref": "#/$defs/party"},
+              "payee": {"$ref": "#/$defs/party"},
+              "basis": {"enum": ["per_loan", "principal_share", "interest_share", "fee_share", "discount_on_price"]},
+              "amount": {"$ref": "#/$defs/kes"},
+              "percent": {"$ref": "#/$defs/percent"},
+              "earned": {"enum": ["disbursement", "each_repayment", "full_repayment"]},
+              "clawed_back_on": {"type": "array", "uniqueItems": true, "items": {"enum": ["default", "early_repayment", "return_of_goods"]}},
+              "settled": {"enum": ["each_loan", "weekly", "monthly"]}
+            }
+          }
+        }
       }
     },
     "cut_off": {

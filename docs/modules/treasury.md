@@ -9,8 +9,8 @@ classification: Internal
 audience: [bank, sacco, mfi, psp, imt, sme, fintech]
 depends_on: [rails, core, recon-observability, mandates, financial-crime, sme-recon, business-suite]
 consumed_by: []
-review_ids: [FS-1164, FS-1169, FS-1170, FS-1171, FS-1172, FS-1173, FS-1175, FS-1176, FS-1181, FS-1182, FS-1183, FS-1184, FS-1186]
-last_reviewed: 2026-11-11
+review_ids: [FS-1164, FS-1169, FS-1170, FS-1171, FS-1172, FS-1173, FS-1175, FS-1176, FS-1181, FS-1182, FS-1183, FS-1184, FS-1186, FS-1233]
+last_reviewed: 2026-11-23
 ---
 
 # Kapu Treasury
@@ -91,6 +91,11 @@ where each belongs (FS-1181).
 | TR-02 | Float levels and top-ups: each paying account's levels (top up, low, critical, floor) and velocity limits, set by treasury and enforced by the rails (rails rule 14); each top-up, and each sweep of a collections account above its upper level, a transaction of kind treasury, approved (transactions W28) | Planned | FS-1158, FS-1164 | 2 |
 | TR-03 | A cash forecast from each book's own records, by day for the weeks ahead: payouts approved and in the pipeline, repayments due, deposits and placements maturing, interest, dividends and yields due, check-off expected, subscriptions and redemptions by the dealing cut-off, each against the usual for its type of day (core KC-15); actuals beside the forecast, the gap explained | Planned | FS-1169, FS-1175 | 2 |
 | TR-04 | Funding: each source (a bank's line, a development lender, the interbank market, a bond, investors' capital) with its limit, rate, draws, repayments, maturities and covenants; each draw and repayment a transaction (FS-1170; LQ-38 first for investors) | Planned | FS-1084, FS-1169, FS-1172 | 2 |
+| TR-42 | Investment terms as a version: the lock, yields by amount band each with its period, payout or reinvestment, notice, the tax withheld and the currency, approved by two people as a product version is; off until LQ-38 is answered (investor-funds) | Planned | FS-1230, FS-1233 | 2 |
+| TR-43 | Investors and their contracts: each investor vetted before the first; each contract kept at the terms it was signed under; each top-up a contract of its own, with its own lock (investor-funds) | Planned | FS-1230, FS-1233 | 2 |
+| TR-44 | Money in and out of an investment: each placement, yield paid, reinvestment and withdrawal an approved transaction, money out decided by two people (investor-funds) | Planned | FS-1230, FS-1233 | 2 |
+| TR-45 | Yield, tax and statements: the yield each day, the tax withheld on its own line, statements to the investor on their own pages (investor-funds; IN-16 for the funder view) | Planned | FS-1230, FS-1233 | 2 |
+| TR-46 | Investor funds switched on per institution, only once counsel's answer to LQ-38, the institution's approval and any notice to the Central Bank (reg 22(4)) are recorded (investor-funds) | Planned | FS-1230, FS-1233 | 2 |
 | TR-05 | Investments: Treasury bills and bonds, fixed deposits and call placements by book, bought, held, matured and rolled over; coupons and interest received; maturities in the forecast; each purchase and maturity a transaction | Planned | FS-1169 | 2 |
 | TR-25 | Valuation by policy: each book's investments valued as its accounting policy and rulebook say, the RBA's rule on unrealised bond gains in a scheme's declared returns among them | Planned | FS-1172, FS-1181 | later |
 | TR-18 | Limits: every treasury limit (counterparty, concentration, currency, maturity gap, a fund's composition) one rule in financial crime's shape (FC-16), each citing its source, a rulebook's provision or the owner's policy; a breach alerted and escalated to the committee | Planned | FS-1160, FS-1172 | 2 |
@@ -306,9 +311,11 @@ the rails reach banks.
 - **Manage clients' portfolios.** A fund manager's investment decisions
   are its own; Kapu Treasury runs each fund's liquidity and limits, not
   its strategy.
-- **Hold investors' records or their portal.** Each investor's capital,
-  returns and statements are an investor-funds capability, and the portal
-  a channel on the customer pages (FS-1170).
+- **Hold a fund's investors' records.** A fund manager's investors are
+  its fund system's. An institution's own investors, who place money with
+  it to lend from, are kept by investor funds (TR-42 to TR-46,
+  [investor-funds](../specs/investor-funds.md)); their portal is a
+  channel on the customer pages (FS-1170).
 - **Compute a fund's NAV.** The fund system does (TR-34).
 - **Replace a bank's treasury system** (TR-12).
 - **Move money by itself.**

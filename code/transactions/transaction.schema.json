@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://dibon.co.ke/schemas/transactions/1.0",
+  "$id": "https://dibon.co.ke/schemas/transactions/1.1",
   "title": "Transaction, model 1.0",
   "description": "One money movement, as every component means it (docs/specs/transactions.md, FS-1131; grouped, FS-1149; a source on every transaction, FS-1150). Each field is defined once in docs/transaction-fields.md; this file is its typed form. Written in the subset tools/products/validate.js reads.",
   "type": "object",
@@ -13,7 +13,7 @@
       "required": ["model_version", "id", "what", "origin", "links"],
       "additionalProperties": false,
       "properties": {
-        "model_version": {"const": "1.0"},
+        "model_version": {"const": "1.1"},
         "id": {
           "description": "What it is called.",
           "type": "object",
@@ -334,7 +334,9 @@
         "code": {"$ref": "#/$defs/code"},
         "amount": {"$ref": "#/$defs/money"},
         "deducted": {"type": "boolean"},
-        "on": {"type": "integer", "minimum": 1}
+        "on": {"type": "integer", "minimum": 1},
+        "receiver": {"enum": ["institution", "partner", "third_party", "tax_authority", "rail"]},
+        "shares": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["receiver", "amount"], "additionalProperties": false, "properties": {"receiver": {"enum": ["institution", "partner", "third_party", "tax_authority", "rail"]}, "ref": {"$ref": "#/$defs/code"}, "amount": {"$ref": "#/$defs/money"}}}}
       }
     },
     "link": {

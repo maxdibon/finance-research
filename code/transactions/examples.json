@@ -6,7 +6,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1bf1b-4d80-7001-8001-000000000001",
       "reference": "8YCC826SG20",
@@ -48,7 +48,8 @@
          "minor": 500000,
          "currency": "KES"
         },
-        "deducted": true
+        "deducted": true,
+        "receiver": "institution"
        },
        {
         "line": 2,
@@ -59,7 +60,8 @@
          "currency": "KES"
         },
         "deducted": true,
-        "on": 1
+        "on": 1,
+        "receiver": "tax_authority"
        }
       ]
      },
@@ -113,7 +115,7 @@
     "footer": {
      "approval": {
       "ref": "apr-000981",
-      "body_hash": "sha256:5c21915020e2effde6ce78aca75e0e9e4de1ae0fc9973659a9506a0344428d57",
+      "body_hash": "sha256:055594c97e6ddafe58ed3116507323e9fd2e5880dbbf292c4aab73ae8c825760",
       "at": "2026-11-09T07:40:00Z"
      },
      "progress": {
@@ -257,7 +259,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1bf96-e620-7002-8002-000000000002",
       "reference": "QEWH92HWH59",
@@ -381,7 +383,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1bf96-ea08-7003-8003-000000000003",
       "reference": "6XBPB3W0J03",
@@ -507,7 +509,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1bf96-ea08-7004-8004-000000000004",
       "reference": "NDVWD474M65",
@@ -633,7 +635,7 @@
    "position": "refunded",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1bf9b-7a00-7005-8005-000000000005",
       "reference": "4XB1F4J7N32",
@@ -748,7 +750,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1bff7-0780-7006-8006-000000000006",
       "reference": "KCV6G5XBP60",
@@ -922,7 +924,7 @@
    "position": "reversed",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1bf52-3c00-7007-8007-000000000007",
       "reference": "2WBCJ57EQ66",
@@ -1081,7 +1083,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1c441-ad68-7008-8008-000000000008",
       "reference": "HCVHM6JJR49",
@@ -1207,7 +1209,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a22e41-f808-700a-800a-000000000010",
       "reference": "FBVWR78SV44",
@@ -1319,7 +1321,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1c02d-f600-700b-800b-000000000011",
       "reference": "YVB1S8KXW49",
@@ -1451,7 +1453,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1c02d-f9e8-700c-800c-000000000012",
       "reference": "DAT6V8Y1X09",
@@ -1600,7 +1602,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1c02d-f9e8-700d-800d-000000000013",
       "reference": "WTABX994Y17",
@@ -1736,7 +1738,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1c478-9800-700e-800e-000000000014",
       "reference": "BATHZAM8044",
@@ -1924,7 +1926,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1c4af-8680-700f-800f-000000000015",
       "reference": "TSAP0AYB156",
@@ -2054,7 +2056,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1c4af-b178-7010-8010-000000000016",
       "reference": "99TV2B9F254",
@@ -2168,7 +2170,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a27b81-4880-7011-8011-000000000017",
       "reference": "RSA14BMK341",
@@ -2279,7 +2281,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1cc84-87c0-7012-8012-000000000018",
       "reference": "78T66CZP457",
@@ -2394,7 +2396,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1f866-0d00-7013-8013-000000000019",
       "reference": "PRAB7CAT627",
@@ -2506,7 +2508,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a2456e-8280-7014-8014-000000000020",
       "reference": "58TH9DNY736",
@@ -2601,7 +2603,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a23030-4700-7015-8015-000000000021",
       "reference": "MQ9PBE01819",
@@ -2694,7 +2696,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1cec5-5000-7016-8016-000000000022",
       "reference": "37SVDEA5919",
@@ -2807,7 +2809,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1cec5-53e8-7017-8017-000000000023",
       "reference": "JQ90EFN8A47",
@@ -2902,7 +2904,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1cec5-53e8-7018-8018-000000000024",
       "reference": "16S6GF0CC66",
@@ -2997,7 +2999,7 @@
    "position": "reversed",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1d4c7-6600-7019-8019-000000000025",
       "reference": "GP9BJGBGD63",
@@ -3146,7 +3148,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1f82f-1e80-701a-801a-000000000026",
       "reference": "Z6SGMHPKE35",
@@ -3251,7 +3253,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1c4e6-7500-701b-801b-000000000027",
       "reference": "EN9PPH1QF56",
@@ -3354,7 +3356,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a1c45d-20c0-701c-801c-000000000028",
       "reference": "X5SVQJCVH84",
@@ -3444,7 +3446,7 @@
    "position": "settled",
    "transaction": {
     "header": {
-     "model_version": "1.0",
+     "model_version": "1.1",
      "id": {
       "txid": "01a21c3b-a280-701d-801d-000000000029",
       "reference": "CN90SJPYJ65",
@@ -4033,6 +4035,34 @@
        "check": "number_binding",
        "result": "pass",
        "at": "2026-11-09T07:40:05Z"
+      }
+     ]
+    }
+   ],
+   "change_breaks": true
+  },
+  {
+   "rule": "charge-shares-sum",
+   "worked_set_breaks": false,
+   "change": [
+    {
+     "tx": "W1",
+     "path": "body.money.charges.0.shares",
+     "set": [
+      {
+       "receiver": "institution",
+       "amount": {
+        "minor": 400000,
+        "currency": "KES"
+       }
+      },
+      {
+       "receiver": "partner",
+       "ref": "example-dealer",
+       "amount": {
+        "minor": 50000,
+        "currency": "KES"
+       }
       }
      ]
     }

@@ -6,8 +6,8 @@ status: living
 released: 2026.10.15
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-627, FS-628, FS-632, FS-642, FS-648, FS-667, FS-711, FS-750, FS-792, FS-896, FS-970, FS-973, FS-965, FS-983, FS-985, FS-987, FS-1052, FS-1054, FS-1056, FS-1058, FS-1053, FS-1070, FS-1131, FS-1155, FS-1178, FS-1184, FS-1187]
-last_reviewed: 2026-11-11
+review_ids: [FS-627, FS-628, FS-632, FS-642, FS-648, FS-667, FS-711, FS-750, FS-792, FS-896, FS-970, FS-973, FS-965, FS-983, FS-985, FS-987, FS-1052, FS-1054, FS-1056, FS-1058, FS-1053, FS-1070, FS-1131, FS-1155, FS-1178, FS-1184, FS-1187, FS-1233]
+last_reviewed: 2026-11-23
 ---
 
 # Specifications
@@ -70,6 +70,7 @@ By layer, as [the instance](../architecture/instance.md) is drawn (FS-1053).
 | [approval-engine](approval-engine.md) | Build | Approval chains, decisions, step-up, and the hand-off to Fineract | mandates | R1 |
 | [lending-partners](lending-partners.md) | Build | Partners: the record in two places, relationships with their own limits, the lifecycle, one intake for their data with a consent gate, signed events back; inside the lending service | mfi | phase 2 |
 | [deposits-service](deposits-service.md) | Build | The Kapu deposits service: deposit accounts in native mode, each deposit regulator's rules beside it; designed now, built for the first native deposit-taker | core, sacco | R4 |
+| [investor-funds](investor-funds.md) | Build | Investor funds: money an institution's investors place with it, their terms as an approved version, each contract, its yield, tax and statements, every movement approved; off until LQ-38 is answered | treasury | phase 2 |
 | [kapu-console](kapu-console.md) | Build | The Kapu Console: approvals, the read-only fallback and products read-only, outside Odoo | mandates | R1 |
 | [staff-workspace](staff-workspace.md) | Build | The staff workspace: an institution's staff do their daily lending in our screens inside Odoo, over the lending service; Fineract stays the core, the approval engine decides | business-suite | R1 |
 
@@ -184,6 +185,9 @@ says what crosses each line.
 | lending-service | deposits-service | Members' deposits and shares, read live |
 | deposits-service | kapu-core-fineract | Deposit postings, through the core adapter |
 | deposits-service | approval-engine | Money out, where the product asks |
+| investor-funds | approval-engine | Every movement of an investor's money, decided before it moves |
+| investor-funds | rails | Money in and out of an investment, as approved transactions |
+| investor-funds | treasury | Each contract as a funding source, with its maturities (TR-04) |
 
 ## Components
 
@@ -198,6 +202,7 @@ its id is how the component is named wherever a name is an identifier
 | LENDING SERVICE | Lends for MFI and Sacco: applications, collateral, vetting, product versions; the writer of loans to the core | `[kapu_service]` | `lending-service` | [lending-service](lending-service.md) |
 | KAPU MFI | The lending service configured for lenders, with lender rules beside it | `[kapu_service]` | — (a configuration of `lending-service`) | [lending-service](lending-service.md) |
 | DEPOSITS SERVICE | Keeps deposit accounts in native mode | `[kapu_service]` | `deposits-service` | [deposits-service](deposits-service.md) |
+| INVESTOR FUNDS | Keeps what an institution owes its investors | `[kapu_service]` | `investor-funds` | [investor-funds](investor-funds.md) |
 | CORE ADAPTER | One interface to the core: Kapu Core, or the institution's own | `[kapu_service]` | `core-adapter` | [lending-service](lending-service.md) |
 | KAPU CONSOLE | Approvals, the read-only fallback, products read-only, outside Odoo | `[kapu_service]` | `kapu-console` | [kapu-console](kapu-console.md) |
 | CUSTOMER PAGES | Borrowers' and members' own pages: consents, signing, statements | `[kapu_service]` | `customer-pages` | to write |

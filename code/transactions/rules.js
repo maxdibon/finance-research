@@ -207,6 +207,20 @@ const RULES = [
     },
   },
   {
+    id: 'charge-shares-sum',
+    source: 'transactions rule 8 (FS-1233)',
+    each: (t) => {
+      for (const c of t.body.money.charges) {
+        if (c.kind === 'tax' && c.receiver !== undefined && c.receiver !== 'tax_authority') return `line ${c.line}: a tax is received by the tax authority`;
+        if (!Array.isArray(c.shares)) continue;
+        if (c.shares.some((s) => s.amount.currency !== c.amount.currency)) return `line ${c.line}: a share is not in ${c.amount.currency}`;
+        const total = sum(c.shares);
+        if (total !== c.amount.minor) return `line ${c.line}: its shares sum to ${total} minor units, not the charge's ${c.amount.minor}`;
+      }
+      return null;
+    },
+  },
+  {
     id: 'settled-as-approved',
     source: 'transactions rule 3',
     each: (t) => {

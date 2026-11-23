@@ -1628,6 +1628,24 @@ const TX_DICT = path.join('docs', 'transaction-fields.md');
 const TX_SCHEMA = path.join('code', 'transactions', 'transaction.schema.json');
 const TX_EXAMPLES = path.join('code', 'transactions', 'examples.json');
 
+const AP_EXAMPLES = path.join('code', 'approvals', 'rules.examples.json');
+const AP_RULES = path.join('code', 'approvals', 'rules.js');
+
+test('approvals: an example refused by another rule than it says fails', () => {
+  const f = runWith((d) => patch(d, AP_EXAMPLES, (t) => t.replace('"refused_by": "not-two-steps-running"', '"refused_by": "originator-never-decides"')));
+  assert.deepStrictEqual(names(f), ['approvals']);
+});
+
+test('approvals: an example the schema does not allow fails', () => {
+  const f = runWith((d) => patch(d, AP_EXAMPLES, (t) => t.replace('"channel": "console"', '"channel": "whatsapp"')));
+  assert.deepStrictEqual(names(f), ['approvals']);
+});
+
+test('approvals: a rule that refuses nothing fails', () => {
+  const f = runWith((d) => patch(d, AP_RULES, (t) => t.replace("if (d.device.shown_hash !== r.body_hash) return 'the phone showed something other than what is approved';", '')));
+  assert.ok(f.some((x) => x.check === 'approvals' && /AE19/.test(x.message)), JSON.stringify(f));
+});
+
 test('transactions: a field in the dictionary that is not in the schema fails', () => {
   const f = runWith((d) => patch(d, TX_DICT, (t) => t.replace('| TF-45 | origin.created_at | header |', '| TF-45 | origin.created_on | header |')));
   assert.deepStrictEqual(names(f), ['transactions']);

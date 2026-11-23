@@ -9,7 +9,7 @@ released: unreleased
 release: R1
 implements: [mfi, sacco]
 depends_on: [approval-engine, kapu-core-fineract]
-used_by: [lender-rules, lending-service, recon, staff-workspace]
+used_by: [lender-rules, lending-service, recon, staff-workspace, investor-funds]
 owner: Chief Technology and Innovation Officer
 classification: Internal
 review_ids: [FS-800, FS-801, FS-802, FS-803, FS-805, FS-808, FS-813, FS-814, FS-816, FS-817, FS-823, FS-825, FS-978, FS-981, FS-991, FS-1058, FS-1054, FS-1233]
@@ -67,6 +67,7 @@ Products screen's form replacing the drafts in docs/products/ (FS-816).
 [sacco](../modules/sacco.md); depends on
 [approval-engine](approval-engine.md) and
 [kapu-core-fineract](kapu-core-fineract.md); used by
+[investor-funds](investor-funds.md), whose investment terms take the same form,
 [lender-rules](lender-rules.md), [lending-service](lending-service.md),
 [recon](recon.md) and [staff-workspace](staff-workspace.md); the drafts
 until the form exists are [docs/products/](../products/README.md).

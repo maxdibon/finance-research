@@ -6,13 +6,13 @@ status: living
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1163, FS-1164, FS-1119, FS-1120, FS-1121, FS-1122, FS-1123, FS-1124, FS-1125, FS-1126, FS-1127, FS-1128, FS-1129, FS-1131, FS-1137, FS-1143, FS-1144, FS-1145, FS-1146, FS-1149, FS-1150, FS-1152, FS-1187]
-last_reviewed: 2026-11-11
+review_ids: [FS-1163, FS-1164, FS-1119, FS-1120, FS-1121, FS-1122, FS-1123, FS-1124, FS-1125, FS-1126, FS-1127, FS-1128, FS-1129, FS-1131, FS-1137, FS-1143, FS-1144, FS-1145, FS-1146, FS-1149, FS-1150, FS-1152, FS-1187, FS-1233]
+last_reviewed: 2026-11-23
 ---
 
 # Transaction fields
 
-**Model version: 1.0.** FS-1131. Every field of a transaction, defined
+**Model version: 1.1.** FS-1131; 1.1 adds who receives each charge (FS-1233). Every field of a transaction, defined
 once, so `body.money.amount` means the same thing to the rails, the core, the
 back office and reconciliation. The shape, the rules and the kinds are in
 [the transactions spec](specs/transactions.md); the typed form is
@@ -52,7 +52,7 @@ The types the fields are made of.
 | TF-14 | address | Where money leaves from or lands: a Kenyan bank account (bank code, branch code, account), a wallet (its E.164 number, provider, network), a mobile money shortcode (a paybill, till or B2C shortcode), an IBAN abroad, or a book account | An alias (TF-12) | One of five forms | E.164; ITU-T E.212 for a network, Kenya's country code 639 and the network code CAK assigns (`639-02`; §3); ISO 13616 for an IBAN, which Kenya does not use (to confirm) | CdtrAcct, CdtrAgt (BICFI, ClrSysMmbId) |
 | TF-15 | resolution | What a directory returned for an alias: the name, how well it matched the payee's, who asked and when | The address itself | `{directory, name_returned, name_match, resolved_by, resolved_at}` | Mojaloop's party lookup | acmt.023/024, in part |
 | TF-16 | destination | The address money goes to, with the alias as entered and its resolution | The payee (a party, TF-18) | `{address, alias, resolution}` | — | CdtrAcct with Prxy |
-| TF-17 | charge | One line of what is charged: a fee, a tax on a fee, or the rail's charge; whether it is deducted from the amount | The amount; a ledger posting | `{line, kind, code, amount, deducted, on}` | — | ChrgsInf; TaxRmt for a tax |
+| TF-17 | charge | One line of what is charged: a fee, a tax on a fee, or the rail's charge; whether it is deducted from the amount; who receives it (`institution`, `partner`, `third_party`, `tax_authority`, `rail`), and when it is shared, each receiver's part, the parts summing to the charge (FS-1233); a partner's commission paid apart from the borrower's charges is a transaction of its own | The amount; a ledger posting | `{line, kind, code, amount, deducted, on, receiver, shares}`, each share `{receiver, ref, amount}`, `ref` naming the partner or third party | — | ChrgsInf; TaxRmt for a tax |
 | TF-18 | party | A payer or payee: a person, an organisation, a group (a chama, a self-help group) or the institution, by our customer reference, with a name | An account; an address | `{kind, ref, name, identifiers, country}` | — | PartyIdentification |
 | TF-19 | link | A link back to an earlier transaction, from a closed list (§3) | A forward fact (TF-20) | `{rel, txid}` | — | OrgnlTxRef, in pacs.004 and pacs.007 |
 | TF-20 | linked_by | The forward fact a link leaves on its target: reversed by, refunded by, has part | The link itself (TF-19) | `{rel, txid, at}` | — | — |
