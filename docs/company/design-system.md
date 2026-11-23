@@ -6,8 +6,8 @@ status: living
 released: 2026.10.15
 owner: Commercial lead
 classification: Internal
-review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226, FS-1227, FS-1224, FS-1229]
-last_reviewed: 2026-11-19
+review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226, FS-1227, FS-1224, FS-1229, FS-1234]
+last_reviewed: 2026-11-23
 ---
 
 # Design system
@@ -320,6 +320,67 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
   kind, a type from the list above and a serial, such as ROAN-POL-ICT-001
   for its ICT policy (OB-COM-28, FS-1091, FS-1100).
 
+### What leaves Dibon: one path
+
+Everything a third party receives from us takes the same path, whoever
+it is for: regulators, customers and prospects, partners, and the
+public (FS-1234). A portfolio's first drafts once left out a product
+added the week before, and only a reader noticed; each step below is
+there so that a check notices instead.
+
+1. **Its words come from one source in git.** Markdown, which the
+   builder lays out; never words typed into the PowerPoint, the Word file
+   or the page. A confidential customer document keeps its source in the
+   customer's working folder, outside git, under the same rules.
+2. **Its facts are checked against the registers that own them** before
+   a draft is built: the products against docs/modules, "Coming soon"
+   against the module, integrations against claims.json, figures against
+   their one source (principle 7), and a customer named only with its
+   consent, recorded in docs/customers.md.
+3. **A draft is reviewed,** by the second reader (§8), and a change after
+   the review is reviewed again.
+4. **A copy that leaves is built from main:** a clean tree whose commit
+   is on origin/main, never a branch or an old checkout, so no one sends
+   what has not been merged. The commit goes into the file's properties.
+5. **It is built once and kept:** read-only in the party's folder in
+   clients/, with its fingerprint, as a Record row, and on the shelf.
+   That kept file is what is sent; a copy is never built again to send.
+6. **Its sending is logged** in the distribution log, with who of ours
+   sent it. A new version is checked against the log: whoever holds the
+   old one is considered for the update.
+
+**By audience,** what is added to the path:
+
+| Audience | Second reader | Goes as | Also |
+|---|---|---|---|
+| Regulators (CBK, ODPC, RBA), through an institution | Legal, and the institution's own sign-off | Word, since the institution edits and submits it | Its numbering, not ours; every legal question it touches answered, or named in it as open |
+| Customers and prospects: portfolios, decks, proposals, scopes | The commercial lead | PDF; Word for a scope of work | A named copy; figures tied out; "Coming soon" only where the module says so |
+| Partners, such as banks as rails or channels | The commercial lead, and the technical lead for a specification | PDF | A signed agreement before anything confidential; integrations as claims.json has them |
+| The public: downloads from our website, marketing | The commercial lead and the owner | PDF, not named | No customer named without consent, none of a customer's figures; the website carries the current issued version only, a superseded one taken down |
+
+**Where each kind stands** on the path. The portfolio has every step
+built (FS-1234); the others follow it, one builder at a time, through
+tools/issue.js.
+
+| What | Words from | Built by | Steps built |
+|---|---|---|---|
+| Portfolio and overview | docs/marketing/portfolio.md | design/portfolio-pdf/build.js | All: products against the modules, built from main, the commit stamped, kept, rows printed |
+| Bank channel proposal | docs/marketing/bank-channel-proposal.md | design/bank-channel-proposal/build.js | The words; the rest to follow |
+| Letters to banks for their APIs | docs/outreach/ | design/outreach-pdf/build.js | The words; the rest to follow |
+| Word documents: policies, questionnaires, a scope of work | The customer's working Markdown, outside git; design/system/scope-template.js | design/system/docx.js, institution-docx.js | Kept and fingerprinted by hand; the rest to follow |
+| Decks | Inside the deck script, for now; to move to Markdown | design/system/deck.ps1 | Kept and fingerprinted by hand; the rest to follow |
+
+A named copy of the portfolio:
+
+```
+node design/portfolio-pdf/build.js --edition full --for "Organisation" --client <folder>
+```
+
+It refuses to build from changed files or from a commit not on
+origin/main (`git fetch` first), keeps the PDF in
+`clients/<folder>/issued/`, and prints the Record row and the
+distribution-log row to add.
+
 ## 8 · Before it goes out
 
 - [ ] Printed and every page looked at, not only measured.
@@ -333,6 +394,10 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
       the shelf.
 - [ ] Where it cites regulations, its last page lists them (tools/regulations-page.py for Word; tools/citations.js --external otherwise).
 - [ ] Made from its kind's template, in the right look (§6).
+- [ ] Its words from its source in git, and its facts checked against
+      their registers when it was built (§7, "What leaves Dibon").
+- [ ] A copy that leaves built from main, kept, and that kept file sent
+      (§7, "What leaves Dibon").
 - [ ] A version for anything a reader will hold, and the status "draft"
       until it is issued, on the page and in the file's name (§7).
 - [ ] Sent as a PDF, without notes or hidden slides, unless the reader

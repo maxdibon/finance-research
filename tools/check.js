@@ -428,6 +428,56 @@ function checkOnboarding(root) {
   return failures;
 }
 
+// ── portfolio ────────────────────────────────────────────────────────────
+// The portfolio is drafted from what we offer, so a product cannot be left
+// out of it, nor sold without a module (FS-1234). Every product module is in
+// the portfolio's own list in pages-rest.js, or, while "Coming soon", is a
+// heading in docs/marketing/portfolio.md under its module's name; every
+// product heading there is one or the other.
+const PORTFOLIO_COPY = path.join('docs', 'marketing', 'portfolio.md');
+
+function checkPortfolioProducts(root) {
+  const src = fs.existsSync(path.join(root, PAGES_REST)) ? read(root, PAGES_REST).match(/const products = \[([\s\S]*?)\];/) : null;
+  if (!src || !fs.existsSync(path.join(root, PORTFOLIO_COPY))) return [];
+  const listed = new Map([...src[1].matchAll(/\['([a-z-]+)', '([^']+)'\]/g)].map((x) => [x[1], x[2]]));
+  const copy = read(root, PORTFOLIO_COPY).split('\n');
+  const heads = new Map(); // heading -> { line, soon }
+  copy.forEach((l, i) => {
+    const m = l.match(/^#{2,3} (.+)$/);
+    if (!m) return;
+    let soon = false;
+    for (let j = i + 1; j < copy.length && !/^#/.test(copy[j]); j++) if (/^\*\*Status:\*\* Coming soon/.test(copy[j])) soon = true;
+    heads.set(m[1].trim(), { line: i + 1, soon });
+  });
+  const start = copy.indexOf('## Products');
+  const out = [];
+  const mods = new Map();
+  for (const f of fs.readdirSync(path.join(root, 'docs', 'modules')).filter((x) => x.endsWith('.md') && !x.startsWith('_'))) {
+    const rel = path.join('docs', 'modules', f);
+    const tx = read(root, rel);
+    mods.set(f.replace('.md', ''), { kind: (tx.match(/^kind:\s*(\S+)/m) || [])[1], name: ((tx.match(/^name:\s*(.+)$/m) || [])[1] || '').trim(), file: rel });
+  }
+  const productNames = new Set();
+  for (const [id, m] of mods) {
+    if (m.kind !== 'product') continue;
+    productNames.add(m.name);
+    if (listed.has(id)) continue;
+    const h = heads.get(m.name);
+    if (!h) out.push(fail('portfolio', m.file, 1, `${m.name} is a product, but not in the portfolio: add it to the list in ${PAGES_REST}, or, while it is coming soon, a "### ${m.name}" section with "**Status:** Coming soon" to ${PORTFOLIO_COPY}`));
+    else if (!h.soon) out.push(fail('portfolio', PORTFOLIO_COPY, h.line, `${m.name} is no longer "Coming soon", so it is sold: add ['${id}', '${m.name}'] to the list in ${PAGES_REST}, which asks for its onboarding checklist`));
+  }
+  for (const [id, name] of listed) {
+    if (!mods.has(id)) out.push(fail('portfolio', PAGES_REST, 0, `${id} is in the portfolio's list, but docs/modules/${id}.md does not exist`));
+    if (!heads.has(name)) out.push(fail('portfolio', PAGES_REST, 0, `${name} is in the portfolio's list, but ${PORTFOLIO_COPY} has no heading for it`));
+  }
+  const names = new Set(listed.values());
+  for (let i = start + 1; start >= 0 && i < copy.length && !/^## /.test(copy[i]); i++) {
+    const m = copy[i].match(/^### (.+)$/);
+    if (m && !names.has(m[1].trim()) && !productNames.has(m[1].trim())) out.push(fail('portfolio', PORTFOLIO_COPY, i + 1, `"${m[1].trim()}" is a product in the portfolio, but neither in its list in ${PAGES_REST} nor the name of a product module`));
+  }
+  return out;
+}
+
 // ── claims ───────────────────────────────────────────────────────────────
 // Every integration the portfolio shows as integrated (an "Integrated:" entry
 // on the Integrations page of the copy) is listed in claims.json with its
@@ -2233,6 +2283,7 @@ function runAll(root) {
     ...checkPartners(root),
     ...checkPublic(root),
     ...checkOnboarding(root),
+    ...checkPortfolioProducts(root),
     ...checkCopy(root),
     ...checkClaims(root),
     ...checkDecisions(root),

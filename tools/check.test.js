@@ -1670,3 +1670,55 @@ test('transactions: a hold field missing from the dictionary fails', () => {
   const f = runWith((d) => patch(d, TX_DICT, (t) => t.replace('| approval_ref | The approval behind it,', '| approval_reference | The approval behind it,')));
   assert.deepStrictEqual(names(f), ['transactions']);
 });
+
+// ── portfolio and issuing (FS-1234) ──────────────────────────────────────
+test('portfolio: a sold product dropped from the portfolio\'s list fails', () => {
+  const f = runWith((d) => patch(d, PAGES_REST, (t) => t.replace("['sacco', 'Kapu Sacco'], ", '')));
+  assert.deepStrictEqual(names(f), ['portfolio']);
+});
+
+test('portfolio: a product module the portfolio does not carry fails', () => {
+  const f = runWith((d) => patch(d, path.join('docs', 'modules', 'treasury.md'), (t) => t.replace('name: Kapu Treasury', 'name: Kapu Treasury Desk')));
+  assert.ok(names(f).includes('portfolio'));
+});
+
+test('portfolio: a product no longer coming soon, yet not in the portfolio\'s list, fails', () => {
+  const f = runWith((d) => patch(d, PORTFOLIO, (t) => t.replace(/(### Kapu Treasury\n\n\*\*Tagline:\*\*[^\n]*\n)\*\*Status:\*\* Coming soon\n/, '$1')));
+  assert.ok(names(f).includes('portfolio'));
+});
+
+const issue = require('./issue');
+const { execFileSync } = require('child_process');
+function repo() {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'issue-'));
+  const g = (...a) => execFileSync('git', a, { cwd: d, stdio: 'ignore' });
+  g('init', '-q'); g('config', 'user.email', 'test@example.invalid'); g('config', 'user.name', 'Test');
+  fs.writeFileSync(path.join(d, 'a.md'), 'one\n'); g('add', 'a.md'); g('commit', '-q', '-m', 'one');
+  g('update-ref', 'refs/remotes/origin/main', 'HEAD');
+  return { d, g };
+}
+
+test('issue: a clean tree whose commit is on origin/main may issue', () => {
+  const { d } = repo();
+  assert.deepStrictEqual(issue.refusals(d), []);
+});
+
+test('issue: uncommitted changes, or a commit not on origin/main, refuse a copy', () => {
+  const { d, g } = repo();
+  fs.writeFileSync(path.join(d, 'a.md'), 'two\n');
+  assert.strictEqual(issue.refusals(d).length, 1);
+  g('commit', '-q', '-am', 'two');
+  assert.match(issue.refusals(d).join(' '), /not on origin\/main/);
+});
+
+test('issue: a kept copy is read-only, and never replaced by other content', () => {
+  const { d } = repo();
+  fs.mkdirSync(path.join(d, 'clients', 'acme'), { recursive: true });
+  const f = path.join(d, 'copy.pdf');
+  fs.writeFileSync(f, 'first');
+  const k = issue.keep(d, f, 'acme');
+  assert.strictEqual(fs.statSync(k.dest).mode & 0o200, 0);
+  fs.writeFileSync(f, 'second');
+  assert.throws(() => issue.keep(d, f, 'acme'), /never replaced/);
+  assert.throws(() => issue.keep(d, f, 'nobody'), /does not exist/);
+});

@@ -3,7 +3,7 @@
 //
 //   node design/portfolio-pdf/build.js                      every edition
 //   node design/portfolio-pdf/build.js --edition short      one edition
-//   node design/portfolio-pdf/build.js --for "Recipient name"
+//   node design/portfolio-pdf/build.js --for "Organisation" --client <folder>
 //   node design/portfolio-pdf/build.js --html-only          pages, no PDF
 //
 // Every word comes from docs/marketing/portfolio.md (FS-352). document.json
@@ -12,8 +12,13 @@
 // and the contents page lists what that edition carries.
 //
 // A named copy carries "Prepared for" on the cover and the name in its
-// filename, and is not published as the web preview. Record every named
-// copy in the distribution log on the CRM opportunity; names never go in git.
+// filename, and is not published as the web preview. It is the copy that
+// leaves, so it takes the path in design-system §7 (FS-1234): it is built
+// only from a clean tree whose commit is on origin/main, never from a
+// branch or an old checkout; it is kept read-only in clients/<folder>/issued/
+// with its fingerprint; and the build prints the Record row and the
+// distribution-log row to add. That kept file is what is sent. Every build
+// carries the commit it came from in the PDF's Title property.
 //
 // Output goes to build/portfolio/, which git ignores. The logo is the
 // 1000-pixel transparent original extracted from Dibon's own July proposal
@@ -44,6 +49,14 @@ const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? (pr
 const htmlOnly = process.argv.includes('--html-only');
 const recipient = arg('--for');
 if (recipient === '') throw new Error('--for needs a name');
+const issue = require(path.join(ROOT, 'tools', 'issue.js'));
+const SRC = issue.source(ROOT);
+const client = arg('--client');
+if (recipient) {
+  if (!client) throw new Error("--for needs --client <folder>: the party's folder in clients/, where the copy is kept");
+  const no = issue.refusals(ROOT);
+  if (no.length) throw new Error(`not issuing a copy for ${recipient}:\n  ${no.join('\n  ')}`);
+}
 const DOC = JSON.parse(fs.readFileSync(path.join(__dirname, 'document.json'), 'utf8'));
 const only = arg('--edition');
 if (only && !DOC.editions[only]) throw new Error(`no edition "${only}"; document.json has ${Object.keys(DOC.editions).join(', ')}`);
@@ -166,7 +179,7 @@ function edition(name) {
   }).join('\n\n');
   const html = (all.slice(0, first) + body + all.slice(last))
     .split('__TOC__').join(toc.join('\n'))
-    .split('__DOC_TITLE__').join(`${E.title}, ${docRef}`)
+    .split('__DOC_TITLE__').join(`${E.title}, ${docRef}, built from ${SRC.commit}${SRC.clean ? '' : ' with changes'}`)
     .split('__DOCREF__').join(docRef)
     .split('__PREPARED__').join(prepared);
   const left = html.match(/__[A-Z0-9_]+__/);
@@ -185,9 +198,13 @@ for (const name of only ? [only] : Object.keys(DOC.editions)) {
   fs.writeFileSync(htmlOut, html);
   const pdfOut = path.join(OUT, `${slug(E.title)}-v${E.version}${E.status === "draft" ? "-draft" : ""}-${E.issued}${recipient ? `-for-${slug(recipient)}` : ''}.pdf`);
   if (htmlOnly) console.log(`built ${path.relative(ROOT, htmlOut)} (${count} pages); no PDF printed (--html-only)`);
-  else printPdf(htmlOut, pdfOut);
+  const printed = htmlOnly ? null : printPdf(htmlOut, pdfOut);
   if (recipient) {
-    console.log(`distribution log: ${E.id} v${E.version}, ${E.issued}, for ${recipient}, file ${path.basename(pdfOut)}`);
+    if (!printed) { console.log('no copy kept: --html-only printed no PDF'); continue; }
+    const kept = issue.keep(ROOT, printed, client);
+    const r = issue.rows({ id: E.id, version: E.version, date: E.issued, party: recipient, title: E.title, kind: 'portfolio', fingerprint: kept.fingerprint, client, commit: SRC.commit });
+    console.log(`kept ${path.relative(ROOT, kept.dest)}, read-only, fingerprint ${kept.fingerprint}, built from ${SRC.commit}. Send that file.`);
+    console.log(`document register, the party's table:\n${r.record}\ndistribution log, once sent:\n${r.distribution}`);
     continue;
   }
   const webOut = path.join(OUT, `portfolio-${name}-web.html`);
@@ -208,11 +225,13 @@ function printPdf(htmlOut, pdfOut) {
   try {
     fs.renameSync(tmp, pdfOut);
     console.log(`built ${path.relative(ROOT, pdfOut)} (${fs.statSync(pdfOut).size} bytes)`);
+    return pdfOut;
   } catch (e) {
     const stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '');
     const alt = pdfOut.replace(/\.pdf$/, `-${stamp}.pdf`);
     fs.renameSync(tmp, alt);
     console.log(`${path.basename(pdfOut)} is locked (open in a viewer?); wrote ${path.relative(ROOT, alt)} instead`);
+    return alt;
   }
 }
 
