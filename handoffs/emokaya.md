@@ -90,12 +90,13 @@ three before the first commit.
   are healthy. Keycloak runs, reached by HTTPS at a free name with the
   ingress's own certificate, and the staff realm is imported; he proved
   two-factor sign-in as a made-up account on 23 November. Left, his: the
-  other accounts' default role by hand (the traps), and a named
-  administrator in place of the temporary one
+  named administrator in place of the temporary one; every account has
+  its default roles since the realm was imported again
   (platform/mvp/services/show-first-admin.sh in finance-code). The
-  passkey branch, claude/emokaya/FS-1233-passkeys, is uploaded, and
-  claude/emokaya/FS-1219-default-roles is not; neither is merged, and
-  together they need the realm removed and imported once again. If the
+  passkey branch, claude/emokaya/FS-1233-passkeys, is uploaded, not
+  merged: it comes with Fineract's clients (FS-1236), in one more
+  import of the realm. Fineract: 1.15.0 built by us, sign-in through
+  Keycloak from the start (his choices, 23 November). If the
   trial times out from outside, his address has changed (the traps).
   Then Fineract, Odoo and the rails stand-in. Each is designed in
   docs/deployments/mvp-sandbox.md §3 first, and its measured use goes in

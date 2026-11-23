@@ -200,4 +200,4 @@ two: the trap, then what to do.
   on it; the realm's default roles, which let a person see and manage
   their own account, are not added. List `default-roles-<realm>` on every
   account in the file; for a realm already imported, assign it by hand
-  under the account's Role mapping (FS-1219).
+  under the account's Role mapping (FS-1219). To bring a changed realm file in, the owner removes the realm in Keycloak; then, once Flux has applied the file, delete the import's job (`kubectl delete job staff -n services`): the operator runs it again from the file.
