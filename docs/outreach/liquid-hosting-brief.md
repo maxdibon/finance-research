@@ -63,9 +63,9 @@ Bank of Kenya and by SASRA, and they need their data held in Kenya.
   will size the first ones with you against our first production
   deployments; until then, we would like your prices by virtual machine
   size, by disk class and per terabyte of storage a month.
-- **Who is coming:** a licensed lender going live now, and further
-  lenders, Saccos, a bank channel for small businesses and a remittance
-  operator in conversation.
+- **Who is coming:** a lender going live this month, its licence in
+  progress, and further lenders, Saccos, a bank channel for small
+  businesses and a remittance operator in conversation.
 
 ## 3 · What we need to confirm with you
 
@@ -131,4 +131,7 @@ would like to know:
 > We would like to have our first institution's deployment in Kenya on
 > Liquid as early as you can confirm sections 2 and 3: tell us what you
 > need from us to start.
+
+**Our contact:** Eric Mokaya, Technology Lead, Dibon Consulting ·
++254 792 745 509 · emokaya@dibon.co.ke
 <!-- end -->

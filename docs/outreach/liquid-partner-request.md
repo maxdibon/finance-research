@@ -83,6 +83,34 @@ outline in the brief, until a mutual NDA is signed; our legal questions.
 **Afterwards:** what Liquid says goes into partners PT-01 and here, and the
 prices into the floor (FS-1212).
 
+### The covering email
+
+Sent by the owner with the two kept copies attached (the brief, and the
+overview named for Liquid), once the commercial lead has read the brief,
+it is issued as v1.0 and its copy for Liquid is built from main. Replace the
+bracketed dates.
+
+**Subject:** Hosting our financial platform in Kenya with Liquid: a brief
+before we meet
+
+> Dear Liquid partner team,
+>
+> Dibon Consulting builds software for banks, Saccos, microfinance
+> institutions and lenders in Kenya, and we would like Liquid to host our
+> customers' platforms in Kenya, and to offer them Microsoft 365 through
+> you.
+>
+> Attached are a short brief on what we would run on your Azure Stack in
+> Nairobi and what we would like to confirm with you, and our overview.
+> Could we meet on [date], [date] or [date]? A mutual non-disclosure
+> agreement before then would let us go into our architecture in detail.
+>
+> With thanks,
+>
+> Eric Mokaya\
+> Technology Lead, Dibon Consulting\
+> +254 792 745 509 · emokaya@dibon.co.ke
+
 ## Storage, in detail (FS-821, FS-822)
 
 Records of money are kept seven years, twelve for some loans, so storage
