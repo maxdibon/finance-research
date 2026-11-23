@@ -128,11 +128,71 @@ function team(root) {
   return out;
 }
 
-module.exports = { MAIN, DIR, HEADER, files, rows, nextId, fileFor, tidy, team };
+// FS-1235: an open row says where it stands, not all it has been through.
+// One over ROW_LIMIT characters keeps what precedes its first dated note
+// (its references) and its latest dated note; the earlier dated notes move,
+// unchanged and in order, to its hundred's history file,
+// review/history/FS-1200-1299.md, under "## FS-1224", and the row links there.
+const ROW_LIMIT = 2000;
+const HISTORY = `${DIR}/history`;
+const historyFor = (n) => fileFor(n).replace(`${DIR}/`, `${HISTORY}/`);
+const DATED = / (?=\*\*(?:[A-Z][a-z]+ )?20\d\d-\d\d-\d\d)/;
+
+function trim(root, ids) {
+  const all = rows(root).filter((r) => r.file === MAIN && r.status === 'OPEN');
+  const pick = all.filter((r) => (ids && ids.length ? ids.includes(r.id) : r.text.length > ROW_LIMIT));
+  const done = [];
+  const still = [];
+  const main = path.join(root, MAIN);
+  let text = norm(fs.readFileSync(main, 'utf8'));
+  for (const r of pick) {
+    const cells = r.text.split(' | ');
+    const notes = cells.slice(6).join(' | ').replace(/ \|$/, '');
+    const parts = notes.split(DATED);
+    if (parts.length < 3) { if (r.text.length > ROW_LIMIT) still.push(r.id); continue; }
+    const head = parts[0];
+    const moved = parts.slice(1, -1);
+    const last = parts[parts.length - 1];
+    const hist = historyFor(r.n);
+    const anchor = r.id.toLowerCase();
+    const link = `**Earlier notes:** [${hist}](${hist}#${anchor}).`;
+    const newNotes = `${head.includes('**Earlier notes:**') ? head : `${head} ${link}`} ${last}`;
+    const newRow = `${cells.slice(0, 6).join(' | ')} | ${newNotes} |`;
+    // Links in the moved notes are written from the repository's root; the history file is two folders down.
+    const relink = (s) => s.replace(/\]\((?!https?:|#|\.\.\/)([^)]+)\)/g, '](../../$1)');
+    const p = path.join(root, hist);
+    let h = fs.existsSync(p) ? norm(fs.readFileSync(p, 'utf8')) : `# Review register: earlier notes, ${hist.match(/FS-[\d-]+/)[0]}\n\nThe earlier dated notes of open rows in REVIEW.md, moved here when a row\ngrew past ${ROW_LIMIT} characters (FS-1235), so the register keeps each\nrow's references and where it stands now. Oldest first, each under its\nrow's id; node tools/register.js trim moves them.\n`;
+    const block = moved.map((m) => relink(m.trim())).join('\n\n');
+    const heading = `## ${r.id}`;
+    const at = h.indexOf(`\n${heading}\n`);
+    if (at < 0) h = `${h.replace(/\n*$/, '\n')}\n${heading}\n\n${block}\n`;
+    else {
+      const next = h.indexOf('\n## ', at + heading.length + 2);
+      const end = next < 0 ? h.length : next;
+      h = `${h.slice(0, end).replace(/\n*$/, '\n')}\n${block}\n${h.slice(end)}`;
+    }
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    fs.writeFileSync(p, h.replace(/\n*$/, '\n'));
+    text = text.replace(r.text, () => newRow);
+    done.push(`${r.id}: ${moved.length} note(s) to ${hist}${newRow.length > ROW_LIMIT ? ` (still ${newRow.length} characters: shorten its latest note by hand)` : ''}`);
+    if (newRow.length > ROW_LIMIT) still.push(r.id);
+  }
+  fs.writeFileSync(main, text);
+  return { done, still };
+}
+
+module.exports = { MAIN, DIR, HEADER, files, rows, nextId, fileFor, tidy, team, trim, ROW_LIMIT, historyFor };
 
 if (require.main === module) {
   const root = path.join(__dirname, '..');
-  if (process.argv[2] !== 'tidy') { console.log('usage: node tools/register.js tidy'); process.exit(1); }
+  const cmd = process.argv[2];
+  if (cmd === 'trim') {
+    const { done, still } = trim(root, process.argv.slice(3));
+    console.log(done.length ? done.join('\n') : 'no row to trim');
+    if (still.length) console.log(`still over ${ROW_LIMIT} characters, to shorten by hand: ${still.join(', ')}`);
+    process.exit(0);
+  }
+  if (cmd !== 'tidy') { console.log('usage: node tools/register.js tidy | trim [FS-id ...]'); process.exit(1); }
   const moved = tidy(root);
   console.log(moved.length ? `moved ${moved.length}: ${moved.length > 8 ? `${moved.slice(0, 8).join('; ')}; …` : moved.join('; ')}` : 'the register is tidy');
 }

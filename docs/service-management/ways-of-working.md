@@ -6,8 +6,8 @@ status: living
 released: 2026.10.16
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-701, FS-743, FS-745, FS-746, FS-747, FS-749, FS-750, FS-751, FS-753, FS-755, FS-756, FS-757, FS-846, FS-847, FS-848, FS-849, FS-853, FS-865, FS-902, FS-903, FS-904, FS-905, FS-896, FS-888, FS-889, FS-890, FS-891, FS-892, FS-922, FS-931, FS-1053, FS-1193, FS-1196, FS-1229]
-last_reviewed: 2026-11-19
+review_ids: [FS-701, FS-743, FS-745, FS-746, FS-747, FS-749, FS-750, FS-751, FS-753, FS-755, FS-756, FS-757, FS-846, FS-847, FS-848, FS-849, FS-853, FS-865, FS-902, FS-903, FS-904, FS-905, FS-896, FS-888, FS-889, FS-890, FS-891, FS-892, FS-922, FS-931, FS-1053, FS-1193, FS-1196, FS-1229, FS-1235]
+last_reviewed: 2026-11-23
 ---
 
 # Ways of working
@@ -348,6 +348,15 @@ team's words ([the-words](the-words.md), FS-847), which follow these rules for t
 the owner is the only one who pushes to main, on their word ("push"):
 the single-owner exception. The
 team works on branches and shares them; the owner merges.
+
+**While the owner alone merges, merge often** (FS-1235). "Merged within
+two or three days" holds for Claude's branches too: each committed round
+is offered for merging, and the owner merges at least every two working
+days. `node tools/issue.js waiting` says how many commits wait, since
+when, and which files that leave Dibon wait with them. Nothing that
+leaves is issued from a branch (design-system §7), so a portfolio, a
+proposal or a deck waits on the merge: on 23 November, 67 commits from
+17 November waited, portfolio v1.3 among them.
 
 **Claude's work is a conversation, private until the owner says
 otherwise** (FS-886). Claude works only on its own branch, its commits

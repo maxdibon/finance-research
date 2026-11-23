@@ -6,8 +6,8 @@ status: living
 released: 2026.10.16
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-492, FS-534, FS-537, FS-631, FS-637, FS-660, FS-714, FS-719, FS-744, FS-745, FS-753, FS-781, FS-855, FS-896, FS-973, FS-981, FS-1053, FS-1227]
-last_reviewed: 2026-11-19
+review_ids: [FS-492, FS-534, FS-537, FS-631, FS-637, FS-660, FS-714, FS-719, FS-744, FS-745, FS-753, FS-781, FS-855, FS-896, FS-973, FS-981, FS-1053, FS-1227, FS-1235]
+last_reviewed: 2026-11-23
 ---
 
 # Start here
@@ -71,6 +71,13 @@ decisions follow from it.
   internal documents only when released (README, rule 5).
 - **Client material stays out of git.** It lives in `clients/` and
   `sources/confidential/`; we write about it, never copy it.
+- **What leaves takes one path** ([design system §7](company/design-system.md),
+  "What leaves Dibon"): words from their source in git, built from main,
+  kept, and that kept file sent. A named portfolio or proposal:
+  `--for "Organisation" --client <folder>` on its builder; anything
+  else: `node tools/issue.js keep <file> --client <folder> …`. Then log
+  the sending, with who sent it, in the
+  [distribution log](governance/document-register.md) (FS-1235).
 - **Counts are computed.** `node tools/check.js --counts`; never type a
   count you have not run.
 - **The checks are the guard.** If a check fails, fix the document, not
@@ -95,6 +102,7 @@ pages seem to say the same thing, the home wins and the other is fixed.
 | What runs where, and its continuity | The deployment ([deployments](deployments/README.md)) |
 | What a person goes through | The journey ([journeys](journeys/README.md)) |
 | A customer's requirements, answers and documents | Its customer page ([customers](customers.md)) |
+| What we sent, to whom, by whom, and the copy that went | The [document register](governance/document-register.md)'s distribution log |
 | A product's terms | Its product version ([products](products/README.md)) |
 | Why we decided | [decisions.md](decisions.md), under the row's id |
 | What is still open | [REVIEW.md](../REVIEW.md) |

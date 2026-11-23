@@ -186,6 +186,8 @@ function checkRegister(root) {
     const want = row.status === 'OPEN' ? reg.MAIN : reg.fileFor(row.n);
     if (REVIEW_STATUSES.includes(row.status) && row.file !== want) at(`${row.id} is ${row.status} and belongs in ${want}: run node tools/register.js tidy`);
     if (row.cellCount !== 7) at(`${row.id} has ${row.cellCount} cells; expected 7`);
+    // FS-1235: an open row says where it stands; its history moves to review/history/.
+    if (row.file === reg.MAIN && row.status === 'OPEN' && row.text.length > reg.ROW_LIMIT) at(`${row.id} is ${row.text.length} characters, over ${reg.ROW_LIMIT}: run node tools/register.js trim, then shorten its latest note by hand if it is still over`);
     // FS-882: who has an open row, by first name, from the team in
     // ways-of-working §1; a closed row says who did it, or "—".
     // FS-892: With may name several, the lead first, each on the team.

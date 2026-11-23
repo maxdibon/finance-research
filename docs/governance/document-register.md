@@ -6,7 +6,7 @@ status: living
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225, FS-1228, FS-1227, FS-1226, FS-1231, FS-1234]
+review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225, FS-1228, FS-1227, FS-1226, FS-1231, FS-1234, FS-1235]
 last_reviewed: 2026-11-23
 ---
 
@@ -232,7 +232,7 @@ went, with its fingerprint (design-system §7, FS-1227).
 
 | Number | Version | To | Recipient's role | Date | Sent by | How | Named copy | Record |
 |---|---|---|---|---|---|---|---|---|
-| DC-FS-DK-MTG-001 | 1.0 | SBM Bank | Its team at the meeting of 22 October (to confirm: shown, or also sent) | 2026-10-22 | To confirm | Presented; sending to confirm | No | — |
+| DC-FS-DK-MTG-001 | 1.0 | SBM Bank | Its team at the meeting of 22 October (to confirm: shown, or also sent) | 2026-10-22 | Eric, team lead, and Jimmy, commercial lead, presenting (the meeting's record) | Presented; sending to confirm | No | — |
 | DC-FS-DK-MTG-002 | 1.0 | Flex Money | Its senior management at the virtual meeting of 18 November | 2026-11-18 | To confirm | Presented in part, the meeting running out of time; to be sent as presented (the owner, FS-1225), the sending to confirm | No | DR-078 |
 | DC-FS-PF-FUL-001 | 1.2 | SBM Bank | To confirm | To confirm | To confirm | To confirm | To confirm | — |
 | DC-FS-PF-FUL-001 | 1.3 | HFCB | To confirm | 2026-11-18 | Jimmy, commercial lead | Sent as the named PDF; the copy we hold (the owner, FS-1225) | Yes | DR-077 |

@@ -86,12 +86,27 @@ function stamp(root) {
   return `built from ${s.commit}${s.clean ? '' : ' with changes'}`;
 }
 
-module.exports = { source, refusals, keep, rows, stamp, numbered };
+// What waits on the owner's merge (FS-1235): the commits here that are not
+// on origin/main, the oldest's date, and which of them change what leaves
+// Dibon, which cannot be issued until they are merged.
+const OUTWARD = [/^docs\/marketing\//, /^docs\/outreach\//, /^design\//, /^docs\/templates\//, /^docs\/governance\/document-register\.md$/, /^tools\/(issue|policies|products)\b/];
+function waiting(root) {
+  const s = source(root);
+  if (!s.hasMain) return { count: 0, note: 'no origin/main here: fetch it first' };
+  const log = tryGit(root, ['log', '--format=%h %ad %s', '--date=short', 'refs/remotes/origin/main..HEAD']).out;
+  const commits = log ? log.split('\n') : [];
+  const changed = tryGit(root, ['diff', '--name-only', 'refs/remotes/origin/main...HEAD']).out.split('\n').filter(Boolean);
+  const outward = changed.filter((f) => OUTWARD.some((re) => re.test(f)));
+  return { count: commits.length, oldest: commits.length ? commits[commits.length - 1].split(' ')[1] : null, newest: commits[0] || null, outward };
+}
+
+module.exports = { source, refusals, keep, rows, stamp, numbered, waiting };
 
 // From the command line, for the builders that do not keep their own
 // copies (the decks, the Word documents, the letters to banks):
 //
 //   node tools/issue.js stamp
+//   node tools/issue.js waiting      what waits on the owner's merge
 //   node tools/issue.js keep <file> --client <folder> --party "<Organisation>"
 //       --number <DC-FS-...> --version <v> --type <the register's type> [--title "<title>"] [--date YYYY-MM-DD]
 //
@@ -104,6 +119,15 @@ if (require.main === module) {
   const usage = 'usage: node tools/issue.js stamp\n       node tools/issue.js keep <file> --client <folder> --party "<Organisation>" --number <DC-FS-...> --version <v> --type <type> [--title "<title>"] [--date YYYY-MM-DD]';
   try {
     if (argv[0] === 'stamp') process.stdout.write(stamp(ROOT));
+    else if (argv[0] === 'waiting') {
+      const w = waiting(ROOT);
+      if (w.note) console.log(w.note);
+      else if (!w.count) console.log('nothing waiting: this branch is on origin/main (as last fetched)');
+      else {
+        console.log(`${w.count} commit(s) wait on the owner's merge, the oldest from ${w.oldest}; the newest: ${w.newest}`);
+        console.log(w.outward.length ? `${w.outward.length} file(s) that leave Dibon wait with them, and no copy of them can be issued until the merge:\n  ${w.outward.join('\n  ')}` : 'none of them changes anything that leaves Dibon');
+      }
+    }
     else if (argv[0] === 'keep' && argv[1] && !argv[1].startsWith('--')) {
       const need = ['--client', '--party', '--number', '--version', '--type'].filter((n) => !opt(n));
       if (need.length) throw new Error(`keep needs ${need.join(', ')}\n${usage}`);

@@ -1759,3 +1759,25 @@ test('issue: the stamp names the commit, and says when the tree has changes', ()
   fs.writeFileSync(path.join(d, 'a.md'), 'three\n');
   assert.match(issue.stamp(d), /with changes$/);
 });
+
+// ── the register's rows stay short (FS-1235) ─────────────────────────────
+test('register: an open row over the limit fails', () => {
+  const f = runWith((d) => patch(d, 'REVIEW.md', (t) => t.replace(/^(\| FS-\d+ \|[^\n]*) \|$/m, (m, r) => `${r} ${'Padding. '.repeat(300)}|`)));
+  assert.ok(names(f).includes('register'));
+});
+
+test('register: trim moves a long row\'s earlier dated notes to its history file, keeping the latest', () => {
+  const reg = require('./register');
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'trim-'));
+  const notes = ['FS-1; refs.', '**2026-10-01:** first. [a link](docs/x.md)', '**2026-10-02:** second.', `**2026-10-03:** latest, ${'x'.repeat(200)}.`];
+  const row = `| FS-1234 | Eric | A point | OPEN | Medium | Eric | ${notes.join(' ')} ${'y'.repeat(2000)} |`;
+  fs.writeFileSync(path.join(d, 'REVIEW.md'), `# Register\n\n${reg.HEADER}\n|---|---|---|---|---|---|---|\n${row}\n`);
+  const { done } = reg.trim(d);
+  assert.strictEqual(done.length, 1);
+  const after = fs.readFileSync(path.join(d, 'REVIEW.md'), 'utf8');
+  assert.match(after, /\*\*Earlier notes:\*\* \[review\/history\/FS-1200-1299\.md\]\(review\/history\/FS-1200-1299\.md#fs-1234\)/);
+  assert.match(after, /\*\*2026-10-03:\*\* latest/);
+  assert.doesNotMatch(after, /\*\*2026-10-01:\*\*/);
+  const h = fs.readFileSync(path.join(d, 'review', 'history', 'FS-1200-1299.md'), 'utf8');
+  assert.match(h, /## FS-1234\n\n\*\*2026-10-01:\*\* first\. \[a link\]\(\.\.\/\.\.\/docs\/x\.md\)\n\n\*\*2026-10-02:\*\* second\./);
+});
