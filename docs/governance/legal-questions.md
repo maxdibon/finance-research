@@ -7,7 +7,7 @@ law: LR-03
 released: 2026.10.16
 owner: Compliance and risk officer
 classification: Internal
-review_ids: [FS-400, FS-624, FS-673, FS-740, FS-742, FS-744, FS-762, FS-807, FS-814, FS-830, FS-899, FS-989, FS-1004, FS-1010, FS-1023, FS-1029, FS-1035, FS-1033, FS-1042, FS-1052, FS-1058, FS-1061, FS-1066, FS-1077, FS-1078, FS-1081, FS-1095, FS-1098, FS-1134, FS-1140, FS-1178, FS-1183, FS-1185, FS-1192, FS-1200, FS-1202, FS-1212, FS-1221, FS-1222, FS-1224, FS-1227, FS-1228, FS-1230, FS-1233, FS-1235]
+review_ids: [FS-400, FS-624, FS-673, FS-740, FS-742, FS-744, FS-762, FS-807, FS-814, FS-830, FS-899, FS-989, FS-1004, FS-1010, FS-1023, FS-1029, FS-1035, FS-1033, FS-1042, FS-1052, FS-1058, FS-1061, FS-1066, FS-1077, FS-1078, FS-1081, FS-1095, FS-1098, FS-1134, FS-1140, FS-1178, FS-1183, FS-1185, FS-1192, FS-1200, FS-1202, FS-1212, FS-1221, FS-1222, FS-1224, FS-1227, FS-1228, FS-1230, FS-1233, FS-1235, FS-1237]
 last_reviewed: 2026-11-23
 ---
 
@@ -103,6 +103,7 @@ lost.
 | LQ-60 | Where a lender takes a borrower's household items as chattels security, as Roan Capital does: which of them are "essential personal effects" that may not be taken in collection (reg 30(1)(k)), and does the bar reach a repossession under the security agreement and the Movable Property Security Rights Act, through a licensed auctioneer? May such items be charged at all, and how is the borrower to be told which may never be taken? | FS-1228; Roan Capital's answers on the Biashara questionnaire (A21) | Institutions | LR-03 reg 30(1)(k); the Movable Property Security Rights Act; the Auctioneers Act and Rules | Open | Nothing designed: the lender rules repeat the bar without saying what it covers | FS-1228, FS-1224 |
 | LQ-61 | May a non-deposit-taking lender run a credit bureau check on someone who offers to invest money with it, who is not a borrower and owes it nothing: is that a purpose the credit reference bureau regulations allow a subscriber to request a report for, and is the lender a subscriber for that purpose? If it may, what must the investor consent to, and be told, under the Data Protection Act, and how long may the report be kept? | FS-1230; Roan Capital's answers on the investor terms (I15) | Institutions | LR-06; the Data Protection Act; LR-03 | Open | Nothing designed: the investor's vetting in the treasury module is not yet written; the bureau lookup is built for borrowers only | FS-1230, FS-1170, LQ-38, LQ-12 |
 | LQ-62 | When a lender sells its loans through a partner (a distributor, a dealer, an agent), or alongside a partner's service (an insurer's cover, a registry's filing): must it disclose to the borrower a commission it pays the partner, or receives from it, and where, in the key information document and the agreement? And when the lender or the partner adds a markup to a third party's cost charged to the borrower, is that cost still "passed on at cost" and outside the APR (reg 59(2)(f)), or is the markup a charge inside the total cost of credit? | FS-1233 | Institutions | LR-03 regs 47, 48 and 59; the Consumer Protection Act; the Insurance Act for an insurer's commission | Open | Nothing designed: the product's partner term does not yet carry who pays whom; our reading is that a markup is inside the APR | FS-1233, LQ-03, LQ-54 |
+| LQ-63 | If an institution we serve takes Microsoft 365 (mail, Teams, files, and Intune for its devices) through Liquid as Microsoft's cloud partner, with Dibon setting it up and supporting it, its staff's mail and files are held in Microsoft's data centres outside Kenya, today in South Africa. Is that a transfer out of Kenya that needs the Data Protection Act's safeguards shown first; must a bank, microfinance bank, Sacco or lender tell or ask its regulator (CBK, SASRA) before outsourcing it; is Dibon a processor, or Liquid, or both; and does the answer change once Microsoft's planned region in Kenya opens? | FS-1237 | Institutions, with Dibon and Liquid as processors | Data Protection Act, transfers out of Kenya (LR-17); Data Protection (General) Regulations (LR-18); reg 31 (LR-03); Banking Act (LR-04); Sacco Societies Act (LR-08) | Open | Not offered until answered; each institution's own choice recorded with its regulator's position | FS-1237, LQ-30, LQ-46 |
 
 ## For counsel, by sitting
 
@@ -205,6 +206,7 @@ Settles the lawful basis, processor roles and transfers out of Kenya for the pla
 - LQ-35: blocks a product design
 - LQ-36: blocks a product design
 - LQ-57: blocks Flex Money's engagement
+- LQ-63: blocks a product design
 
 ### Sitting 8 · Dibon's own position: payment authorisation, fees and tax, contracts and staff
 

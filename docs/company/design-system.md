@@ -238,6 +238,7 @@ document is (DC-FS-TM-ICT-003, the ICT policy template). The kinds:
 | SOW | A scope of work |
 | TIE | Figures and where they come from |
 | SHT | A product sheet: one product on one page, from the portfolio's own page |
+| HST | A hosting brief for a partner that would host our platform |
 
 - **The number is the document,** across its versions; a serial is never
   reused. Numbers given before 5 November 2026 had no type; each keeps its
@@ -381,6 +382,7 @@ from main and reviewed as it stands, and keeps it.
 | Portfolio and overview | docs/marketing/portfolio.md | design/portfolio-pdf/build.js | All: products against the modules, a review of its sources, a named copy built from main, kept, rows printed |
 | Product sheets, for downloads and to send | docs/marketing/portfolio.md: each product's own page, no other words | design/portfolio-pdf/build.js `--edition sheet`, one PDF per product, or `--product "<name>"` | As the portfolio, whose page it is; a draft (DC-FS-PF-SHT-003 v0.1) until reviewed and issued (FS-1235) |
 | Bank channel proposal | docs/marketing/bank-channel-proposal.md; its version and date from this register's numbered documents | design/bank-channel-proposal/build.js | All: the facts check, a review of its sources, a copy for a bank built from main, kept, rows printed |
+| Briefs and notes for a partner or a customer | Their Markdown in docs/outreach/ (or the customer's folder), what is printed between two markers | design/system/brief.js | All: no internal reference, version and date from this register, a review of its copy, a copy built from main, kept, rows printed (FS-1237) |
 | Letters to banks for their APIs | docs/outreach/ | design/outreach-pdf/build.js | Stamped; a letter sent through `issue.js keep` |
 | Word documents: policies, questionnaires, a scope of work | Templates and drafts in git; a customer's values in its folder, outside git | tools/policies/build.js, tools/products/questionnaires.js, design/system/scope-template.js | Stamped; a copy sent through `issue.js keep` |
 | Decks | Each deck's Markdown copy: docs/marketing/deck-template.md for the example; a real deck's in the customer's folder, outside git, as clients/flexmoney/working/deck/ and clients/sbm-bank/working/deck/ hold theirs (FS-1235) | A deck script on design/system/deck.ps1; deck-template.ps1 the example | The words in the copy, the script only layout; stamped; `-Pdf` saves the PDF; sent through `issue.js keep` |

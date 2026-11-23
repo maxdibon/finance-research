@@ -8,8 +8,8 @@ released: 2026.10.16
 version: 0.2.0
 owner: Commercial lead
 classification: Internal
-review_ids: [FS-457, FS-464, FS-481, FS-821, FS-822]
-last_reviewed: 2026-10-16
+review_ids: [FS-457, FS-464, FS-481, FS-821, FS-822, FS-1237]
+last_reviewed: 2026-11-23
 ---
 
 # Partner enquiry to Liquid
@@ -42,6 +42,46 @@ opens the conversation; the meeting closes these.
 | 12 | GPU capacity in Kenya | Self-hosted models (insights IN-08) |
 | 13 | Whether consumption on Liquid's Stack counts towards Microsoft's partner programme | Microsoft partner designations (PT-52); unverified |
 | 14 | Sophos scanning of files uploaded to our document vault, priced per institution, so customers who want a commercial engine can buy it through Liquid | Identity verification ID-15; ClamAV is the default (FS-525) |
+
+## For the meeting (FS-1237)
+
+The owner meets Liquid; the date is his to confirm. This section is ours and
+is not shared; the enquiry above, never sent, is overtaken by the meeting and
+by the brief that goes before it.
+
+**What we share, and only once each is ready to leave** (design-system §7):
+
+| What | Number | Ready when |
+|---|---|---|
+| Our overview, a named copy for Liquid | DC-FS-PF-OVR-002 v1.3 | Reviewed (the owner, 23 November); built from main once main is pushed |
+| The hosting brief | DC-FS-LT-HST-002 v0.1 | A draft (liquid-hosting-brief.md): reviewed by the commercial lead, issued as v1.0, then built for Liquid |
+
+**What we do not share:** any customer's name or data (a licensed lender, a
+remittance operator, never by name); our pricing assumptions, the floor's
+"public Azure plus 25%" (FS-1212) above all; our security design beyond the
+outline in the brief, until a mutual NDA is signed; our legal questions.
+
+**What we want from the meeting, most pressing first:**
+
+1. **Hosting in Kenya for the lender going live.** Liquid's answer to
+   sections 2 and 3 of the brief decides whether its production can move to
+   Kenya, which would settle LQ-46 (its data on public Azure in South
+   Africa), and gives the remittance operator's files a home in Kenya
+   (LQ-52).
+2. **Prices** by virtual machine size, disk class and storage, which replace
+   the floor's assumption (FS-1212): priced both ways, a deployment for one
+   larger institution and a shared one for three to five smaller ones, the
+   co-hosting FS-1212 proposes (the brief says so, without the numbers).
+3. **The audit clause** for CBK and SASRA (brief, item 6), and its
+   certifications.
+4. **A second site and write-once storage** (items 2 and S1 to S10).
+5. **Partner terms and Microsoft 365:** reselling, billing in shillings, and
+   Microsoft 365 for the institutions we serve, with Intune and Defender.
+   Microsoft 365 holds their mail and files outside Kenya today, so it is
+   not offered until LQ-63 is answered.
+
+**Afterwards:** what Liquid says goes into partners PT-01 and here, and the
+prices into the floor (FS-1212).
 
 ## Storage, in detail (FS-821, FS-822)
 
