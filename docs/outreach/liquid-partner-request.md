@@ -109,7 +109,7 @@ before we meet
 >
 > Eric Mokaya\
 > Technology Lead, Dibon Consulting\
-> +254 792 745 509 · emokaya@dibon.co.ke
+> +254721214848 · emokaya@dibon.co.ke
 
 ## Storage, in detail (FS-821, FS-822)
 

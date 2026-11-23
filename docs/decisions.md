@@ -6,7 +6,7 @@ status: living
 released: 2026.10.16
 owner: Solution architect
 classification: Internal
-last_reviewed: 2026-11-12
+last_reviewed: 2026-11-23
 ---
 
 # Decisions — what each cost, and what was argued against it
@@ -54,3 +54,4 @@ check reads them all.
 | [900 to 999](decisions/900-999.md) | 15 | FS-900 to FS-996 |
 | [1000 to 1099](decisions/1000-1099.md) | 15 | FS-1004 to FS-1103 |
 | [1100 to 1199](decisions/1100-1199.md) | 26 | FS-1109 to FS-1193 |
+| [1200 to 1299](decisions/1200-1299.md) | 1 | FS-1239 to FS-1239 |

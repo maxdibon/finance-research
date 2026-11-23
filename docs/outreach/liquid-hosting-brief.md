@@ -133,5 +133,5 @@ would like to know:
 > need from us to start.
 
 **Our contact:** Eric Mokaya, Technology Lead, Dibon Consulting ·
-+254 792 745 509 · emokaya@dibon.co.ke
++254721214848 · emokaya@dibon.co.ke
 <!-- end -->

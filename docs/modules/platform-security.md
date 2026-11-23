@@ -10,8 +10,8 @@ classification: Internal
 audience: [bank, sacco, mfi, psp, imt, fintech]
 depends_on: [access, recon-observability]
 consumed_by: []
-review_ids: [FS-459, FS-460, FS-461, FS-462, FS-463, FS-464, FS-466, FS-468, FS-470, FS-471, FS-503, FS-588, FS-633, FS-636, FS-638, FS-639, FS-640, FS-645, FS-651, FS-655, FS-656, FS-661, FS-698, FS-699, FS-701, FS-711, FS-712, FS-775, FS-777, FS-793, FS-896, FS-1089, FS-1093, FS-1100, FS-1099]
-last_reviewed: 2026-11-05
+review_ids: [FS-459, FS-460, FS-461, FS-462, FS-463, FS-464, FS-466, FS-468, FS-470, FS-471, FS-503, FS-588, FS-633, FS-636, FS-638, FS-639, FS-640, FS-645, FS-651, FS-655, FS-656, FS-661, FS-698, FS-699, FS-701, FS-711, FS-712, FS-775, FS-777, FS-793, FS-896, FS-1089, FS-1093, FS-1100, FS-1099, FS-1239]
+last_reviewed: 2026-11-23
 ---
 
 # Platform Security
@@ -143,7 +143,10 @@ recon-observability (metrics, logs and alerting, RO-16 to RO-18).
 front matter.
 
 **Each institution has its own instance** (architecture §9, FS-491): its
-own namespace, databases, keys and backups, built from the same code.
+own namespace, databases, Keycloak, OpenBao and backups, built from the
+same code. A larger institution's instance has a cluster of its own; smaller ones of one
+kind share a cluster, three to five to it, never a deposit-taker
+(architecture §9, "Which cluster an institution gets"; FS-1239).
 
 **Who holds which record** (docs/architecture/README.md §2):
 

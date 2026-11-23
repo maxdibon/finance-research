@@ -7,8 +7,8 @@ law: LR-17
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1037, FS-1045, FS-1046, FS-1115]
-last_reviewed: 2026-11-05
+review_ids: [FS-1037, FS-1045, FS-1046, FS-1115, FS-1239]
+last_reviewed: 2026-11-23
 ---
 
 # The institution · the environment
@@ -30,6 +30,7 @@ decide", with the row, rather than guess.
 | Environment | Production, staging, test, or a sandbox |
 | Sites | Where each site is, and its provider |
 | Who runs it | Dibon, or the institution (architecture README §9) |
+| Cluster | Its own, or shared, with which institutions, and why (architecture README §9, "Which cluster an institution gets") |
 | Availability | Cold, warm or hot standby (deployment §2), as the contract says |
 | Release | What it runs |
 | Go-live | The date, or what it waits on |

@@ -7,8 +7,8 @@ law: LR-03
 released: 2026.10.16
 owner: Solution architect
 classification: Internal
-review_ids: [FS-025, FS-026, FS-027, FS-031, FS-032, FS-034, FS-036, FS-037, FS-038, FS-043, FS-056, FS-061, FS-062, FS-063, FS-403, FS-410, FS-428, FS-431, FS-444, FS-446, FS-448, FS-449, FS-453, FS-464, FS-490, FS-491, FS-500, FS-525, FS-527, FS-532, FS-584, FS-588, FS-590, FS-612, FS-630, FS-634, FS-635, FS-636, FS-644, FS-645, FS-646, FS-649, FS-661, FS-662, FS-699, FS-700, FS-703, FS-712, FS-793, FS-970, FS-984, FS-985, FS-1032, FS-1033, FS-1034, FS-1035, FS-1036, FS-1037, FS-1050, FS-1051, FS-1053, FS-1056, FS-1068, FS-1070, FS-1072, FS-1077, FS-1078, FS-1182, FS-1184, FS-1187]
-last_reviewed: 2026-11-11
+review_ids: [FS-025, FS-026, FS-027, FS-031, FS-032, FS-034, FS-036, FS-037, FS-038, FS-043, FS-056, FS-061, FS-062, FS-063, FS-403, FS-410, FS-428, FS-431, FS-444, FS-446, FS-448, FS-449, FS-453, FS-464, FS-490, FS-491, FS-500, FS-525, FS-527, FS-532, FS-584, FS-588, FS-590, FS-612, FS-630, FS-634, FS-635, FS-636, FS-644, FS-645, FS-646, FS-649, FS-661, FS-662, FS-699, FS-700, FS-703, FS-712, FS-793, FS-970, FS-984, FS-985, FS-1032, FS-1033, FS-1034, FS-1035, FS-1036, FS-1037, FS-1050, FS-1051, FS-1053, FS-1056, FS-1068, FS-1070, FS-1072, FS-1077, FS-1078, FS-1182, FS-1184, FS-1187, FS-1239]
+last_reviewed: 2026-11-23
 ---
 
 # Platform architecture — who holds what
@@ -461,7 +461,8 @@ service exposes a versioned contract and owns its own records; what sits
 behind the contract (rules, a vendor, a learned model) can change without
 its consumers changing. Every record says which version produced it.
 Work that computes scales by adding instances; work that holds state has
-one owner. Each institution's data stays in its own instance (FS-491).
+one owner. Each institution's data stays in its own instance (FS-491), on a
+cluster of its own or, for smaller institutions, a shared one (FS-1239).
 A change is tried beside the one in force (in shadow, or on a share of
 the traffic) before it takes over. Rails (one adapter interface, RL-01),
 identity (vendors behind one check) and decisioning (rules now, models
@@ -681,18 +682,63 @@ choices are open: who provides site B, which Roan Capital's warm standby
 needs before its go-live (FS-775, deployment §1); and the cluster per
 institution, below (FS-1036).
 
-**Tenancy: an isolated instance per institution** (FS-491). Each
-institution runs in its own instance: its own namespace and cluster
-workloads, its own databases, its own keys in OpenBao and its own backups.
-No institution's data is reachable from another's, and a compromise of one
-does not reach the rest (the lesson of shared platforms, FS-469). The cost
-is operating many instances, met by building every instance from the same
-code and configuration (GitOps), upgrading the fleet together, and
-watching all of them in one place (platform-security SE-23; recon RO-16).
-**Proposed** (FS-1032, to decide FS-1036): each production instance on a
-Kubernetes cluster of its own, a namespace per zone inside it, and five
-PostgreSQL clusters by tier; counted in [instance](instance.md), "Stores
-and namespaces".
+**Tenancy: an isolated instance per institution, on a cluster of its own or
+a shared one** (FS-491, FS-1239). Each institution runs in its own instance:
+its own namespaces and workloads, its own databases (never a database shared
+with another institution), its own Keycloak, its own OpenBao for its keys
+and secrets (identity and secrets per institution: the owner, "separate
+keycloaks and probably separate openbao", FS-1239), and its own backups.
+Network policies refuse traffic between institutions,
+quotas keep one from starving another, and its logs and metrics carry its
+name and are read only by those who serve it. What differs is the cluster
+beneath: a larger institution's instance has a Kubernetes cluster of its
+own; smaller institutions of one kind share one, three to five to a
+cluster, sharing its machines, its entry point, its monitoring, its
+operators and the team that runs it, to keep their cost down (FS-1212). A
+compromise of one instance is meant not to reach another's (the lesson of
+shared platforms, FS-469); on a shared
+cluster the machines beneath are shared, so an incident there is told to
+every institution on it, as each contract says. Every instance, on either,
+is built from the same code and configuration (GitOps), upgraded with the
+fleet and watched in one place (platform-security SE-23; recon RO-16).
+
+**Which cluster an institution gets** (FS-1239). An institution is
+co-hosted only when every one of these holds; otherwise, or if it asks, it
+has a cluster of its own, at its price:
+
+| # | Criterion | Why |
+|---|---|---|
+| 1 | **Not a bank,** nor any institution that takes deposits: banks, microfinance banks and deposit-taking Saccos have clusters of their own | Their regulators' prudential and outsourcing rules weigh most on them, and a shared cluster would put every co-hosted institution under a bank's inspection |
+| 2 | **One kind to a cluster,** under one regulator: credit-only lenders with credit-only lenders (CBK), non-deposit-taking Saccos with their own kind (SASRA); three to five to a cluster | One regulator inspects one kind of business; a mixed cluster answers to several |
+| 3 | **Small enough:** its expected load, at its busiest, fits its share of the cluster: staff who sign in, loans or payments a month, records kept | A large tenant crowds the rest. The lines are set in numbers from the first production deployment's measurements (architecture review A7) and the host's prices; until then the solution architect and the commercial lead judge each case and record it |
+| 4 | **The same hosting and the same continuity:** the cluster's host (Liquid, in Kenya) and its tier, warm standby by default, cold offered by name | One cluster has one host, one second site and one recovery plan; an institution needing another tier, or its own premises, cannot share it |
+| 5 | **The fleet's release:** it takes the platform's releases with the rest of the cluster, with no version, component or code of its own running in the cluster | One upgrade for the cluster, tested once |
+| 6 | **Its contract and its regulator accept a shared cluster:** the contract says what is shared and what is not; its outsourcing notice, where it gives one, says so too (LQ-64) | A regulator's rights of audit and inspection must still reach what serves the institution |
+
+**Moving to a cluster of its own.** An institution that grows past the
+lines, changes kind or licence (a lender that starts taking deposits), or
+asks, moves to a cluster of its own as a planned release: its instance
+rebuilt there from the same code, its data moved as the exit procedure
+moves it (deployment §11 of its page), with notice agreed in its contract.
+Its deployment page says which cluster it is on, and why.
+
+**What is each institution's own, and what the cluster shares.**
+**Proposed** (the build session, to agree, FS-1239): a component is each
+institution's own when any one of these holds: it holds the institution's
+data, identities or keys; a regulator or the institution may need to
+inspect, export or take it away on its own; a mistake in it for one would
+reach another; or it is configured for each institution. Otherwise it is
+shared, its separation shown by test, and anything shared that fails the
+test is a recorded exception with its control. Applied: each institution's
+own are its databases, Keycloak, OpenBao, Fineract and Odoo, our services,
+its backups and its file storage; shared are the machines, Kubernetes, the
+network layer, the operators, Flux and the image registry; recorded
+exceptions are the ingress, which decrypts traffic in transit, and logs and
+metrics, each with the control that keeps one institution's from another.
+
+**Proposed** (FS-1032, to decide FS-1036): inside its cluster, each instance
+a namespace per zone and five PostgreSQL clusters by tier; counted in
+[instance](instance.md), "Stores and namespaces".
 
 **Who holds access, by who runs the instance** (FS-645). Each Dibon
 engineer has one identity, in a central Dibon Keycloak with hardware keys
