@@ -6,8 +6,8 @@ status: living
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-1053, FS-1118, FS-1122, FS-1151, FS-1213, FS-1217, FS-1224]
-last_reviewed: 2026-11-18
+review_ids: [FS-1053, FS-1118, FS-1122, FS-1151, FS-1213, FS-1217, FS-1224, FS-1219]
+last_reviewed: 2026-11-23
 ---
 
 # Traps
@@ -185,3 +185,19 @@ two: the trap, then what to do.
   Before applying again, compare `az resource list` for the group with
   `tofu state list`, bring each stray in with `tofu import`, and read the
   plan: it should then show only what is truly missing (FS-1217).
+- **The trial times out from outside, though everything in it is
+  well:** the cluster lets in one address, the owner's, and his internet
+  provider gives him a new one from time to time. Check from inside
+  first (run-command on the server, `curl --resolve` to the ingress);
+  if that answers, read his current address from his own Azure sign-in
+  (the `ipaddr` claim of `az account get-access-token`, decoded
+  locally, never sent anywhere), put it in place of the old one in the
+  cluster's settings file, which git ignores, and apply OpenTofu: the
+  plan should change the firewall's rules and nothing else (FS-1219).
+- **An account imported into Keycloak cannot open its own account page:**
+  the sign-in works, code and all, then the page says "Something went
+  wrong". An account made from a realm file holds only the roles listed
+  on it; the realm's default roles, which let a person see and manage
+  their own account, are not added. List `default-roles-<realm>` on every
+  account in the file; for a realm already imported, assign it by hand
+  under the account's Role mapping (FS-1219).

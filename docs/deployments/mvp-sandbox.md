@@ -8,7 +8,7 @@ released: unreleased
 owner: Solution architect
 classification: Internal
 review_ids: [FS-1037, FS-1045, FS-1046, FS-1074, FS-1079, FS-1093, FS-1115, FS-1192, FS-1208, FS-1213, FS-1217, FS-1218, FS-1219]
-last_reviewed: 2026-11-17
+last_reviewed: 2026-11-23
 ---
 
 # The MVP sandbox
@@ -146,7 +146,7 @@ FS-1046. What the sandbox sets; made-up data only, nothing secret here.
 | ACCESS | How it is reached | By HTTPS only, at one name: `access`, then the server's public address spelled out, answered by a public naming service (sslip.io); the name itself is in finance-code. The certificate is one the cluster's ingress signs itself, so a browser warns the first time. The owner's choice for the trial, of that or a name under his own domain with an issued certificate: it asks nothing of him, and is not fit to show the team or a customer. Only the addresses the settings file lists reach it (the cluster's network, above). From the ingress to Keycloak, inside the cluster, plain HTTP, which production encrypts too. Neither the naming service nor a self-signed certificate is added to the technology register | FS-1219 | The owner | Set, 17 November 2026: answers by HTTPS at its name, from the owner's machine, with the ingress's own certificate; nothing is served there over plain HTTP |
 | ACCESS | Its database's password | Made in the cluster beside the database, in `data`; copied once to `services` by a job inside the cluster, which is handed that one secret and can read no other. Never in a repository or outside the cluster. The trial's stand-in for OpenBao | FS-1219; architecture README §6 | The owner | Set, 17 November 2026: copied, the job finished |
 | ACCESS | Its first administrator | A temporary one the operator makes at the first start, its password in the cluster only. The owner reads it himself, makes a named administrator and deletes the temporary one; Claude neither sees it nor signs in | FS-1219 | The owner | Made, 17 November 2026; for the owner to read and replace |
-| ACCESS | The staff realm, on the trial | `staff`, put in by the operator's realm import, from finance-code: a role for each of Roan Capital's positions ([its page](../customers/roan-capital.md), "Its roles"), named after it, and a made-up account for each, with no password in any repository. Keycloak's baseline as it stands, where one setting says it: passwords (S14), sessions (S15), the first lock for wrong attempts (S17), tokens (S22), events kept in Keycloak (S27). **The trial's shape:** one role a position is the MVP day's simplification (FS-942); which roles each position holds is Roan Capital's to decide (S32). The import makes a realm once and never changes one that exists: a later change in git reaches Keycloak only once the realm is removed | FS-1219, FS-942; [settings/keycloak](../settings/keycloak.md) | The owner | Designed, 17 November 2026: not yet on the cluster |
+| ACCESS | The staff realm, on the trial | `staff`, put in by the operator's realm import, from finance-code: a role for each of Roan Capital's positions ([its page](../customers/roan-capital.md), "Its roles"), named after it, and a made-up account for each, with no password in any repository. Keycloak's baseline as it stands, where one setting says it: passwords (S14), sessions (S15), the first lock for wrong attempts (S17), tokens (S22), events kept in Keycloak (S27). **The trial's shape:** one role a position is the MVP day's simplification (FS-942); which roles each position holds is Roan Capital's to decide (S32). The import makes a realm once and never changes one that exists: a later change in git reaches Keycloak only once the realm is removed | FS-1219, FS-942; [settings/keycloak](../settings/keycloak.md) | The owner | On the cluster, 23 November 2026: two-factor sign-in proved by the owner as a made-up account. The import gave no account the realm's default roles; given by hand for now, and in the file for the next import |
 | ACCESS | Two-factor sign-in, on the trial | Each made-up account sets a password and an authenticator app at its first sign-in (6 digits, 30 seconds, as S13), and is asked for a code at every sign-in after. The rule sits on each account, not on the realm: to name one sign-in step for the realm is to drop Keycloak's others (read in its code), so an account made by hand needs the step ticked. Not here: the levels and the step-up (S11, S12), a security key as the second authenticator (S13), and the clients (S24), which come with Fineract and Odoo | FS-1219; [settings/keycloak](../settings/keycloak.md) | The owner | Designed, 17 November 2026 |
 
 ## 4 · Diagrams
@@ -311,6 +311,9 @@ Nothing to return: `tofu destroy` removes everything.
 | 2026-11-17 | Keycloak running and reached at its name; what it uses at rest (§10) | FS-1219 |
 | 2026-11-17 | The staff realm and two-factor sign-in on the trial, in the settings (§3), designed before their code | FS-1219 |
 | 2026-11-17 | Storage, the operator and the three databases deployed through Flux; what they use, empty (§10) | FS-1218 |
+| 2026-11-23 | The machines started again on the owner's word; Flux applied main, and the staff realm was imported | FS-1219 |
+| 2026-11-23 | The address let in replaced with the owner's new one, his provider having changed it; the realm then answered from outside | FS-1219 |
+| 2026-11-23 | Two-factor sign-in proved by the owner; each account's default roles, missed by the import, given by hand and added to the file | FS-1219 |
 
 ## Regulations cited
 

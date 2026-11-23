@@ -84,17 +84,19 @@ three before the first commit.
   lender rules and the transaction model stay in code/ here until that
   repository publishes them at a pinned version.
 - **Where the build stands** (FS-1219; FS-1213, FS-1217 and FS-1218 are
-  closed), as at 18 November: the owner's own trial, before the team is
-  included. The sandbox is applied; the cluster runs in working hours;
-  Flux follows finance-code's `main`; the databases are healthy.
-  Keycloak runs, reached by HTTPS at a free name with the ingress's own
-  certificate; its first administrator is his to read and replace
-  (platform/mvp/services/show-first-admin.sh in finance-code). Its staff
-  realm is merged and pushed but not on the cluster: the machines
-  stopped at 18:00 on 17 November just before, and were not started on
-  the 18th. Flux applies it at their next start, on his word; check then
-  that the import's job finished, the realm answers and a made-up
-  account is asked for its second factor, and record it on FS-1219.
+  closed), as at 23 November: the owner's own trial, before the team is
+  included. The sandbox is applied; the cluster runs in working hours,
+  started on his word; Flux follows finance-code's `main`; the databases
+  are healthy. Keycloak runs, reached by HTTPS at a free name with the
+  ingress's own certificate, and the staff realm is imported; he proved
+  two-factor sign-in as a made-up account on 23 November. Left, his: the
+  other accounts' default role by hand (the traps), and a named
+  administrator in place of the temporary one
+  (platform/mvp/services/show-first-admin.sh in finance-code). The
+  passkey branch, claude/emokaya/FS-1233-passkeys, is uploaded, and
+  claude/emokaya/FS-1219-default-roles is not; neither is merged, and
+  together they need the realm removed and imported once again. If the
+  trial times out from outside, his address has changed (the traps).
   Then Fineract, Odoo and the rails stand-in. Each is designed in
   docs/deployments/mvp-sandbox.md §3 first, and its measured use goes in
   §10. Nothing from the trial is added to the technology register, and
