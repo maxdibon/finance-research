@@ -53,8 +53,8 @@ by the brief that goes before it.
 
 | What | Number | Ready when |
 |---|---|---|
-| Our overview, a named copy for Liquid | DC-FS-PF-OVR-002 v1.3 | Reviewed (the owner, 23 November); built from main once main is pushed |
-| The hosting brief | DC-FS-LT-HST-002 v0.1 | A draft (liquid-hosting-brief.md): reviewed by the commercial lead, issued as v1.0, then built for Liquid |
+| Our overview, a named copy for Liquid | DC-FS-PF-OVR-002 v1.3 | Reviewed (the owner, 23 November); built from main on 24 November and kept |
+| The hosting brief | DC-FS-LT-HST-002 v1.0 | Issued 24 November, read by Jimmy, Lillian and the owner; built for Liquid from main once pushed |
 
 **What we do not share:** any customer's name or data (a licensed lender, a
 remittance operator, never by name); our pricing assumptions, the floor's
