@@ -6,8 +6,8 @@ status: living
 released: 2026.10.16
 owner: Compliance and risk officer
 classification: Internal
-review_ids: [FS-868, FS-870, FS-899, FS-900, FS-959, FS-1104]
-last_reviewed: 2026-11-05
+review_ids: [FS-868, FS-870, FS-899, FS-900, FS-959, FS-1104, FS-1173]
+last_reviewed: 2026-11-24
 ---
 
 # Instrument cards
@@ -45,6 +45,8 @@ document too.
 | [LR-03](LR-03.md) | Central Bank of Kenya (Non-Deposit Taking Credit Providers) Regulations, 2026 | Central Bank of Kenya |
 | [LR-04](LR-04.md) | Banking Act (Cap. 488) | Central Bank of Kenya |
 | [LR-06](LR-06.md) | Banking (Credit Reference Bureau) Regulations, 2020 | Central Bank of Kenya |
+| [LR-07](LR-07.md) | Microfinance Act (Cap. 493C) | Central Bank of Kenya |
+| [LR-09](LR-09.md) | Sacco Societies (Deposit-taking Sacco Business) Regulations (LN 95 of 2010) | Sacco Societies Regulatory Authority |
 | [LR-11](LR-11.md) | National Payment System Act (Cap. 491A) | Central Bank of Kenya |
 | [LR-12](LR-12.md) | National Payment System Regulations, 2014 | Central Bank of Kenya |
 | [LR-13](LR-13.md) | Proceeds of Crime and Anti-Money Laundering Act (Cap. 59A) | The Financial Reporting Centre, with each institution's supervisor |

@@ -10,7 +10,7 @@ audience: [bank, sacco, mfi, psp, imt, sme, fintech]
 depends_on: [rails, core, recon-observability, mandates, financial-crime, sme-recon, business-suite]
 consumed_by: []
 review_ids: [FS-1164, FS-1169, FS-1170, FS-1171, FS-1172, FS-1173, FS-1175, FS-1176, FS-1181, FS-1182, FS-1183, FS-1184, FS-1186, FS-1233]
-last_reviewed: 2026-11-23
+last_reviewed: 2026-11-24
 ---
 
 # Kapu Treasury
@@ -272,6 +272,18 @@ treasurer starts and the owner's approvers approve; the rails send it.
   CBK's prudential (2013), forex bureau (2011) and foreign exchange
   guidelines; to provide: the RBA's, the CMA's and CBK's further documents
   (FS-1180).
+- **What TR-06 and TR-17 check, by rulebook** (FS-1173, read from the texts
+  on 23 November 2026; the cards hold each provision):
+
+  | Owner | Liquidity, daily (TR-06) | Its returns | Governance (TR-17) | Capital, beside it |
+  |---|---|---|---|---|
+  | Bank | Liquid assets at least 20% of deposits and short-term liabilities (s. 19, LR-04, as CBK's guidelines set it) | Each ten working days, with a maturity analysis each month (guidelines) | Its board's policies under CBK's guidelines | Core 8% of risk-weighted assets and of deposits, total 12%, a 2.5% buffer; core at least KES 10 billion by 2029 (Second Schedule, LR-04) |
+  | Microfinance bank | 20% of deposit, matured and short-term liabilities; a shortfall charged up to 1% a day (reg 23, LR-33) | Twice a month, as at the 15th and the last day (reg 24) | A liquidity risk management plan (reg 22) and an ALCO (reg 29) | Core 10% of risk-weighted assets and 8% of deposits, total 12%; at least KES 60 million, 20 million for a community one (Schedule, LR-07); returns monthly by the 10th (reg 20) |
+  | Deposit-taking Sacco | 15% of savings deposits and short-term liabilities (reg 13(2), LR-09) | Monthly by the 15th, deposits and borrowings averaged each Wednesday (reg 14) | An annual liquidity policy, a person responsible, a line of credit and a contingency plan (reg 13) | Core at least KES 10 million, 10% of total assets and 8% of deposits; institutional 8% of total assets (reg 9); returns monthly by the 15th (reg 11) |
+  | Credit-only lender | No ratio: liquidity risk within its own risk framework (LR-03) | As its rulebook asks | Its own risk framework | No ratio |
+
+  The 2013 prudential guidelines may have been revised since: to check
+  before a bank's ratios are built.
 - **Data:** positions, forecasts, funding and investments are
   Confidential; no personal data beyond the names on agreements, and a
   fund's investors only as its fund system holds them.
