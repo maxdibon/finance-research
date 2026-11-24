@@ -83,25 +83,31 @@ three before the first commit.
   and the GitHub project files have moved there, under platform/. The
   lender rules and the transaction model stay in code/ here until that
   repository publishes them at a pinned version.
-- **Where the build stands** (FS-1240, FS-1236, FS-1238; FS-1219 before
-  them), as at 24 November: the owner's own trial, before the team is
-  included. The cluster runs in working hours, started on his word; his
-  address changes often, and the traps say how to let the new one in.
+- **Where the build stands** (FS-1240, FS-1236, FS-1238, FS-1242; FS-1219
+  before them), as at 24 November: the owner's own trial, before the team
+  is included. The cluster runs in working hours, started on his word;
+  his address changes often (three times in two days), and the traps say
+  how to let the new one in; a VPN for the trial is proposed (FS-1242).
   Co-hosting is rehearsed (FS-1239): Roan Capital runs in its own
-  namespace, `roan-capital`, with its three databases and its own
-  Keycloak and operator, a network policy and a quota; the staff realm
-  carries the passkeys' levels and every account's default roles. Left,
-  his: a made-up account's sign-in again, and the temporary administrator
-  replaced (platform/mvp/institutions/roan-capital/services/show-first-admin.sh).
-  Fineract 1.15.0 runs in `roan-capital` at `core`, from our image
-  with one extension (the password encoder), its package public; its
-  password sign-in is on, because 1.15 needs a scheme of its own, and
-  refused at the edge, as he chose. Next for Fineract: the first
-  administrator from `super.admin`, its built-in one disabled, then its
-  screens. Odoo is designed for 20 (his choice), Enterprise in a private
-  image, OCA's auth_oidc ported by us: the Enterprise Ubuntu package and
-  a pull token are his.
-  Then Fineract, Odoo and the rails stand-in. Each is designed in
+  namespace, `roan-capital`, with its databases, its own Keycloak and
+  operator, a network policy and a quota.
+  Fineract 1.15.0 runs there at `core`, from our image with one
+  extension (the password encoder); its interface takes only the staff
+  realm's tokens, its password sign-in on because 1.15 needs a scheme of
+  its own and refused at the edge. Its screens, the Mifos web app, run
+  beside it at `core`. Fineract makes a Keycloak account a Super user on
+  first sign-in, for the first administrator only. **Next, his:** delete
+  the `staff` realm in the console so it is imported again with the
+  screens' client fineract-web; then set up `super.admin` and sign in to
+  Fineract's screens; then Claude switches automatic users off, and
+  `super.admin` disables `mifos` and `interopUser` (the password script,
+  make-first-admin.sh, cannot: Fineract's interface refuses passwords).
+  Odoo is designed for 20 with OCA's auth_oidc ported by us; its
+  Enterprise package is a private release asset in finance-code; a pull
+  token for the cluster is his. Then the rails stand-in. Each is designed
+  in docs/deployments/mvp-sandbox.md §3 first, and its measured use goes
+  in §10. Nothing from the trial is added to the technology register, and
+  the MVP day's rows are left as they are (his word, 17 November).
   docs/deployments/mvp-sandbox.md §3 first, and its measured use goes in
   §10. Nothing from the trial is added to the technology register, and
   the MVP day's rows are left as they are (his word, 17 November).
