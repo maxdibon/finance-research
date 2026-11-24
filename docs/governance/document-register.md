@@ -256,3 +256,4 @@ FS-1235).
 | DC-FS-LT-HST-002 | 1.0 | Jimmy, commercial lead | 2026-11-24 | `docs/outreach/liquid-hosting-brief.md`, `design/system/brief.js` | `06c0aef0288a` |
 | DC-FS-LT-HST-002 | 1.0 | Lillian, engineering lead | 2026-11-24 | `docs/outreach/liquid-hosting-brief.md`, `design/system/brief.js` | `06c0aef0288a` |
 | DC-FS-LT-HST-002 | 1.0 | Eric, team lead | 2026-11-24 | `docs/outreach/liquid-hosting-brief.md`, `design/system/brief.js` | `06c0aef0288a` |
+| DC-FS-LT-HST-002 | 1.0 | Allan, ops lead | 2026-11-24 | `docs/outreach/liquid-hosting-brief.md`, `design/system/brief.js` | `06c0aef0288a` |
