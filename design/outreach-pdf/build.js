@@ -75,7 +75,7 @@ function toHtml(md) {
   return { title, html };
 }
 
-const logo = `data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'design', 'brand', 'dibon_logo_white.png')).toString('base64')}`;
+const logo = `data:image/svg+xml;base64,${fs.readFileSync(path.join(ROOT, 'design', 'brand', 'dibon_logo_white.svg')).toString('base64')}`; // the vector logo, traced from the original (FS-1241)
 
 function page({ kicker, title, html }) {
   return `<!doctype html>

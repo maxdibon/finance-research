@@ -23,8 +23,8 @@
 // carries the commit it came from in the PDF's Title property.
 //
 // Output goes to build/portfolio/, which git ignores. The logo is the
-// 1000-pixel transparent original extracted from Dibon's own July proposal
-// (design/brand/extract-logo.js). Headless Chrome prints the pages to A4;
+// vector traced from the 1000-pixel original extracted from Dibon's own July
+// proposal (design/brand/extract-logo.js; FS-1241). Headless Chrome prints the pages to A4;
 // the same pages, scaled to the screen, become the web preview.
 
 'use strict';
@@ -107,7 +107,7 @@ const pagesHtml = fs.readFileSync(path.join(__dirname, 'pages.html'), 'utf8').re
 for (const [key, u] of listUse) {
   if (u.max !== u.length) throw new Error(`portfolio copy: "${key.split('|').join(' › ')}" has ${u.length} entries; the page has room for ${u.max}. Change the design first, then the copy`);
 }
-const logo = `data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'design', 'brand', 'dibon_logo_white.png')).toString('base64')}`;
+const logo = `data:image/svg+xml;base64,${fs.readFileSync(path.join(ROOT, 'design', 'brand', 'dibon_logo_white.svg')).toString('base64')}`; // the vector logo, traced from the original (FS-1241)
 // Counts are computed by pages-rest.js from the pages it builds, never typed.
 const all = pagesHtml
   .split('__N_PRODUCTS__').join(String(R.counts.products))

@@ -36,7 +36,7 @@ const linked = /<link rel="stylesheet" href="[^"]*dibon\.css">/;
 if (!linked.test(html)) throw new Error(`${src} does not link dibon.css`);
 html = html.replace(linked, style);
 
-const logo = `data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'design', 'brand', 'dibon_logo_white.png')).toString('base64')}`;
+const logo = `data:image/svg+xml;base64,${fs.readFileSync(path.join(ROOT, 'design', 'brand', 'dibon_logo_white.svg')).toString('base64')}`; // the vector logo, traced from the original (FS-1241)
 html = html.split('__LOGO__').join(logo);
 // The commit it was built from, in the PDF's Title (design-system §7, FS-1234).
 const STAMP = require(path.join(ROOT, 'tools', 'issue.js')).stamp(ROOT);

@@ -67,7 +67,7 @@ const rows = (items) => items.map((x) => { const [a, b] = pair(x); return `<div 
 const steps = O.get('How it works').map((x) => pair(x));
 if (steps.length !== 3) throw new Error(`proposal copy: How it works has ${steps.length} steps; the layout has room for 3`);
 
-const logo = `data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'design', 'brand', 'dibon_logo_white.png')).toString('base64')}`;
+const logo = `data:image/svg+xml;base64,${fs.readFileSync(path.join(ROOT, 'design', 'brand', 'dibon_logo_white.svg')).toString('base64')}`; // the vector logo, traced from the original (FS-1241)
 const ref = `${inline(D.get('Reference'))} · v${version}`;
 const footer = (n) => `<footer class="footer"><span class="brand"><img alt="Dibon" src="${logo}"><span class="wordmark">Dibon<br>Consulting</span></span><span class="draft">${ref}</span><span class="num">${n}</span></footer>`;
 
