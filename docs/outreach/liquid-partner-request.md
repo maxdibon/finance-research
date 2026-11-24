@@ -9,7 +9,7 @@ version: 0.2.0
 owner: Commercial lead
 classification: Internal
 review_ids: [FS-457, FS-464, FS-481, FS-821, FS-822, FS-1237]
-last_reviewed: 2026-11-23
+last_reviewed: 2026-11-24
 ---
 
 # Partner enquiry to Liquid
@@ -69,9 +69,10 @@ outline in the brief, until a mutual NDA is signed; our legal questions.
    Africa), and gives the remittance operator's files a home in Kenya
    (LQ-52).
 2. **Prices** by virtual machine size, disk class and storage, which replace
-   the floor's assumption (FS-1212): priced both ways, a deployment for one
-   larger institution and a shared one for three to five smaller ones, the
-   co-hosting FS-1212 proposes (the brief says so, without the numbers).
+   the floor's assumption (FS-1212): priced both ways, machines of its own
+   for one larger institution's instance, and machines shared beneath three
+   to five smaller ones' instances, the co-hosting FS-1239 decided (the
+   brief says so, without the numbers).
 3. **The audit clause** for CBK and SASRA (brief, item 6), and its
    certifications.
 4. **A second site and write-once storage** (items 2 and S1 to S10).

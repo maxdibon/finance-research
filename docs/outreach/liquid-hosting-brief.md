@@ -7,7 +7,7 @@ released: unreleased
 owner: Commercial lead
 classification: Internal
 review_ids: [FS-1237, FS-457, FS-464, FS-481, FS-821, FS-822]
-last_reviewed: 2026-11-23
+last_reviewed: 2026-11-24
 ---
 
 # Hosting brief for Liquid
@@ -46,23 +46,24 @@ Bank of Kenya and by SASRA, and they need their data held in Kenya.
 
 ## 2 · What we would run on Liquid's Azure Stack
 
-- **A deployment of its own for each larger institution,** and a shared
-  one for smaller institutions of one kind, a few to each, to keep their
-  cost down. Each institution keeps its own space, databases, keys and
-  backups in either case, and none sees another's data. It is the same
-  build we run on an institution's own premises.
+- **One isolated instance for each institution,** as our overview says:
+  its own databases, keys, sign-in and backups, and no institution's data
+  reachable from another's. A larger institution's instance runs on
+  machines of its own; smaller institutions of one kind share the machines
+  beneath their instances, a few to each, to keep their cost down. It is
+  the same build we run on an institution's own premises.
 - **Virtual machines and Blob storage only.** We run Kubernetes,
   PostgreSQL, our key store and our monitoring ourselves, so that every
   service, and the data it records about itself, stays in Kenya.
 - **Records kept for years:** records of money are kept seven years, some
-  loans twelve, so storage is most of a deployment's long-run cost. We
+  loans twelve, so storage is most of an instance's long-run cost. We
   keep backups in two places, one of them write-once.
 - **Two sites in Kenya** for each institution that needs warm standby.
-- **Size:** each deployment is small: a few virtual machines and their
-  disks, and object storage that grows with its institutions' records. We
-  will size the first ones with you against our first production
-  deployments; until then, we would like your prices by virtual machine
-  size, by disk class and per terabyte of storage a month.
+- **Size:** each set of machines is small: a few virtual machines and
+  their disks, and object storage that grows with its institutions'
+  records. We will size the first ones with you against our first
+  production instances; until then, we would like your prices by virtual
+  machine size, by disk class and per terabyte of storage a month.
 - **Who is coming:** a lender going live this month, its licence in
   progress, and further lenders, Saccos, a bank channel for small
   businesses and a remittance operator in conversation.
@@ -73,7 +74,7 @@ Bank of Kenya and by SASRA, and they need their data held in Kenya.
 |---|---|---|
 | 1 | The services on your Nairobi Azure Stack today: virtual machine sizes, Blob storage, Key Vault; its release and how often it is updated; who operates it, and from where | We plan on compute and Blob storage only |
 | 2 | A second Kenyan site, and write-once (immutable) storage | Backups in two places, one that no one can change |
-| 3 | Protection from denial-of-service attacks; firewalls; private networking | Each institution's deployment reachable only as it should be |
+| 3 | Protection from denial-of-service attacks; firewalls; private networking | Each institution's instance reachable only as it should be |
 | 4 | Availability commitments and support response times | Our own commitments to institutions sit on yours |
 | 5 | That every copy of customer data stays in Kenya, and who your own subcontractors are | Our customers' regulators and the Data Protection Act |
 | 6 | That the Central Bank of Kenya and SASRA may audit and inspect Liquid as our subcontractor, and that you will sign that clause | Regulated institutions' outsourcing rules flow down to us, and to you |
@@ -97,7 +98,7 @@ Bank of Kenya and by SASRA, and they need their data held in Kenya.
 | S5 | Prices: Blob storage per gigabyte a month; disks by class; transactions; traffic between Kenyan sites | Whether we keep older records in Blob storage or in our own object storage on your disks |
 | S6 | How many copies local redundancy keeps, across how many failure domains; replication to a second Kenyan site | The second site |
 | S7 | An offline or tape service for a last copy | One copy out of reach of any attack |
-| S8 | How storage endpoints are kept off the internet | Storage reachable only from an institution's own deployment |
+| S8 | How storage endpoints are kept off the internet | Storage reachable only from an institution's own instance |
 | S9 | Encryption at rest, and whether we may hold the keys | Data encrypted under keys we control |
 | S10 | Dense disk capacity for our own object storage: about 6 TB a site for each large institution, more for the largest | Room to grow |
 
@@ -128,7 +129,7 @@ would like to know:
 - A mutual non-disclosure agreement before we share our architecture in
   detail.
 
-> We would like to have our first institution's deployment in Kenya on
+> We would like to have our first institution's instance in Kenya on
 > Liquid as early as you can confirm sections 2 and 3: tell us what you
 > need from us to start.
 
