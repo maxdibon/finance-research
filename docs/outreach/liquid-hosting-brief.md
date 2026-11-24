@@ -86,6 +86,8 @@ Bank of Kenya and by SASRA, and they need their data held in Kenya.
 | 12 | GPU capacity in Kenya | Models we would run ourselves, in Kenya |
 | 13 | Whether use of your Azure Stack counts towards Microsoft's partner programme | Our standing as a Microsoft partner |
 | 14 | Sophos scanning of the files our customers upload, priced for each institution | A commercial scanner for the institutions that want one |
+| 15 | Virtual desktops hosted in Kenya, on your Azure Stack or another service of yours, for our staff and consultants who work with customers' data; and their price | Customers' data worked on in Kenya, never on the laptop in front of us |
+| 16 | A zero-trust access gateway with its point of presence in Kenya, that checks the device and the person before any work is reached: a service of yours, or your machines for our own | Our team's and institutions' connections only through a known and managed device |
 
 ### Storage, in detail
 
@@ -120,6 +122,8 @@ would like to know:
 5. What you provide for a regulated institution's outsourcing notice to
    its regulator: where its data is held, and the regulator's rights of
    audit.
+6. Intune and Defender for Dibon's own devices too, priced per device:
+   every device we issue to our team is managed.
 
 ## 5 · How we would like to work together
 

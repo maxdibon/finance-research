@@ -54,7 +54,7 @@ by the brief that goes before it.
 | What | Number | Ready when |
 |---|---|---|
 | Our overview, a named copy for Liquid | DC-FS-PF-OVR-002 v1.3 | Reviewed (the owner, 23 November); built from main on 24 November and kept |
-| The hosting brief | DC-FS-LT-HST-002 v1.0 | Issued 24 November, read by Jimmy, Lillian and the owner; built for Liquid from main once pushed |
+| The hosting brief | DC-FS-LT-HST-002 v1.1 | v1.0, issued and read by Allan, Jimmy, Lillian and the owner, was never sent: v1.1 adds a virtual desktop in Kenya, a zero-trust gateway and Intune for our own devices (FS-1242); a draft until the commercial lead re-reads it |
 
 **What we do not share:** any customer's name or data (a licensed lender, a
 remittance operator, never by name); our pricing assumptions, the floor's
