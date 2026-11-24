@@ -10,8 +10,8 @@ classification: Internal
 audience: [bank, sacco, mfi, psp, imt, fintech]
 depends_on: [access, recon-observability]
 consumed_by: []
-review_ids: [FS-459, FS-460, FS-461, FS-462, FS-463, FS-464, FS-466, FS-468, FS-470, FS-471, FS-503, FS-588, FS-633, FS-636, FS-638, FS-639, FS-640, FS-645, FS-651, FS-655, FS-656, FS-661, FS-698, FS-699, FS-701, FS-711, FS-712, FS-775, FS-777, FS-793, FS-896, FS-1089, FS-1093, FS-1100, FS-1099, FS-1239]
-last_reviewed: 2026-11-23
+review_ids: [FS-459, FS-460, FS-461, FS-462, FS-463, FS-464, FS-466, FS-468, FS-470, FS-471, FS-503, FS-588, FS-633, FS-636, FS-638, FS-639, FS-640, FS-645, FS-651, FS-655, FS-656, FS-661, FS-698, FS-699, FS-701, FS-711, FS-712, FS-775, FS-777, FS-793, FS-896, FS-1089, FS-1093, FS-1100, FS-1099, FS-1239, FS-1242]
+last_reviewed: 2026-11-24
 ---
 
 # Platform Security
@@ -83,6 +83,9 @@ not go live on less.
 | SE-25 | A ransomware drill twice a year: a restore into a clean environment against the clock, with backup keys taken from escrow | Planned | FS-468, FS-470 | 1 |
 | SE-26 | Privileged access for Dibon's engineers: hardware security keys, each with a registered backup; break-glass accounts sealed and split between two people like the backup keys (SE-21), every use alerted and reviewed. One identity per engineer in a central Dibon Keycloak, brokered into each instance and never copied; no standing access to an institution's data; access just in time, against a ticket, scoped and expiring, approved by the institution where it runs its own operations; an access register of every grant, compared with the institution's own records each month. No database superuser and no human login to a database that holds money: break-glass only, two people, recorded and alerted; a data fix only as an approved posting (FS-789, FS-793) | Planned | Owner, 2026-10-06 (FS-503); FS-645: docs/architecture/README.md §9 | 1 |
 | SE-27 | Restricted fields encrypted one by one: government ID numbers and other Restricted values encrypted by the service with OpenBao's transit engine before they reach a database, and found by a keyed hash, so a database query, a backup or a replica shows none of them in clear | Planned | FS-636. SE-08's encryption at rest protects a stolen disk, not a query by someone with database access. Owner, 2026-10-08: in R1 (FS-638) | 1 |
+| SE-28 | Access through a gateway that knows the person and the device: each application opened to a person only, never a network, after Keycloak signs them in and device management confirms their device's state; self-hosted in Kenya, the consoles, the bastion and Kubernetes's own interface never on the internet; its decisions logged (SE-18). The preferred way in, never the only one: a second gateway and a break-glass route with hardware keys, tried at each continuity drill (FS-1242) | Planned | FS-1242 | 1 |
+| SE-29 | A virtual desktop in Kenya: the desktop runs on servers in the institution's or Dibon's site in Kenya, the device only showing it, so customer data never reaches the device; for consultants, tool-heavy work, call centres and shared desks; its product left to the hosting brief (FS-1242) | Planned | FS-1242 | 2 |
+| SE-30 | Access by what the device proves and what the work reaches, not by who owns the device: four levels, from any device to privileged; every company-issued device managed, an institution free to manage its own (endpoints §3, FS-1242) | Planned | FS-1242 | 1 |
 
 **Recovery objectives** (agreed 2026-10-05, FS-466; approval pack item 9).
 Services are tiered by what they hold, not by product. These objectives
@@ -284,6 +287,28 @@ public Azure outside Kenya (FS-461). Managed detection telemetry is the one
 flow that may leave; it is named in §7.
 
 ## 10 · What it does not do
+
+**Who does what** (FS-1242). What Dibon runs, what each institution owns,
+and what Dibon may supply when an institution asks:
+
+| Area | Dibon | The institution | Dibon may supply |
+|---|---|---|---|
+| The platform: its instance, data, backups, monitoring | Runs it | Approves access to its data | — |
+| Access to the platform | The gateway, Keycloak, the bastion (SE-26, SE-28) | Its staff's roles and conduct | — |
+| Devices | Its own, all managed (endpoints §3) | Its own, or ours if it chooses | Managed devices; the virtual desktop (SE-29) |
+| Premises, networks, branches | Its own offices | Its offices and branches | Advice; an office's network kit |
+| Its banks, M-Pesa and other systems | The links to them | The accounts and their portals, its fallback when we stop (architecture §3) | — |
+| Policies its regulator receives | The templates (the ICT policy, DC-FS-TM-ICT-003) | Adopts and owns them | Drafting with it |
+
+**What we recommend an institution do, beyond our scope:** its branches'
+physical security and cash handling; its branch networks; security
+training and phishing exercises for its staff; background checks for
+sensitive roles; its email protected (SPF, DKIM, DMARC) and its Microsoft
+365 hardened; an incident-response retainer and cyber insurance; a Data
+Protection Officer and its registration with the Data Commissioner;
+continuity plans for its premises. They go into the ICT policy template
+as it is next revised.
+
 
 - Certify. ISO 27001 certification is by an accredited body (LC-04).
 - Audit a customer. That is assurance, for non-customers only

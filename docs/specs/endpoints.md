@@ -12,8 +12,8 @@ depends_on: [access-keycloak, observability-grafana]
 used_by: []
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-458, FS-459, FS-464, FS-708, FS-709, FS-710, FS-711, FS-712, FS-769, FS-777, FS-896, FS-1054, FS-1100, FS-1099, FS-1101, FS-1102, FS-1178]
-last_reviewed: 2026-11-11
+review_ids: [FS-458, FS-459, FS-464, FS-708, FS-709, FS-710, FS-711, FS-712, FS-769, FS-777, FS-896, FS-1054, FS-1100, FS-1099, FS-1101, FS-1102, FS-1178, FS-1242]
+last_reviewed: 2026-11-24
 ---
 
 # Endpoints — devices, their protection, and a lost device
@@ -37,6 +37,9 @@ lost.
 | SE-18 | Security events collected and kept | Yes |
 | AC-16 | Two authenticators for staff and approvers | Yes |
 | OC-19 | Field devices bound, wiped remotely | No: R4, with the field app |
+| SE-28 | Access through a gateway that knows the person and the device | No: in v1 (phase 1), after R1; the cap raised for it (FS-1242) |
+| SE-29 | A virtual desktop in Kenya | No: designed, its product open (FS-1242) |
+| SE-30 | Access by what the device proves and what the work reaches | No: the owner's policy now; enforced with the gateway in v1 (phase 1), after R1 (FS-1242) |
 
 **Out of R1:** field officers' phones (R4); our own security offering on
 Wazuh, until a client asks for it (FS-712).
@@ -101,6 +104,12 @@ says so (FS-710):
   (JN-13).
 - **Real data never in testing or training:** test and training use the
   identity simulator and generated data (ID-20).
+- **A third exception, bounded** (FS-1242): a presentation for a meeting
+  may be kept on a managed device for when the connection fails. Dibon's
+  own decks hold no customer data and are kept as any file is. One
+  holding an institution's data, its portfolio's figures say, only in
+  the device's encrypted work folder, removed after the meeting or
+  within seven days, and never on an own device (level 1, §3).
 
 A lost device is then a device to cut off, not data to recover.
 
@@ -116,6 +125,66 @@ A lost device is then a device to cut off, not data to recover.
 | Field officers' phones | The institution, enrolled by us | Android Enterprise; bound to the officer; wiped remotely (OC-19) | Device management |
 | Personal laptops (FS-1101) | A temporary person's own | Only for a short stay with limited access: in the browser only, under the temporary-access rules (access-keycloak §6), its basics (a supported system with updates, disk encryption, antivirus) confirmed by the sponsor; a longer stay, or customer data day to day, gets one of our laptops, or a managed browser profile (Chrome, Edge or Firefox under our management) that blocks downloads, copying and screenshots of work pages. Staff never work on a personal laptop | The sponsor; the platform's own controls |
 | The institution's other staff devices | The institution | Its own policy, with our minimum for any device that reaches the platform: a supported system, updated, encrypted, locked, protected | The institution |
+
+**Access by level** (SE-30, FS-1242). What a session may reach is set by
+what its device can prove and what the work needs, not by who owns the
+device:
+
+| Level | The device | What it may reach |
+|---|---|---|
+| 0 · Any device | Unknown | Public pages, one's own account page, training |
+| 1 · Own device, registered | A person's own laptop or phone, recorded and checked at each sign-in: a supported system, updated, encrypted, locked, protected; not enrolled | Day-to-day web work through the gateway (SE-28): no download, print or copy of customer data, short sessions, a fresh sign-in for sensitive screens; or the virtual desktop (SE-29) |
+| 2 · Managed device | Enrolled and compliant | Approvals and money (S36's registered phone), administration, a bulk export to the institution's channel |
+| 3 · Privileged | Managed, with a hardware key | Production, through the bastion only, just in time (SE-26) |
+
+**Every company-issued device is managed** (the owner, 24 November 2026):
+Dibon's, and those Dibon supplies to an institution. An institution may
+turn this off and manage its own; its devices then count by what they
+can prove: level 2 where its device management tells us a device is
+compliant, level 1 where it does not. Dibon's staff, and the
+institutions that choose it, reach the platform through Dibon's own
+access: a managed device and the gateway.
+
+**Own devices, for consultants and home working:** level 1, or the
+virtual desktop for work that needs more than a browser. Each consultant
+has an account of their own, sponsored, with an end date (S35), opened
+to named applications only. Checking an own device and wiping its work
+space need the person told and agreeing: LQ-65.
+
+**Devices by role:**
+
+| Who | Device | Why |
+|---|---|---|
+| Staff, home and office | One managed laptop; at the office a docked screen or a thin client opens the same virtual desktop, so it is carried only to travel or visit | Work follows the person, not the device |
+| On a visit to a customer or partner | A light managed laptop or tablet with a keyboard, on its own mobile data; notes in the company's notes, synced; decks kept offline as §2 allows; casting or a cable to present | Not dependent on the host's network |
+| Field officers | The institution's managed rugged phone with the field app (OC-17, OC-19) | Out all day, often offline |
+| Staff in the field now and then | Their phone, with the laptop or tablet above | Mostly connected |
+| Tellers and branch staff | Shared desk devices, a quick change of user, nothing kept | Many people, one device |
+| A call centre | Thin clients on the virtual desktop | Cheap, uniform, nothing local |
+| Approvers and board members | Their registered phone (S36) | Approve from anywhere |
+| Engineers | A managed laptop and a hardware key | Production through the bastion only |
+| Auditors and the regulator | Read-only, for a set time; the virtual desktop where they need tools | Inspection without copies |
+| Partners and agents | Their own, level 0 or 1, the partner portal | Not ours to manage |
+
+**Any browser:** our applications are tested on the latest two versions
+of Chrome, Edge, Firefox and Safari. A control that matters is kept on
+the server, in the gateway or the application (no download, watermarks,
+session limits), so it holds in every browser; where a control needs the
+browser itself, the work goes through the virtual desktop instead (the
+owner's preference, 24 November 2026).
+
+**Homes and offices.** A home network is treated as untrusted: the
+managed device and the gateway carry the security, so the network does
+not have to. What we ask of a home: the router's own password changed
+and its updates on, WPA3, a separate network for family and smart
+devices, the work device not shared, a privacy screen; a travel router
+or mobile data for those who work with sensitive material. What our
+offices have, and what we recommend an institution's: staff, guests and
+cameras on separate networks, company devices joined by certificate, a
+managed firewall with filtered DNS and nothing open inward; doors
+controlled, the network room locked, entrances and that room on camera,
+visitors signed in, clean desks, a shredder, printing released at the
+printer; two internet providers and a UPS (platform-security §10).
 
 ## 4 · Two tiers
 
@@ -164,6 +233,14 @@ institution's staff phones.
 A damaged laptop follows steps 4 and 5. A leaver's devices go through
 JN-20.
 
+**Work goes on** (FS-1242): since the work lives in the virtual desktop
+and the company's store, a replacement only needs the person to sign in.
+A few spare devices are kept enrolled, to hand out the same day; a new
+one sets itself up at its first sign-in. A phone holding an
+authenticator or a passkey is replaced as SE-26 replaces a hardware key:
+the registered backup used, or a recovery checked by the service desk in
+person or on video.
+
 ## 6 · Data
 
 | What | Class | Kept | Personal data |
@@ -206,6 +283,10 @@ PR-13).
 | E4 | Own tier: a Wazuh rule fires on a test attack | On-call paged at severity 1 |
 | E5 | A replacement laptop restores a person's work | From GitHub and the private folders' backup, within a day |
 | E6 | The monitoring notice is shown to staff | In the staff handbook, acknowledged |
+| E7 | An own laptop, registered, opens an approval behind the gateway | Refused: approvals need a managed device (level 2) |
+| E8 | An own laptop tries to download a customer list through the gateway | Refused, in every browser on the supported list |
+| E9 | A deck holding an institution's data, kept offline, seven days on | Removed from the device |
+| E10 | The gateway is down | The break-glass route lets the on-call engineer in with a hardware key; the institution's money still moves without us |
 
 ## 10 · Open questions
 
@@ -221,6 +302,16 @@ PR-13).
 5. How the bastion learns that a device is enrolled and compliant: a
    device certificate issued by device management, checked at the
    bastion, is the design to test (E2).
+6. **The gateway's product** (SE-28): self-hostable in Kenya, signing in
+   with Keycloak and reading device compliance; Pomerium, OpenZiti and
+   Teleport are the ones to try. "Where it sits" gains its box once one
+   is chosen.
+7. **The virtual desktop's product** (SE-29): Azure Virtual Desktop on
+   Liquid's Azure Stack, its desktops in Kenya and its control plane
+   abroad; or Kasm or Apache Guacamole, all of it in Kenya; Windows 365
+   only where its nearest region, South Africa, is acceptable. For the
+   hosting brief with Liquid.
+8. **For counsel:** LQ-65, checking and wiping an own device.
 
 ## Regulations cited
 

@@ -7,8 +7,8 @@ law: LR-03
 released: 2026.10.16
 owner: Solution architect
 classification: Internal
-review_ids: [FS-025, FS-026, FS-027, FS-031, FS-032, FS-034, FS-036, FS-037, FS-038, FS-043, FS-056, FS-061, FS-062, FS-063, FS-403, FS-410, FS-428, FS-431, FS-444, FS-446, FS-448, FS-449, FS-453, FS-464, FS-490, FS-491, FS-500, FS-525, FS-527, FS-532, FS-584, FS-588, FS-590, FS-612, FS-630, FS-634, FS-635, FS-636, FS-644, FS-645, FS-646, FS-649, FS-661, FS-662, FS-699, FS-700, FS-703, FS-712, FS-793, FS-970, FS-984, FS-985, FS-1032, FS-1033, FS-1034, FS-1035, FS-1036, FS-1037, FS-1050, FS-1051, FS-1053, FS-1056, FS-1068, FS-1070, FS-1072, FS-1077, FS-1078, FS-1182, FS-1184, FS-1187, FS-1239]
-last_reviewed: 2026-11-23
+review_ids: [FS-025, FS-026, FS-027, FS-031, FS-032, FS-034, FS-036, FS-037, FS-038, FS-043, FS-056, FS-061, FS-062, FS-063, FS-403, FS-410, FS-428, FS-431, FS-444, FS-446, FS-448, FS-449, FS-453, FS-464, FS-490, FS-491, FS-500, FS-525, FS-527, FS-532, FS-584, FS-588, FS-590, FS-612, FS-630, FS-634, FS-635, FS-636, FS-644, FS-645, FS-646, FS-649, FS-661, FS-662, FS-699, FS-700, FS-703, FS-712, FS-793, FS-970, FS-984, FS-985, FS-1032, FS-1033, FS-1034, FS-1035, FS-1036, FS-1037, FS-1050, FS-1051, FS-1053, FS-1056, FS-1068, FS-1070, FS-1072, FS-1077, FS-1078, FS-1182, FS-1184, FS-1187, FS-1239, FS-1242]
+last_reviewed: 2026-11-24
 ---
 
 # Platform architecture — who holds what
@@ -330,6 +330,13 @@ meanwhile is paid twice; and every manual act during an outage comes
 back in, approved afterwards by the institution's approvers
 (`manual.act`, approval-engine). Each institution's fallback runbook is
 agreed at onboarding (OB-COM-23); Dibon never operates it (FS-588).
+
+**Access too** (FS-1242): the gateway and Dibon's managed devices are
+the preferred way into an instance, never the only one. A second
+gateway and a break-glass route with hardware keys keep it open when
+the gateway is not (platform-security SE-28), an institution may manage
+its own devices (endpoints §3), and no money waits on our access path:
+the institution's own portals above are always its own.
 
 ---
 
