@@ -83,21 +83,19 @@ three before the first commit.
   and the GitHub project files have moved there, under platform/. The
   lender rules and the transaction model stay in code/ here until that
   repository publishes them at a pinned version.
-- **Where the build stands** (FS-1219; FS-1213, FS-1217 and FS-1218 are
-  closed), as at 23 November: the owner's own trial, before the team is
-  included. The sandbox is applied; the cluster runs in working hours,
-  started on his word; Flux follows finance-code's `main`; the databases
-  are healthy. Keycloak runs, reached by HTTPS at a free name with the
-  ingress's own certificate, and the staff realm is imported; he proved
-  two-factor sign-in as a made-up account on 23 November. Left, his: the
-  named administrator in place of the temporary one; every account has
-  its default roles since the realm was imported again
-  (platform/mvp/services/show-first-admin.sh in finance-code). The
-  passkey branch, claude/emokaya/FS-1233-passkeys, is uploaded, not
-  merged: it comes with Fineract's clients (FS-1236), in one more
-  import of the realm. Fineract: 1.15.0 built by us, sign-in through
-  Keycloak from the start (his choices, 23 November). If the
-  trial times out from outside, his address has changed (the traps).
+- **Where the build stands** (FS-1240, FS-1236, FS-1238; FS-1219 before
+  them), as at 24 November: the owner's own trial, before the team is
+  included. The cluster runs in working hours, started on his word; his
+  address changes often, and the traps say how to let the new one in.
+  Co-hosting is rehearsed (FS-1239): Roan Capital runs in its own
+  namespace, `roan-capital`, with its three databases and its own
+  Keycloak and operator, a network policy and a quota; the staff realm
+  carries the passkeys' levels and every account's default roles. Left,
+  his: a made-up account's sign-in again, and the temporary administrator
+  replaced (platform/mvp/institutions/roan-capital/services/show-first-admin.sh).
+  Fineract 1.15.0 is built by finance-code's workflow and pinned by
+  digest; its package is his to make public. Odoo is designed, Enterprise
+  in a private image: Enterprise's source and a pull token are his.
   Then Fineract, Odoo and the rails stand-in. Each is designed in
   docs/deployments/mvp-sandbox.md §3 first, and its measured use goes in
   §10. Nothing from the trial is added to the technology register, and
