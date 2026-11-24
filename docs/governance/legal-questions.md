@@ -7,8 +7,8 @@ law: LR-03
 released: 2026.10.16
 owner: Compliance and risk officer
 classification: Internal
-review_ids: [FS-400, FS-624, FS-673, FS-740, FS-742, FS-744, FS-762, FS-807, FS-814, FS-830, FS-899, FS-989, FS-1004, FS-1010, FS-1023, FS-1029, FS-1035, FS-1033, FS-1042, FS-1052, FS-1058, FS-1061, FS-1066, FS-1077, FS-1078, FS-1081, FS-1095, FS-1098, FS-1134, FS-1140, FS-1178, FS-1183, FS-1185, FS-1192, FS-1200, FS-1202, FS-1212, FS-1221, FS-1222, FS-1224, FS-1227, FS-1228, FS-1230, FS-1233, FS-1235, FS-1237, FS-1239]
-last_reviewed: 2026-11-23
+review_ids: [FS-400, FS-624, FS-673, FS-740, FS-742, FS-744, FS-762, FS-807, FS-814, FS-830, FS-899, FS-989, FS-1004, FS-1010, FS-1023, FS-1029, FS-1035, FS-1033, FS-1042, FS-1052, FS-1058, FS-1061, FS-1066, FS-1077, FS-1078, FS-1081, FS-1095, FS-1098, FS-1134, FS-1140, FS-1178, FS-1183, FS-1185, FS-1192, FS-1200, FS-1202, FS-1212, FS-1221, FS-1222, FS-1224, FS-1227, FS-1228, FS-1230, FS-1233, FS-1235, FS-1237, FS-1239, FS-1242]
+last_reviewed: 2026-11-24
 ---
 
 # Legal questions
@@ -105,6 +105,7 @@ lost.
 | LQ-62 | When a lender sells its loans through a partner (a distributor, a dealer, an agent), or alongside a partner's service (an insurer's cover, a registry's filing): must it disclose to the borrower a commission it pays the partner, or receives from it, and where, in the key information document and the agreement? And when the lender or the partner adds a markup to a third party's cost charged to the borrower, is that cost still "passed on at cost" and outside the APR (reg 59(2)(f)), or is the markup a charge inside the total cost of credit? | FS-1233 | Institutions | LR-03 regs 47, 48 and 59; the Consumer Protection Act; the Insurance Act for an insurer's commission | Open | Nothing designed: the product's partner term does not yet carry who pays whom; our reading is that a markup is inside the APR | FS-1233, LQ-03, LQ-54 |
 | LQ-63 | If an institution we serve takes Microsoft 365 (mail, Teams, files, and Intune for its devices) through Liquid as Microsoft's cloud partner, with Dibon setting it up and supporting it, its staff's mail and files are held in Microsoft's data centres outside Kenya, today in South Africa. Is that a transfer out of Kenya that needs the Data Protection Act's safeguards shown first; must a bank, microfinance bank, Sacco or lender tell or ask its regulator (CBK, SASRA) before outsourcing it; is Dibon a processor, or Liquid, or both; and does the answer change once Microsoft's planned region in Kenya opens? | FS-1237 | Institutions, with Dibon and Liquid as processors | Data Protection Act, transfers out of Kenya (LR-17); Data Protection (General) Regulations (LR-18); reg 31 (LR-03); Banking Act (LR-04); Sacco Societies Act (LR-08) | Open | Not offered until answered; each institution's own choice recorded with its regulator's position | FS-1237, LQ-30, LQ-46 |
 | LQ-64 | Smaller institutions of one kind share a Kubernetes cluster that Dibon runs, each in its own isolated instance with its own databases, keys and backups. When one of them is inspected or audited by its regulator (CBK for a lender, SASRA for a Sacco), do the regulator's rights of audit and inspection over Dibon and its host reach the shared cluster, and so the systems serving the other institutions on it; must each institution's contract and outsourcing notice say that its cluster is shared, and with whom by kind; and does an incident on the shared machines oblige each institution to notify its regulator and the Data Commissioner? | FS-1239 | Institutions, with Dibon as processor | reg 31 (LR-03); Sacco Societies (Non-Deposit-Taking Business) Regulations (LR-10); Data Protection Act (LR-17) | Open | Each institution's contract says its cluster is shared and how each is isolated; a deposit-taker is never co-hosted | FS-1239, FS-1212, FS-491, LQ-46 |
+| LQ-65 | When Dibon, or an institution we serve, lets staff or consultants work on their own laptop or phone: may it check that device's state (its system, updates, encryption, screen lock) at each sign-in, keep that state on record, and wipe the work space on it when the device is lost or the person leaves, and what must the person be told and agree to, under the Data Protection Act and the Employment Act; and may a consultant's own device be refused unless they agree? | FS-1242 | Dibon, Institutions | The Data Protection Act; the Employment Act | Open | Nothing designed: own devices are allowed today only for a temporary person's short stay, browser only (endpoints §3, FS-1101); the levels of access by device are proposed, not built | FS-1242, FS-1101, LQ-63 |
 
 ## For counsel, by sitting
 
@@ -224,6 +225,7 @@ Settles whether Dibon or its institutions need payment-service or card approvals
 - LQ-42: blocks a product design
 - LQ-45: blocks Flex Money's engagement
 - LQ-51: blocks nothing yet
+- LQ-65: blocks nothing yet
 
 ## Regulations cited
 
