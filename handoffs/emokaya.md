@@ -93,9 +93,14 @@ three before the first commit.
   carries the passkeys' levels and every account's default roles. Left,
   his: a made-up account's sign-in again, and the temporary administrator
   replaced (platform/mvp/institutions/roan-capital/services/show-first-admin.sh).
-  Fineract 1.15.0 is built by finance-code's workflow and pinned by
-  digest; its package is his to make public. Odoo is designed, Enterprise
-  in a private image: Enterprise's source and a pull token are his.
+  Fineract 1.15.0 runs in `roan-capital` at `core`, from our image
+  with one extension (the password encoder), its package public; its
+  password sign-in is on, because 1.15 needs a scheme of its own, and
+  refused at the edge, as he chose. Next for Fineract: the first
+  administrator from `super.admin`, its built-in one disabled, then its
+  screens. Odoo is designed for 20 (his choice), Enterprise in a private
+  image, OCA's auth_oidc ported by us: the Enterprise Ubuntu package and
+  a pull token are his.
   Then Fineract, Odoo and the rails stand-in. Each is designed in
   docs/deployments/mvp-sandbox.md §3 first, and its measured use goes in
   §10. Nothing from the trial is added to the technology register, and

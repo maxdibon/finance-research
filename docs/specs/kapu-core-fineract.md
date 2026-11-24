@@ -12,8 +12,8 @@ depends_on: [access-keycloak, event-bus-kafka, transactions]
 used_by: [approval-engine, lender-rules, end-of-day-runner, recon, lending-service, deposits-service, product-versions]
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-136, FS-139, FS-185, FS-625, FS-626, FS-630, FS-634, FS-642, FS-667, FS-674, FS-792, FS-793, FS-802, FS-965, FS-983, FS-1050, FS-1053, FS-1054, FS-1056, FS-1058, FS-1069, FS-1154, FS-1188]
-last_reviewed: 2026-11-11
+review_ids: [FS-136, FS-139, FS-185, FS-625, FS-626, FS-630, FS-634, FS-642, FS-667, FS-674, FS-792, FS-793, FS-802, FS-965, FS-983, FS-1050, FS-1053, FS-1054, FS-1056, FS-1058, FS-1069, FS-1154, FS-1188, FS-1236]
+last_reviewed: 2026-11-24
 ---
 
 # Kapu Core on Apache Fineract — component specification
@@ -96,8 +96,16 @@ FS-185. Groups (KC-01, later).
 - **Hosting:** one Fineract per institution on Liquid's Azure Stack in
   Kenya (KC-12), with PostgreSQL (architecture §6). Tenant time zone
   Africa/Nairobi (§7).
-- **Sign-in:** Fineract's OAuth support, against Keycloak (access AC-02);
-  basic authentication off.
+- **Sign-in:** Keycloak's tokens, through Fineract's "OIDC federation"
+  (access AC-02). Fineract 1.15 and 1.16 will not start without one of
+  their own two schemes, password ("basic") or their own OAuth server,
+  so basic is on, and refused at the edge: the institution's ingress
+  passes no request carrying a password, and inside only the
+  institution's own namespace reaches Fineract (FS-1236, proved on the
+  trial). Two more things 1.15 needs, each the smallest that works: our
+  extension supplying the password encoder it otherwise makes only with
+  its own OAuth server, and Spring's setting allowing the loop inside its
+  OIDC federation (the trial's settings, FS-1236).
 
 ## 3 · Features used and not used
 
@@ -235,7 +243,10 @@ itself is in the end-of-day-runner spec.
 - **One writer.** The lending service's account; its credentials in OpenBao,
   rotated; every command it sends carries the approval request it acts on.
 - **Staff sign in through Keycloak** (AC-02), never with Fineract's own
-  passwords.
+  passwords: no password reaches Fineract from outside (§2), each user
+  made from a Keycloak account holds a random password no one knows, and
+  Fineract's built-in administrator is disabled once the first Keycloak
+  administrator exists.
 - **The database is Fineract's alone.** Nothing else reads or writes its
   tables; reports and insights read events and the API.
 - **No superuser, no human login** (FS-789, FS-793): CloudNativePG's
