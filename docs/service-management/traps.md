@@ -6,8 +6,8 @@ status: living
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-1053, FS-1118, FS-1122, FS-1151, FS-1213, FS-1217, FS-1224, FS-1219]
-last_reviewed: 2026-11-24
+review_ids: [FS-1053, FS-1118, FS-1122, FS-1151, FS-1213, FS-1217, FS-1224, FS-1219, FS-1236]
+last_reviewed: 2026-11-25
 ---
 
 # Traps
@@ -201,3 +201,13 @@ two: the trap, then what to do.
   their own account, are not added. List `default-roles-<realm>` on every
   account in the file; for a realm already imported, assign it by hand
   under the account's Role mapping (FS-1219). To bring a changed realm file in, the owner removes the realm in Keycloak; then, once Flux has applied the file, delete the import's job (`kubectl delete job staff -n roan-capital`, the institution's namespace): the operator runs it again from the file.
+- **Fineract 1.15 does not sign staff in through Keycloak alone, as
+  shipped:** with its OIDC federation on it will not start without a
+  password encoder and without one of its own schemes; with one on, that
+  scheme takes every request and Keycloak's tokens are ignored (a
+  browser's own password box, then "session expired"); its /userdetails
+  is missing; and its OIDC chain never matches Jersey's paths (the
+  screens spin at /callback). Our extension fills all four (finance-code
+  services/fineract-extensions); 1.16.1 is no different. Spring Security's
+  start-up log says which chains exist ("Will secure"), and Keycloak's
+  stored events say how far a sign-in got (FS-1236).

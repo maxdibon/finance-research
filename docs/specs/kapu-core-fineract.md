@@ -96,16 +96,22 @@ FS-185. Groups (KC-01, later).
 - **Hosting:** one Fineract per institution on Liquid's OpenStack cloud in
   Kenya (KC-12), with PostgreSQL (architecture §6). Tenant time zone
   Africa/Nairobi (§7).
-- **Sign-in:** Keycloak's tokens, through Fineract's "OIDC federation"
-  (access AC-02). Fineract 1.15 and 1.16 will not start without one of
-  their own two schemes, password ("basic") or their own OAuth server,
-  so basic is on, and refused at the edge: the institution's ingress
-  passes no request carrying a password, and inside only the
-  institution's own namespace reaches Fineract (FS-1236, proved on the
-  trial). Two more things 1.15 needs, each the smallest that works: our
-  extension supplying the password encoder it otherwise makes only with
-  its own OAuth server, and Spring's setting allowing the loop inside its
-  OIDC federation (the trial's settings, FS-1236).
+- **Sign-in:** Keycloak's tokens alone, through Fineract's "OIDC
+  federation" (access AC-02); both of Fineract's own schemes, password
+  ("basic") and its own OAuth server, off. Fineract 1.15 (and 1.16.1) does
+  not do this as shipped, and our extension (finance-code
+  services/fineract-extensions) supplies what is missing, proved on the
+  trial on 25 November 2026 (FS-1236): the password encoder it makes only
+  with its own OAuth server; its start-up check that one of its own
+  schemes be on, removed only when OIDC federation is on and both are
+  off (with either on, that scheme's chain takes every request ahead of
+  Keycloak's); its own "who am I" endpoint (/userdetails), registered
+  only with its own OAuth server; and the OIDC chain's path matcher,
+  declared in a form that never matches Jersey's paths. Spring is also
+  allowed to resolve a loop inside its OIDC federation. The edge still
+  refuses any request carrying a password, a second guard. Its screens,
+  the Mifos web app, sign in by PKCE only in the community's development
+  builds, so a release that has it is a check before production (F16).
 
 ## 3 · Features used and not used
 
@@ -312,6 +318,7 @@ On a running 1.15 instance, before the build relies on each (FS-625):
 | F13 | Kafka events through the adapter: order, duplicates, a broker down and back | RO-23 |
 | F14 | A balance updated directly in the database is caught by recon's companion as a severity 1, and pgAudit's record of it survives the account that made it | FS-789, FS-793; recon A2 |
 | F15 | A product setting changed directly in Fineract is found the next morning, against the product version document | product-versions, FS-802 |
+| F16 | Staff sign in to the screens through Keycloak alone, with a released Mifos web app (not a development build) and Fineract's own schemes off; a bogus token refused with 401, never a password prompt | access AC-02; FS-1236 |
 
 ## 13 · Open questions
 
