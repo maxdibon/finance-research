@@ -224,7 +224,7 @@ shared, agreed, issued, superseded or withdrawn, the design system's words
 | DC-FS-PR-BCH-001 | Bank channel proposal | PR | 1.0 | issued | 2026-10-05 | design/bank-channel-proposal/ |
 | DC-FS-DK-MTG-001 | Dibon for SBM Bank, the deck for the meeting of 22 October | DK | 1.0 | issued | 2026-10-22 | build/proposals/ |
 | DC-FS-DK-MTG-002 | Reconciliation today, and the road from here: the deck for the meeting with Flex Money of 18 November | DK | 1.0 | issued | 2026-11-18 | Kept with the client's papers, outside git: the copy of record is the one presented, in the meeting's folder, five figures changed by our team before the meeting (FS-1225); its builder not yet in design/system (FS-1220) |
-| DC-FS-DK-MTG-003 | Dibon for NBK SME banking: the deck for a first conversation with its SME banking | DK | 0.1 | draft | — | Kept with the client's papers, outside git: its words in deck.md and its layout in build-deck.ps1, beside each other in NBK's working folder, from design/system/deck-template.ps1 (FS-1244) |
+| DC-FS-DK-MTG-003 | Dibon for NBK SME banking: the deck for a first conversation with its SME banking | DK | 1.0 | issued | 2026-11-25 | Kept with the client's papers, outside git: its words in deck.md and its layout in build-deck.ps1, beside each other in NBK's working folder, from design/system/deck-template.ps1 (FS-1244) |
 | DC-FS-LT-BNK-001 | Requests to banks for statements, alerts and balances, one copy per bank | LT | 0.1 | draft | — | design/outreach-pdf/ |
 | DC-FS-LT-HST-002 | Hosting Dibon's financial platform in Kenya, with Liquid: the brief before the meeting | LT | 1.1 | issued | 2026-11-25 | docs/outreach/liquid-hosting-brief.md, by design/system/brief.js |
 | DC-FS-QN-PRD-001 | Roan Capital: the 30-day loan (Biashara), its questionnaire, parts A to C in one file | QN | 0.9 | shared | — | Kept with the client's papers, outside git: v0.9 built from v0.8 by a script beside it; earlier versions by tools/products/questionnaires.js |
@@ -270,3 +270,4 @@ FS-1235).
 | DC-FS-LT-HST-002 | 1.0 | Eric, team lead | 2026-11-24 | `docs/outreach/liquid-hosting-brief.md`, `design/system/brief.js` | `06c0aef0288a` |
 | DC-FS-LT-HST-002 | 1.0 | Allan, ops lead | 2026-11-24 | `docs/outreach/liquid-hosting-brief.md`, `design/system/brief.js` | `06c0aef0288a` |
 | DC-FS-LT-HST-002 | 1.1 | Eric, team lead | 2026-11-25 | `docs/outreach/liquid-hosting-brief.md`, `design/system/brief.js` | `1e516fa3bc01` |
+| DC-FS-DK-MTG-003 | 1.0 | Eric, team lead | 2026-11-25 | `clients/nbk/working/deck/deck.md`, `clients/nbk/working/deck/build-deck.ps1` | `9620b22ea236` |
