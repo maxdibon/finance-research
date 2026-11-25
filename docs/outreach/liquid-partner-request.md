@@ -216,10 +216,14 @@ item against what we asked; prices in US dollars a month, as quoted.
 - **Our own controls on its Kubernetes** (K3, K4 in part). We may harden
   our tenant and install our own operators, and set our own network rules
   in it.
-- **Any security product of our choosing** in our tenant: Sophos,
-  Microsoft Defender for Cloud, Intune and others. That answers whether we
-  may install them; whether Liquid runs Sophos managed detection for us,
-  and resells it, is still to ask (item 9).
+- **Any security product of our choosing** in our tenant: it names
+  Sophos, Fortinet, Acronis Cyber Protect, Cloudflare, Microsoft Defender
+  for Cloud and Intune. That answers whether we may install them, not
+  which managed services Liquid itself runs or resells. Sophos, named in
+  FS-712 because it was the one we knew Liquid sold, may not be the only
+  one: the next reply asks what it offers for detection and response,
+  endpoints, firewalls, backup and file scanning, and with which products
+  (item 9). FS-712 stands until it answers.
 - **Prices,** on reserved machines: USD 23 a core and 5.75 a GB of memory,
   disks 0.15 a GB, object storage 0.25 a GB, a public address 4, a load
   balancer 2, a VPN 15.
