@@ -250,9 +250,10 @@ cores are shared at a high overcommit, less is bought than on Azure.
 Both are asked in the next reply, with its machine and disk classes.
 
 Liquid's servers cost about what Azure lists in South Africa, a fifth
-below the floor's assumption, but they are already its reserved price:
-the floor's "servers reserved a year" column, 38% off, is lower than
-Liquid. Its disks (0.15 a GB) and its VPN (15 against Azure's 139) are
+below the floor's assumption. Liquid calls them reserved prices, but not
+for what term: if it offers annual or longer terms at lower rates, the
+floor's "servers reserved a year" column, 38% off, may not be lower than
+Liquid. The second reply asks. Its disks (0.15 a GB) and its VPN (15 against Azure's 139) are
 cheaper. **Object storage is the exception:** 0.25 a GB is about eleven
 times Azure's hot tier (0.022). At S10's 6 TB a site for a large
 institution, that is USD 1,500 a site a month, about KES 190,000, where
@@ -302,6 +303,268 @@ its disks (S5's alternative) or on a cheaper tier, if it has one.
 Its answers so far meet K3 and part of K4. K2 leans towards our own
 RKE2 on its machines, unless we may choose the timing of upgrades; K1,
 K5, K7 and K9 decide it.
+
+### Our second reply
+
+Sent by the owner at 17:52 on 25 November, to the same people, after
+Liquid's answers; "[name]" is its product manager for cloud platforms.
+Its questions are grouped by who at Liquid answers them: technical,
+service levels and support, security and assurance, commercial, and
+legal and regulatory, so that those beyond the product team can be
+passed on. It asks openly which managed security services Liquid runs
+or resells, Sophos among others (FS-712 stands until it answers); what
+a core is, and its machine and disk classes; its terms and discounts,
+annual and longer; and the contract terms LQ-66 turns on. **The meeting
+is not asked for a third time:** it was asked in the brief's email and
+in the follow-up, and whether to ask again waits on Liquid's answer. The
+text as drafted, which the owner sent without its closing request for
+dates:
+
+**Subject:** Re: Hosting our financial platform in Kenya with Liquid
+
+> Dear [name],
+>
+> Thank you for such full answers. The two sites, the freedom to harden
+> our own tenant and the prices move us a long way. To turn them into a
+> design, and into a price for the institutions we serve, we need some
+> points in more detail.
+>
+> We have grouped them by who at Liquid is best placed to answer: the
+> technical questions for you and your team, and the others for whoever
+> handles service levels, security and compliance, commercial terms and
+> contracts. Please pass on any that sit with colleagues, and bring them
+> to the meeting if they can join. A short written answer to any of them
+> before we meet would help us prepare.
+>
+> A. TECHNICAL
+>
+> A1. Sites
+>
+> a. When the Mombasa site goes live, and whether virtual machines,
+>    block storage, object storage and Kubernetes are all offered there
+>    from the start.
+>
+> b. The link between Nairobi and Mombasa: the bandwidth and latency a
+>    tenant can expect.
+>
+> A2. Object storage
+>
+> a. Which platform and version it runs on (Virtuozzo Infrastructure,
+>    and which release).
+>
+> b. Object Lock: whether both governance and compliance modes are
+>    offered, with a default retention per bucket and legal holds; and
+>    whether any administrative tool can remove or shorten a
+>    compliance-mode lock, or delete a locked object, its bucket or the
+>    tenant, before the retention ends.
+>
+> c. Storage classes, like Azure's hot, cool, cold and archive tiers:
+>    which classes you offer, and for each the disk type and how many
+>    copies are kept, across what failure domains.
+>
+> d. Whether lifecycle rules can move objects to a cheaper class after a
+>    time, or only delete them when they expire.
+>
+> e. Replication to Mombasa: whether a bucket can be replicated
+>    automatically to one at the second site, and whether the replica
+>    keeps the original's lock and retention.
+>
+> f. Encryption at rest: whether it is on by default, and who holds the
+>    keys.
+>
+> g. Whether our storage endpoint can be reached only from our own
+>    private network, with no access from the internet.
+>
+> h. A last offline copy: whether you offer tape or an offline vault in
+>    Kenya.
+>
+> A3. Kubernetes as a service
+>
+> a. Where the control plane (master nodes) runs, in our project or in
+>    Liquid's, and whether it can run as three masters for high
+>    availability.
+>
+> b. Upgrades: which Kubernetes versions you offer today, and how soon a
+>    new release follows upstream. Above all, do we decide when each of
+>    our clusters is upgraded, or does Liquid upgrade them? We test each
+>    of our releases on a fixed Kubernetes version, so we need to choose
+>    the timing ourselves.
+>
+> c. The network plugin: whether it is Cilium or another that enforces
+>    network policies between namespaces; and whether the Kubernetes API
+>    can have a private endpoint with no public address.
+>
+> d. Audit logs of the Kubernetes API: whether they are switched on,
+>    whether we can read and export them, and how long they are kept.
+>
+> e. Node groups: whether we choose the size of each, and may have a
+>    group for each institution we serve; the nodes' operating system;
+>    and whether we may reach a node directly.
+>
+> f. Cluster backups: how the cluster's own state (etcd) is backed up,
+>    how often, by whom, and how a cluster is restored.
+>
+> g. Whether it is CNCF-certified Kubernetes, so that what we build on
+>    it runs the same elsewhere.
+>
+> A4. Machines, disks and network
+>
+> a. Machine classes: whether you offer more than one, such as
+>    general-purpose, compute-optimised and memory-optimised machines;
+>    the processor model and generation behind each; and the ratio of
+>    memory to cores you allow.
+>
+> b. What a core is: a virtual CPU (one hyperthread) or a physical core
+>    with both its threads; whether cores and memory are shared with
+>    other tenants and, if so, at what overcommit ratio; and whether
+>    dedicated cores, or a dedicated host for one institution, are
+>    offered.
+>
+> c. Disk classes: whether the USD 0.15 per GB is for SSD or hard disk,
+>    and the classes offered with their performance (IOPS and
+>    throughput).
+>
+> d. Firewall, web application firewall and protection from
+>    denial-of-service attacks: what each does and where it sits.
+>
+> e. GPU machines in Kenya, if you offer them.
+>
+> A5. Databases as a service
+>
+> Which engines (PostgreSQL in particular), and whether backups with
+> point-in-time recovery are included.
+>
+> A6. Other countries
+>
+> Whether object storage and Kubernetes are offered in each country
+> today, as in Kenya.
+>
+> B. SERVICE LEVELS AND SUPPORT
+>
+> a. The availability commitment for machines, block storage, object
+>    storage, the network and the Kubernetes API, and the service
+>    credits when it is missed.
+>
+> b. Support hours, how we raise a case, and response times by severity.
+>
+> c. Planned maintenance: how much notice we receive, and whether it can
+>    be agreed with us.
+>
+> d. How soon Liquid tells us of an outage affecting our tenant.
+>
+> C. SECURITY AND ASSURANCE
+>
+> a. Who can reach our tenant: which of Liquid's people can reach our
+>    machines, storage or clusters, from which countries, how that
+>    access is approved, and whether it is logged and the logs shown to
+>    us.
+>
+> b. Certifications for the cloud and for each data centre: ISO 27001
+>    and any others you hold (PCI DSS, SOC 2, the data centres' Uptime
+>    tier), with copies of the certificates and the latest audit
+>    reports, under NDA.
+>
+> c. How soon Liquid tells us of a security incident affecting our
+>    tenant.
+>
+> d. Managed security services: beyond what we may install ourselves,
+>    which services Liquid itself runs or resells. You mention Sophos,
+>    Fortinet, Acronis Cyber Protect, Cloudflare and Microsoft Defender;
+>    we are interested in managed detection and response with a security
+>    operations centre watching round the clock, endpoint protection,
+>    managed firewalls, backup, and scanning of the files our customers
+>    upload. For each: the products behind it, whether it is run from
+>    Kenya, where its telemetry is processed, what it may do without
+>    asking us (isolating a machine, for example), and how quickly it
+>    calls us.
+>
+> D. COMMERCIAL
+>
+> a. Object storage: the price per GB a month for each storage class,
+>    with any minimum storage period, retrieval charge or request
+>    charge. We would also like to confirm the USD 0.25 per GB: which
+>    class it is for, and whether it covers the redundant copies. It is
+>    about ten times what we see elsewhere for standard storage, so we
+>    would like to be sure of it before we build our prices on it.
+>
+> b. Replication to Mombasa and traffic between the sites; data leaving
+>    the cloud.
+>
+> c. Machines: whether USD 23 a core and USD 5.75 a GB of memory apply
+>    to every machine class, and the prices of dedicated cores,
+>    dedicated hosts and each disk class.
+>
+> d. Kubernetes: whether a managed cluster costs more than its machines
+>    at the rates you gave, master nodes included.
+>
+> e. Terms and discounts: what commitment the rates you gave assume
+>    (month to month, or a reserved term, and how long); whether you
+>    offer annual pricing, and terms of two or three years, at lower
+>    rates, paid monthly or in advance, and those rates; discounts for
+>    committed spend or volume; whether prices are fixed for the term;
+>    and the rates with no commitment.
+>
+> f. Snapshots; firewall, web application firewall and protection from
+>    denial-of-service attacks; GPU machines.
+>
+> g. Currency: billing in US dollars or shillings, and at what exchange
+>    rate.
+>
+> h. Partner terms: hosting as an independent software vendor, reselling
+>    to financial institutions, and any start-up credits; the terms for
+>    reselling Microsoft 365; and the managed security services in C(d),
+>    priced per machine or per institution, and whether we may resell
+>    them to the institutions we serve.
+>
+> i. Virtual desktops and a zero-trust access gateway hosted in Kenya,
+>    and their prices.
+>
+> j. Whether prices are the same in your other countries.
+>
+> E. LEGAL AND REGULATORY
+>
+> Our customers are lenders, banks and SACCOs, so their regulators'
+> rules reach their suppliers, and through us, Liquid. These we would
+> like to see in the contract:
+>
+> a. Data in Kenya: that every copy of our data stays in Kenya, backups,
+>    snapshots and replicas included; and, in each of your other
+>    countries, in that country.
+>
+> b. Access from outside Kenya: whether support or operations staff
+>    outside Kenya (your support line is in South Africa) can reach our
+>    tenant, and if they can, whether the contract can rule it out or
+>    name it.
+>
+> c. Audit and inspection: a clause allowing the Central Bank of Kenya,
+>    SASRA and each institution to audit and inspect Liquid as our
+>    subcontractor, including the data centres in Nairobi and Mombasa.
+>
+> d. Subcontractors: the list of those who hold or can reach our data,
+>    the data centres' operators among them, and notice before it
+>    changes.
+>
+> e. Data protection: a data processing agreement under Kenya's Data
+>    Protection Act, with Liquid as our sub-processor, and notice of any
+>    breach within an agreed time.
+>
+> f. Locked records: that Liquid will not delete records still under a
+>    retention lock, even when the contract ends or a bill is disputed.
+>
+> g. Requests from authorities: that Liquid tells us of any request for
+>    our data, where the law allows.
+>
+> h. Exit: our data returned in standard formats, its deletion
+>    certified, the notice period, and help to move.
+>
+> i. A mutual non-disclosure agreement before the meeting, so that we
+>    can share our architecture, and you your audit reports.
+>
+> With thanks,
+>
+> Eric Mokaya\
+> Technology Lead, Dibon Consulting\
+> +254721214848 · emokaya@dibon.co.ke
 
 ## Storage, in detail (FS-821, FS-822)
 
