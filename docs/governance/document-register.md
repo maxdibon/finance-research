@@ -197,6 +197,13 @@ Each party's documents in a table of their own, the parties in the order they fi
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | DR-077 | HFCB | Dibon Financial Services Portfolio v1.3, the named copy sent (DC-FS-PF-FUL-001) | portfolio | The full edition prepared for HFCB, as one of our team sent it on 18 November | Record | 1.3 | to keep | 2026-11-18 | Dibon | `clients/hfcb/issued/` | `06f4c786f7c0` | FS-1223, FS-1227 |
 
+### Liquid Intelligent Technologies
+
+| Id | Party | Title | Type | Summary | Kind | Version | Status | Date | From | Where | Fingerprint | Rows |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DR-090 | Liquid Intelligent Technologies | Hosting Dibon's financial platform in Kenya, with Liquid v1.1, the named copy sent (DC-FS-LT-HST-002) | letter | Our hosting brief as sent to Liquid on 25 November with the overview: what we would run on its Azure Stack in Kenya, what to confirm, Microsoft 365. | Record | 1.1 | to keep | 2026-11-25 | Dibon | `clients/liquid/issued/` | `87be2280b601` | FS-1237 |
+| DR-091 | Liquid Intelligent Technologies | Dibon Financial Services Overview v1.3, the named copy sent (DC-FS-PF-OVR-002) | portfolio | Our overview, named for Liquid, sent with the hosting brief on 25 November; rebuilt with the sharper logo before it went. | Record | 1.3 | to keep | 2026-11-25 | Dibon | `clients/liquid/issued/` | `be7e4bd83160` | FS-1237, FS-1241 |
+
 ## Our documents, numbered, and who received them
 
 FS-1026. Documents Dibon produces for someone outside, by their number
@@ -241,6 +248,8 @@ went, with its fingerprint (design-system §7, FS-1227).
 | DC-FS-QN-PRD-001 | 0.8 | Roan Capital | Its team (to confirm) | 2026-11-18 | Betty, delivery lead | Sent as Word at 16:26, asking it to clarify its answers (the owner, FS-1224) | No | — |
 | DC-FS-QN-INV-006 | 1.0 | Roan Capital | Its CEO and team (to confirm) | 2026-11-19 | Betty, delivery lead | Shared as a Google Doc in Dibon's shared drive by our delivery lead, with the status email of that morning | No | DR-079 |
 | DC-FS-QN-PRD-001 | 0.9 | Roan Capital | Its team, for its answers today (to confirm) | 2026-11-19 | Eric, team lead | Shared at 13:23 as the Word file on the shared drive | No | DR-089 |
+| DC-FS-LT-HST-002 | 1.1 | Liquid Intelligent Technologies | Two of its people, their roles to confirm (names on the CRM opportunity) | 2026-11-25 | Eric, team lead | Emailed by the owner with the overview, copied to Jimmy, Lillian, Allan, Gibeon and Betty | Yes | DR-090 |
+| DC-FS-PF-OVR-002 | 1.3 | Liquid Intelligent Technologies | Two of its people, their roles to confirm (names on the CRM opportunity) | 2026-11-25 | Eric, team lead | Emailed by the owner with the hosting brief, copied to Jimmy, Lillian, Allan, Gibeon and Betty | Yes | DR-091 |
 
 **Reviews:** each review of a numbered document's version by its second
 reader (design-system §8), before a copy of it leaves: who reviewed it,
