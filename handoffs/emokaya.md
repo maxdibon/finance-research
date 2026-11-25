@@ -57,13 +57,15 @@ here.
 
 ## Where I left off
 
-As at 18 November 2026. Main was last merged and pushed on 17 November
-(dc57c39, FS-1219). Everything since is on the two sessions' branches,
-one line of history, uploaded and not merged: merging is his word.
-`origin` is still github.com/eric-mokaya/finance. The next ids are the
-ones after FS-1228, LQ-58 and DR-075.
+As at 25 November 2026. Main is pushed and current: cd2bd30 on origin,
+both sessions' branches level with it, one line of history. Merging and
+pushing are his word ("push"); a copy that leaves is built only from main
+(design-system §7). `origin` is still github.com/eric-mokaya/finance. The
+next ids are the ones after FS-1242, LQ-65 and DR-091; the next DR id
+is the build session's, for the investor questionnaire's second sharing. Ask the other session before
+taking any id.
 
-The break tests last passed, all 190, at 9d6339a.
+The break tests last passed, all 226, on 24 November (a19da1d).
 
 **Two sessions share one register.** How they keep out of each other's
 way, and how the register is kept under its size limit, are in the traps
@@ -141,15 +143,64 @@ three before the first commit.
   specification first; and the follow-up revised with the diagrams that
   set periods apart from single days, the default run asked, and
   government bodies named in its table.
-- **The register file is near its size limit.** Closed rows leave it;
-  close a row once it is settled and carried out, and keep notes short
-  (the traps, "the register at its size limit"). The next ids, as at
-  this writing: the ones after FS-1228, LQ-58 and DR-075; ask the other
-  session first.
+- **The register keeps itself short** (FS-1235): an open row over 2,000
+  characters fails the check, and `node tools/register.js trim FS-…`
+  moves its earlier dated notes to review/history/, leaving the row's
+  references and where it stands. Close a row once it is settled and
+  carried out. 37 finished rows were closed on 23 November; REVIEW.md is
+  about 120 KB of its 200.
 - **The pricing session keeps** FS-1185, FS-1202, FS-1203 and everything
   on Flex Money; leave those documents alone.
 
-**For the pricing session:**
+**For the documents session** (formerly "the pricing session"):
+
+- **What leaves Dibon takes one path** (design-system §7, "What leaves
+  Dibon"; FS-1234, FS-1235): words in Markdown in git; facts checked (the
+  "facts", "portfolio" and "notes" checks); a review recorded against its
+  sources (`node tools/issue.js reviewed`, with the number, version and
+  reviewer); a copy built only from main, stamped with its commit,
+  kept read-only in the party's issued/ folder with its fingerprint; its
+  sending logged with who sent it. The builders: the portfolio (also
+  `--edition sheet`, the product sheets, a draft), the bank channel
+  proposal, briefs (design/system/brief.js), decks (a Markdown copy read
+  by design/system/deck.ps1), the Word builders; and `issue.js keep`,
+  `holders`, `waiting` and `stamp`. A merge is followed by a docs release
+  when notes "for: everyone" wait: none has been cut since 15 October, so
+  portfolio v1.2 and v1.3 have not reached the release notes
+  (`node tools/cut.js docs`, his).
+- **Liquid** (FS-1237, partners PT-01): the hosting brief
+  DC-FS-LT-HST-002 v1.1 and the overview v1.3, both named for Liquid,
+  sent by him on 25 November at 10:22 to two of its people (their roles
+  to confirm; names on the CRM opportunity), copied to Jimmy, Lillian,
+  Allan, Gibeon and Betty (DR-090, DR-091). v1.0 was read by Allan,
+  Jimmy, Lillian and him and never sent; v1.1 added a virtual desktop
+  and a zero-trust gateway in Kenya and Intune for our own devices
+  (FS-1242), issued on his word. **Waiting on Liquid:** the meeting. Our
+  preparation, not shared, is in docs/outreach/liquid-partner-request.md,
+  "For the meeting": hosting in Kenya first (it would settle LQ-46),
+  prices both ways, the audit clause, partner terms, Microsoft 365
+  (LQ-63: its data sits outside Kenya; not offered until answered).
+- **Co-hosting is decided** (FS-1239): smaller institutions of one kind
+  share a cluster, three to five to it; a larger one, and every
+  deposit-taker, has its own (his word). Each keeps its own instance:
+  databases, Keycloak, OpenBao, backups. Six criteria in architecture §9;
+  the build session's test of what is shared, there too, is proposed;
+  LQ-64 asks whether a regulator's audit reaches a shared cluster.
+- **The legal questions** are in eight sittings for counsel, most urgent
+  first (legal-questions.md, "For counsel, by sitting"); a check keeps
+  every open one in exactly one. **LQ-52 is for a call with counsel
+  now:** Flex Money's NDA asks notice of an incident within 72 hours.
+- **The register's other news** (FS-1235): prospects in customers.md
+  (SBM Bank, HFCB); customer pages for Onit Bank, NBK and Standard
+  Investment Bank; capital and liquidity on the law cards LR-04, LR-07,
+  LR-09 and LR-33, and by rulebook in the treasury module (FS-1173).
+- **The logo** (FS-1241): the documents' script "Dibon" traced into
+  design/brand/dibon_logo_white.svg; every builder uses it, and the PNG
+  for Word and PowerPoint is re-rendered at 3000 px.
+- **Waiting on his word:** HFCB's recipient's role; SBM Bank's portfolio
+  v1.2 sending and whether its slides were sent; who presented Flex
+  Money's deck; Liquid's recipients' roles; the shelf in Odoo; the docs
+  release.
 
 - **Flex Money, after the meeting of 18 November** (FS-1225; FS-1220 and
   FS-1221 closed). It went well and ran out of time; our deck and the
@@ -194,7 +245,11 @@ three before the first commit.
   to HFCB, the bank's name since May 2026, by our commercial lead; the
   recipient's role is to confirm. clients/hfcb/, outside git, holds the
   copy, what its site and disclosures show, and a note on where to start.
-  The next edit starts v1.4 as a draft.
+  His review of v1.3 is recorded (23 November), so named copies build
+  from main; Liquid's was the first. The next edit starts v1.4 as a
+  draft. Flex Money's and SBM Bank's decks now have Markdown copies in
+  their client folders for their next versions (Flex Money's figures are
+  blanks for our team to fill; never read from the presented copy, LQ-47).
 - **Our documents' names, numbers and comments** (FS-1226, FS-1227): the
   design system's §7 now says draft on the page and in the name, an
   issued file never edited, and a PDF for what leaves. **All colleagues
@@ -207,11 +262,12 @@ three before the first commit.
   in design/system/, Flex Money's documents registered (DR-080 to
   DR-088) and one layout for a client's folder. **Waiting on his word:**
   the shelf's workspace in Odoo, to set up; the team's chat (FS-759).
-- **Legal questions raised since the 14th:** LQ-47 to LQ-53 and LQ-57
-  are this session's (LQ-52, real data on a server abroad; LQ-53,
-  supplying the system a licensee transacts on; LQ-57, AI note-takers in
-  customers' meetings, in use on two customers' work); LQ-54 to LQ-56
-  and LQ-58 are the build session's.
+- **Legal questions raised since the 14th:** LQ-47 to LQ-53, LQ-57, LQ-63
+  and LQ-64 are this session's (LQ-52, real data on a server abroad;
+  LQ-53, supplying the system a licensee transacts on; LQ-57, AI
+  note-takers in customers' meetings; LQ-63, Microsoft 365 for
+  institutions; LQ-64, a regulator's audit of a shared cluster); LQ-54
+  to LQ-56, LQ-58 to LQ-62 and LQ-65 are the build session's.
 - **For his diary:** a demonstration for another bank is planned for
   about 30 November, the day of Roan Capital's go-live.
 - **GateKeepr's files** are in sources/gatekeepr/, outside git; his
@@ -340,7 +396,7 @@ session's rows, FS-1132 to FS-1148, which may have settled some):
 
 *Made by dibon session start and end, from the register and the branches: never edit it by hand.*
 
-### Rows with Eric: Critical, High, and waiting on Eric's word (97 of 226)
+### Rows with Eric: Critical, High, and waiting on Eric's word (82 of 198)
 
 | Row | Point | Criticality |
 |---|---|---|
@@ -367,10 +423,8 @@ session's rows, FS-1132 to FS-1148, which may have settled some):
 | FS-812 | FS-807: agreed. Back to the draft product document: if it does not sit in the documentation, how will the deve | High, waiting |
 | FS-893 | Permissions: who can join what, see what and do what, and who decides that: the PM, CTIO and CEO, or the team? | High |
 | FS-898 | Delegation: how do we cover someone on leave (approvals, rows, merges, Claude's word)? | High |
-| FS-899 | What do the regulations allow, at least and at most, between default or non-performance and selling collateral | High |
 | FS-908 | How do we test all of this on GitHub: the words, the board, join, conflicts, and the GitHub settings? | High, waiting |
 | FS-912 | For the meeting in person: what Dibon needs from SBM, and pricing and feasibility | High, waiting |
-| FS-915 | A new customer, Lofty Corban: a fund manager (investments and retirement benefits; insurance a new line), regu | High |
 | FS-916 | Lofty Corban's regulators are CMA, RBA and IRA, none of whose laws our law register holds: which to read first | High |
 | FS-920 | SBM: what we promised in the meeting. A diagram of how data is handled (asked for), the documentation on how w | High |
 | FS-928 | Coordinating the MVP day and after: dependencies, the critical path, everyone with their own Claude and GitHub | High |
@@ -379,36 +433,20 @@ session's rows, FS-1132 to FS-1148, which may have settled some):
 | FS-934 | Roan Capital's three products, as locked on 21 October: Biashara (unsecured, KES 3,000 to 100,000, 14 or 30 da | High |
 | FS-950 | MVP day (Friday 6 November), Eric: The day's authority: decisions, reviews, merges, and a mock change advisory | High |
 | FS-992 | A wallet product brings millions of accounts, tiny loans and savings round the clock: Fineract and the lending | High |
-| FS-993 | A wallet product needs the mobile operator's agreement: the product in its menu, the customer's data for limit | High |
 | FS-1035 | Dibon's own Odoo is hosted on odoo.sh: how do we reconcile that with our design (rule 10: client material in D | High, waiting |
 | FS-1036 | Decide: each institution's production instance on a Kubernetes cluster of its own, a namespace per zone inside | High, waiting |
 | FS-1038 | Decide how each site's OpenBao unseals: a key held at the site, as deployment §2 says for site B, or automatic | High, waiting |
-| FS-1042 | Add Roan Capital to the Google Drive folder, so its people update the documents themselves | High |
-| FS-1049 | Set apart the questions Roan Capital answered at the 21 October meeting from those still needing its answer, s | High |
 | FS-1051 | platform-security SE-08 says the databases are encrypted at rest by "PostgreSQL with transparent data encrypti | High |
 | FS-1059 | Decide how the apps are built: their framework, whose name is in the app store, and the channel API's backend | High, waiting |
 | FS-1063 | Roan Capital's people: three staff, its CEO and two loan officers, the CEO the platform's administrator; and t | High, waiting |
 | FS-1065 | After an outage, hold every payout that was waiting until the institution has entered its hand payouts and the | High |
 | FS-1069 | "I can't find info on the collateral register" | High |
-| FS-1070 | "Where's the document vault?" | High |
-| FS-1071 | How do we capture the physical location of the vehicle, particularly once we have claimed it for unpaid dues? | High |
 | FS-1075 | Prembly: a Postman collection from Lillian, and Prembly's Kenya brochure, added to sources/confidential/prembl | High |
 | FS-1076 | A test plan for Prembly in production this week; and Smile ID's online documentation reviewed, to compare with | High |
-| FS-1081 | The notes of our meeting with Roan Capital on 3 November (emailed 4 November): what they settle, and what they | High |
-| FS-1082 | Research CBK's rules on cooling-off periods and share them with Roan Capital (meeting of 3 November) | High |
-| FS-1083 | Give Roan Capital CBK-aligned definitions of default, non-performing loan, grace period and moratorium (meetin | High |
 | FS-1084 | Investor funds and a read-only investor portal for Roan Capital: capital locked for set periods (24 months, sa | High |
-| FS-1087 | Create templates and design systems for the documents (CBK's licence pack) | High |
 | FS-1089 | A standard for how fast security issues are fixed, and how long logs are kept, to include in the ICT policy | High |
 | FS-1090 | The security fix times in plain words, with examples; does the architecture already include Azure Firewall; do | High |
-| FS-1095 | What has CBK not asked for that we should include? We will soon begin the licence application, and this reques | High |
-| FS-1096 | 30 November is Roan Capital's soft launch, with the current process continuing in parallel for about a month:  | High |
-| FS-1097 | Go ahead with the recommendations for the soft introduction: an index of everything the application will carry | High |
-| FS-1099 | How do we protect other devices, such as phones? | High |
-| FS-1101 | A mixed case, the CEO's and CFO's phones issued by the company and the staff's their own; and how we handle co | High |
 | FS-1105 | Include delivering Roan Capital's website | High |
-| FS-1107 | Roan Capital is applying as a digital credit provider: its first submission was rejected, and what we are prep | High |
-| FS-1108 | The delivery channels document is too narrow, repayments by M-Pesa and payouts by NCBA: how do we include the  | High |
 | FS-1135 | Roan Capital asks for the definitions of the cooling-off period (its credit policy, A.6) and of the grace peri | High |
 | FS-1169 | Treasury, which Flex Money has spoken of as a department: what it is, what it does, and how we handle it for e | High |
 | FS-1178 | Applying for Android Enterprise device management: why we are applying, and whether Dibon manages phones itsel | High |
@@ -417,32 +455,35 @@ session's rows, FS-1132 to FS-1148, which may have settled some):
 | FS-1194 | Run a business analysis on this project: SWOT, PESTLE, Porter's Five Forces, VRIO, SOAR and gap; which make se | High |
 | FS-1195 | Dibon's financials and team added to sources/dibon: the 2026 budget, the payroll, the team's CVs, client refer | High |
 | FS-1196 | The team's skills: at team level against what the platform is built on, and for each member "strong here" and  | High |
-| FS-1200 | Review clients/flexmoney/docs; we meet Flex Money's senior management on Tuesday 17 November | High |
 | FS-1201 | What was first built for Flex Money is a prototype, which will be absorbed into the larger platform | High |
 | FS-1202 | With the 0.1% model, what do our revenues look like for Flex Money? | High, waiting |
-| FS-1203 | How much revenue does a typical remittance operator like Flex Money make, from published, known or projected c | High |
 | FS-1204 | Review the four Markdown files in sources/dibon (STANDARDS, DESIGN_STANDARD, ENGINEERING_STANDARD, OBLIGATIONS | High |
 | FS-1205 | Review clients/flexmoney/docs/email_excerpt_sep.txt for additional context | High |
 | FS-1207 | The build session should write the standards it needs | High |
-| FS-1208 | Should the build stay in this repository or move to a separate one? | High |
 | FS-1210 | What can we add for treasury as it relates to Flex Money? | High, waiting |
 | FS-1212 | Estimate the floor: Liquid's pricing taken as public Azure in the South Africa region plus 25%; the team's sal | High |
 | FS-1214 | If a company like Roan Capital is working with about KES 5 million of capital, how does it fit into this prici | High |
 | FS-1219 | Keycloak on the trial cluster: how it runs and how it is reached | High |
-| FS-1222 | If Flex Money is open to replacing its teller system, its remittance system or both, why not explore it? There | High |
 | FS-1224 | A review of the Roan Capital documents in its updates folder: its answers on the Biashara questionnaire, our c | High |
 | FS-1225 | The notes from after the virtual meeting with Flex Money are in the client's folder (meetings, 18 November 202 | High |
 | FS-1228 | How a loan's periods are told apart from its other dates on its diagrams; what Roan Capital's "default run" is | High |
+| FS-1230 | Roan Capital's answers to the investor terms questionnaire | High |
+| FS-1233 | What the evolution of Roan Capital's products teaches for flexible product design, our product models and our  | High |
+| FS-1234 | HFCB's portfolio was first drafted without Treasury, added only after his review: how do we make sure what we  | High |
+| FS-1236 | Fineract on the trial cluster: how it runs, how it is reached and how staff sign in | High |
+| FS-1237 | Meeting Liquid: what should we share with it beforehand? Liquid, as a Microsoft partner, to host Microsoft 365 | High |
+| FS-1238 | Odoo on the trial cluster: how it runs, how it is reached and how staff sign in | High |
+| FS-1240 | Co-hosting rehearsed on the trial: Roan Capital in a namespace of its own | High |
+| FS-1242 | Devices and access: managed company devices, own devices, a virtual desktop in Kenya, and access by device and | High |
 | FS-819 | Do we store, for instance, all M-Pesa transactions in the companion? In the same database as Fineract? | Medium, waiting |
 | FS-820 | FS-791 is answered by FS-792, unless something is missing. FS-819's one copy of the M-Pesa records: is the gen | Medium, waiting |
 | FS-821 | Seven years at the scale target is large: how do we store it, like AWS S3's storage classes, to keep costs dow | Medium, waiting |
 | FS-919 | Lofty Corban's open question: following a customer's international transfer that has not yet arrived (an SLA,  | Medium, waiting |
 | FS-927 | Duplicate transactions: two the same within a few seconds, as when a customer retries believing the first fail | Medium, waiting |
 | FS-1034 | Dibon keeps its own books in QuickBooks: port them to Odoo, and keep both for a time to learn what each can do | Medium, waiting |
-| FS-424 | Should we consider SWIFT? Which other rails should we look at? | Low, waiting |
 | FS-513 | The Apr 2025 RFP notes asked for network devices (firewalls, switches) watched through SNMP and syslog, and fo | Low, waiting |
 
-And 129 more, Medium or Low: the Board, filtered by name, or the Review page.
+And 116 more, Medium or Low: the Board, filtered by name, or the Review page.
 
 ### Work started
 
@@ -450,5 +491,4 @@ None.
 
 ### Eric's Claude's work waiting
 
-- `claude/emokaya/FS-1202-flex-money-pricing`: 47 saves, last 53 seconds ago, not uploaded; here now, 1 file unsaved
-- `claude/emokaya/FS-1207-build`: 47 saves, last 53 seconds ago, uploaded
+- `claude/emokaya/FS-1202-flex-money-pricing`: nothing saved yet; here now, 1 file unsaved
