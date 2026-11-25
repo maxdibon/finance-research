@@ -6,14 +6,16 @@ status: living
 released: unreleased
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-417, FS-419, FS-420, FS-443, FS-1235]
-last_reviewed: 2026-11-23
+review_ids: [FS-417, FS-419, FS-420, FS-443, FS-1235, FS-1244]
+last_reviewed: 2026-11-25
 ---
 
 # NBK · delivery map
 
 Customer CU-04 in docs/customers.md: National Bank of Kenya, a bank, with
-Dibon since 2021. The source is the project list read on 5 October 2026
+Dibon since 2021. Owned by Access Bank since 30 May 2025, bought from KCB
+Group, with a merger with Access Bank Kenya planned; its own site now
+names it National Bank Limited (FS-1244). The source is the project list read on 5 October 2026
 (FS-443) and the documents we hold (§6). Whether its contract lets us name
 it outside Dibon is to confirm (FS-420). Statuses are not repeated here:
 each capability's status is in its module.
@@ -26,10 +28,10 @@ each capability's status is in its module.
 | What we deliver | Its SMS gateway, supplied, installed, upgraded and maintained; a USSD code in 2026 (§1) |
 | Its products | None on Kapu (§5) |
 | Where it runs | Its own environment (to confirm) |
-| Now | Six engagements since 2021, five of them active or ongoing |
+| Now | Six engagements since 2021, five of them active or ongoing; a first conversation with its SME banking, its deck in draft (§1) |
 | Waiting on it | None recorded (§4) |
 | Waiting on us | Whether its contract lets us name it (FS-420) |
-| Its last release | 2026.11.23, to stamp (§8) |
+| Its last release | 2026.11.25, to stamp (§8) |
 | Document code | To agree (FS-1091) |
 
 ## 1 · The engagement
@@ -41,6 +43,16 @@ and a USSD code in 2026. We have also described for it a system that
 reconciles its automated channels and handles their exceptions (DR-033):
 what reconciliation and observability could do for it is a conversation
 to have.
+
+**SME banking (FS-1244).** A first conversation with someone in NBK's SME
+banking may come, its format not yet known. What we would bring: SME
+Recon, offered through NBK to its business customers, and its deck
+DC-FS-DK-MTG-003 (v0.1, a draft, kept with the client's papers, outside
+git), drawn from NBK's own pages read on 25 November 2026: its SME and
+micro accounts, its unsecured SME loans, ElimuKonnect for schools and
+MajiKonnect for the water sector. The bank channel proposal
+(DC-FS-PR-BCH-001) goes with it once reviewed for NBK. With the merger
+planned, who decides at NBK, and on whose systems, is a question to ask.
 
 ## 2 · Requirements against capabilities
 
@@ -94,9 +106,11 @@ team, its IT; its people's names are in Dibon's Odoo.
 
 ## 8 · Changelog
 
-### 2026.11.23 · minor
+### 2026.11.25 · minor
 
 **Changed:** this map opened, from the customers register and the
-documents we hold (FS-1235).
+documents we hold (FS-1235); NBK's owner, Access Bank since May 2025;
+a first conversation with its SME banking, and its deck in draft
+(FS-1244).
 
 **Status:** to stamp
