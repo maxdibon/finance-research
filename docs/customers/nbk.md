@@ -28,7 +28,7 @@ each capability's status is in its module.
 | What we deliver | Its SMS gateway, supplied, installed, upgraded and maintained; a USSD code in 2026 (§1) |
 | Its products | None on Kapu (§5) |
 | Where it runs | Its own environment (to confirm) |
-| Now | Six engagements since 2021, five of them active or ongoing; a first conversation with its SME banking, its deck in draft (§1) |
+| Now | Six engagements since 2021, five of them active or ongoing; its SME banking met on 25 November, the deck and the full portfolio sent (§1) |
 | Waiting on it | None recorded (§4) |
 | Waiting on us | Whether its contract lets us name it (FS-420) |
 | Its last release | 2026.11.25, to stamp (§8) |
@@ -53,6 +53,12 @@ micro accounts, its unsecured SME loans, ElimuKonnect for schools and
 MajiKonnect for the water sector. The bank channel proposal
 (DC-FS-PR-BCH-001) goes with it once reviewed for NBK. With the merger
 planned, who decides at NBK, and on whose systems, is a question to ask.
+
+The owner met someone in its SME banking on 25 November, whose role is
+to do with user experience (to confirm), and showed the deck and the full
+portfolio; he sent both that evening, the deck issued at 1.0 on his
+review alone (DR-094, DR-095). The next step proposed: a working session
+with SME banking and digital.
 
 ## 2 · Requirements against capabilities
 
@@ -98,11 +104,14 @@ document there, or with dibon received or dibon meeting, never here.
 | Id | Title | Type | Summary | Kind | Status | Date | From |
 |---|---|---|---|---|---|---|---|
 | DR-033 | Automated channels reconciliation and exception handling system | proposal | A system for reconciling automated channels and handling their exceptions, described for NBK | Record | to keep | 2026-10-01 | Dibon (to confirm) |
+| DR-094 | Dibon for NBK SME banking v1.0, the named copy sent (DC-FS-DK-MTG-003) | deck | SME Recon offered through NBK to its business customers, schools and water providers first; shown to its SME banking on 25 November and emailed the same day. | Record | to keep | 2026-11-25 | Dibon |
+| DR-095 | Dibon Financial Services Portfolio v1.3, the named copy sent (DC-FS-PF-FUL-001) | portfolio | The full portfolio, named for National Bank of Kenya, shown to its SME banking on 25 November and emailed with the deck the same day. | Record | to keep | 2026-11-18 | Dibon |
 
 ## 7 · People and roles
 
 **Dibon:** Jimmy, commercial lead. **NBK,** by role: its digital channels
-team, its IT; its people's names are in Dibon's Odoo.
+team, its IT; someone in its SME banking, a role to do with user
+experience (to confirm); its people's names are in Dibon's Odoo.
 
 ## 8 · Changelog
 
@@ -110,7 +119,7 @@ team, its IT; its people's names are in Dibon's Odoo.
 
 **Changed:** this map opened, from the customers register and the
 documents we hold (FS-1235); NBK's owner, Access Bank since May 2025;
-a first conversation with its SME banking, and its deck in draft
-(FS-1244).
+a first conversation with its SME banking, its deck issued and sent with
+the full portfolio (FS-1244).
 
 **Status:** to stamp

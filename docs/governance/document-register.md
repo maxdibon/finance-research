@@ -162,6 +162,8 @@ Each party's documents in a table of their own, the parties in the order they fi
 | Id | Party | Title | Type | Summary | Kind | Version | Status | Date | From | Where | Fingerprint | Rows |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | DR-033 | NBK | Automated channels reconciliation and exception handling system | proposal | A system for reconciling automated channels and handling their exceptions, described for NBK | Record | — | to keep | 2026-10-01 | Dibon (to confirm) | `sources/confidential/` | `a699525cd256` | FS-007 |
+| DR-094 | NBK | Dibon for NBK SME banking v1.0, the named copy sent (DC-FS-DK-MTG-003) | deck | SME Recon offered through NBK to its business customers, schools and water providers first; shown to its SME banking on 25 November and emailed the same day. | Record | 1.0 | to keep | 2026-11-25 | Dibon | `clients/nbk/issued/` | `319ce9778dbe` | FS-1244, FS-1234 |
+| DR-095 | NBK | Dibon Financial Services Portfolio v1.3, the named copy sent (DC-FS-PF-FUL-001) | portfolio | The full portfolio, named for National Bank of Kenya, shown to its SME banking on 25 November and emailed with the deck the same day. | Record | 1.3 | to keep | 2026-11-18 | Dibon | `clients/nbk/issued/` | `56e484fd66a1` | FS-1244, FS-1234 |
 
 ### A partner bank
 
@@ -246,8 +248,10 @@ went, with its fingerprint (design-system §7, FS-1227).
 |---|---|---|---|---|---|---|---|---|
 | DC-FS-DK-MTG-001 | 1.0 | SBM Bank | Its team at the meeting of 22 October (to confirm: shown, or also sent) | 2026-10-22 | Eric, team lead, and Jimmy, commercial lead, presenting (the meeting's record) | Presented; sending to confirm | No | — |
 | DC-FS-DK-MTG-002 | 1.0 | Flex Money | Its senior management at the virtual meeting of 18 November | 2026-11-18 | To confirm | Presented in part, the meeting running out of time; to be sent as presented (the owner, FS-1225), the sending to confirm | No | DR-078 |
+| DC-FS-DK-MTG-003 | 1.0 | NBK | Someone in its SME banking, a role to do with user experience (to confirm); name in Dibon's Odoo | 2026-11-25 | Eric, team lead | Shown at a meeting that day, then emailed by the owner at 18:33, copied to Jimmy, commercial lead, and Carol, delivery; reviewed by the owner alone, the team not yet | Yes | DR-094 |
 | DC-FS-PF-FUL-001 | 1.2 | SBM Bank | To confirm | To confirm | To confirm | To confirm | To confirm | — |
 | DC-FS-PF-FUL-001 | 1.3 | HFCB | To confirm | 2026-11-18 | Jimmy, commercial lead | Sent as the named PDF; the copy we hold (the owner, FS-1225) | Yes | DR-077 |
+| DC-FS-PF-FUL-001 | 1.3 | NBK | Someone in its SME banking, a role to do with user experience (to confirm); name in Dibon's Odoo | 2026-11-25 | Eric, team lead | Shown at a meeting that day, then emailed with the deck by the owner at 18:33, copied to Jimmy, commercial lead, and Carol, delivery | Yes | DR-095 |
 | DC-FS-QN-PRD-001 | 0.8 | Roan Capital | Its team (to confirm) | 2026-11-18 | Betty, delivery lead | Sent as Word at 16:26, asking it to clarify its answers (the owner, FS-1224) | No | — |
 | DC-FS-QN-INV-006 | 1.0 | Roan Capital | Its CEO and team (to confirm) | 2026-11-19 | Betty, delivery lead | Shared as a Google Doc in Dibon's shared drive by our delivery lead, with the status email of that morning | No | DR-079 |
 | DC-FS-QN-PRD-001 | 0.9 | Roan Capital | Its team, for its answers today (to confirm) | 2026-11-19 | Eric, team lead | Shared at 13:23 as the Word file on the shared drive | No | DR-089 |
