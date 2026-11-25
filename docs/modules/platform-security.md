@@ -289,6 +289,13 @@ else ourselves (PostgreSQL, OpenBao, monitoring), so that every service,
 and what it records about itself, stays in Kenya (FS-461). Managed
 detection telemetry is the one flow that may leave; it is named in §7.
 
+**Its sites in Kenya** (Liquid, 25 November 2026): the primary in Africa
+Data Centres' facility at Sameer Business Park, Nairobi, and a second
+being brought up in Raxio's data centre in Mombasa, over 400 km away, its
+date not given. They are our site A and site B (deployment §1) once
+Mombasa is live. Liquid runs the same services in Uganda, Tanzania,
+Rwanda, Zambia and Zimbabwe, and in Nigeria from April 2027.
+
 **To settle: our own Kubernetes on Liquid's machines, or Liquid's
 Kubernetes as a service** (FS-1243). Today we run our own (RKE2), as the
 trial does on public Azure, so the same build runs on Azure, on Liquid
@@ -309,6 +316,16 @@ and on an institution's premises. What we need from Liquid to decide:
 How we will judge it: the same build everywhere and a clean exit (K9,
 K2); the controls and the audit trail no weaker than on our own
 clusters (K3 to K5); every part in Kenya (K1); then what it saves (K8).
+
+**Where its answers stand** (25 November 2026, 13:14; the detail in
+docs/outreach/liquid-partner-request.md): K3 met, our own hardening and
+operators in our tenant; K4 in part, our own network rules, the private
+API endpoint not answered; K8's price for machines, USD 23 a core and
+5.75 a GB of memory a month, reserved, with no word on whether the
+managed service costs more, or on availability and support. **K2 leans
+to our own RKE2:** it upgrades whenever an update is available, and our
+releases are tested on pinned versions, unless we may choose the timing.
+K1, K5, K6, K7 and K9 are not yet answered, and decide it.
 
 ## 10 · What it does not do
 

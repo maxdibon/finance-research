@@ -8,7 +8,7 @@ released: 2026.10.16
 version: 0.2.0
 owner: Commercial lead
 classification: Internal
-review_ids: [FS-457, FS-464, FS-481, FS-821, FS-822, FS-1237]
+review_ids: [FS-457, FS-464, FS-481, FS-821, FS-822, FS-1237, FS-1243]
 last_reviewed: 2026-11-25
 ---
 
@@ -199,6 +199,99 @@ platforms.
 > Eric Mokaya\
 > Technology Lead, Dibon Consulting\
 > +254721214848 · emokaya@dibon.co.ke
+
+### Liquid's answers of 25 November
+
+From the same product manager, at 13:14, written into our follow-up and
+kept as an original in clients/liquid/originals/ (DR-093). Taken item by
+item against what we asked; prices in US dollars a month, as quoted.
+
+**What it settles:**
+
+- **Two sites in Kenya, over 400 km apart.** The primary is in Africa
+  Data Centres' facility at Sameer Business Park, Nairobi; the second is
+  being brought up in Raxio's data centre in Mombasa, its date not given.
+  Primary and recovery would use the two. This is our site A and site B
+  (deployment §1), once Mombasa is live.
+- **Our own controls on its Kubernetes** (K3, K4 in part). We may harden
+  our tenant and install our own operators, and set our own network rules
+  in it.
+- **Any security product of our choosing** in our tenant: Sophos,
+  Microsoft Defender for Cloud, Intune and others. That answers whether we
+  may install them; whether Liquid runs Sophos managed detection for us,
+  and resells it, is still to ask (item 9).
+- **Prices,** on reserved machines: USD 23 a core and 5.75 a GB of memory,
+  disks 0.15 a GB, object storage 0.25 a GB, a public address 4, a load
+  balancer 2, a VPN 15.
+- **Databases as a service** from June or July 2027. Until then we run
+  PostgreSQL ourselves, as the design already does.
+- **Its other countries:** Kenya, Uganda, Tanzania, Rwanda, Zambia and
+  Zimbabwe today, with the same services, and Nigeria from April 2027:
+  every ready market (FS-105).
+
+**Its prices against the floor's assumption** (public Azure in South
+Africa North plus 25%, FS-1212), servers only, at the floor's shapes:
+
+| Server | Liquid | Azure's list | The floor assumed |
+|---|---|---|---|
+| 2 cores, 8 GB | 92 | 93 | 116 |
+| 8 cores, 32 GB | 368 | 371 | 464 |
+| 8 cores, 64 GB | 552 | 491 | 613 |
+| A lender on its own, warm standby: 6 control servers, 6 workers | 2,760 | 2,781 | 3,477 |
+
+Liquid's servers cost about what Azure lists in South Africa, a fifth
+below the floor's assumption, but they are already its reserved price:
+the floor's "servers reserved a year" column, 38% off, is lower than
+Liquid. Its disks (0.15 a GB) and its VPN (15 against Azure's 139) are
+cheaper. **Object storage is the exception:** 0.25 a GB is about eleven
+times Azure's hot tier (0.022). At S10's 6 TB a site for a large
+institution, that is USD 1,500 a site a month, about KES 190,000, where
+the floor assumed under USD 170. Either the figure is to be confirmed (0.025
+would sit near Azure's), or our older records go on our own object storage on
+its disks (S5's alternative) or on a cheaper tier, if it has one.
+
+**What it does not yet answer** (to ask at the meeting):
+
+1. **Object Lock** (S2, S3). "Yes", with versioning, replication and
+   retention not taken one by one. Its explanation is about access, that
+   once we change the tenant's password Liquid is locked out. A retention
+   lock is a different thing: no one, our own administrator included, may
+   delete or shorten it until it ends. We need S3 Object Lock in
+   compliance mode, and whether Liquid, as the operator, can remove it
+   beneath the tenant.
+2. **Who operates the Kubernetes control plane, and from where** (K1).
+   The portal answers how we manage our tenant, not who runs the control
+   plane.
+3. **Upgrades** (K2). It upgrades "whenever there's an update available".
+   Our releases are tested on pinned versions: we need to choose when our
+   clusters are upgraded, or this decides for our own RKE2.
+4. **The private API endpoint** (K4), **the control plane's audit logs**
+   (K5): kept in Kenya, and for how long. **Node pools** (K6): its five
+   nodes a cluster read as its own shape or as a proposal for us; their
+   sizes; one pool per institution. **Backups of the cluster's state**
+   (K7). **CNCF conformance and how we leave** (K9).
+5. **Whether the managed Kubernetes costs more** than the machines
+   beneath it, and the reservation's term.
+6. **Availability and support commitments** (item 4, K8).
+7. **The audit clause for CBK and SASRA** (item 6). Mombasa is in Raxio's
+   data centre and Nairobi in Africa Data Centres': each is Liquid's own
+   subcontractor (item 5), and the clause reaches them too.
+8. **Certifications** (item 7), **exit terms** (item 8), **virtual
+   desktops and a zero-trust gateway** hosted in Kenya, **partner terms
+   and billing in shillings** (item 10).
+9. **Every copy, and the platform's own operation, in Kenya** (item 5):
+   implied by the two sites, not said.
+10. **Mombasa's date**, and until then whether a second site exists for
+    the lender going live.
+11. **Databases as a service:** which engines, and in Kenya.
+12. **A firewall,** not priced; and its other countries' prices.
+
+**The meeting and the NDA:** neither date nor NDA is answered yet.
+
+**Where this leaves the choice of Kubernetes** (platform-security §9).
+Its answers so far meet K3 and part of K4. K2 leans towards our own
+RKE2 on its machines, unless we may choose the timing of upgrades; K1,
+K5, K7 and K9 decide it.
 
 ## Storage, in detail (FS-821, FS-822)
 
