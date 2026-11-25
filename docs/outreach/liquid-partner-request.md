@@ -9,7 +9,7 @@ version: 0.2.0
 owner: Commercial lead
 classification: Internal
 review_ids: [FS-457, FS-464, FS-481, FS-821, FS-822, FS-1237]
-last_reviewed: 2026-11-24
+last_reviewed: 2026-11-25
 ---
 
 # Partner enquiry to Liquid
@@ -54,7 +54,7 @@ by the brief that goes before it.
 | What | Number | Ready when |
 |---|---|---|
 | Our overview, a named copy for Liquid | DC-FS-PF-OVR-002 v1.3 | Reviewed (the owner, 23 November); built from main on 24 November and kept |
-| The hosting brief | DC-FS-LT-HST-002 v1.1 | v1.0, issued and read by Allan, Jimmy, Lillian and the owner, was never sent: v1.1 adds a virtual desktop in Kenya, a zero-trust gateway and Intune for our own devices (FS-1242); a draft until the commercial lead re-reads it |
+| The hosting brief | DC-FS-LT-HST-002 v1.1 | v1.0, issued and read by Allan, Jimmy, Lillian and the owner, was never sent: v1.1 adds a virtual desktop in Kenya, a zero-trust gateway and Intune for our own devices (FS-1242); issued 25 November on the owner's word |
 
 **What we do not share:** any customer's name or data (a licensed lender, a
 remittance operator, never by name); our pricing assumptions, the floor's

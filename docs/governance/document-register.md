@@ -7,7 +7,7 @@ released: 2026.10.16
 owner: Delivery lead
 classification: Internal
 review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225, FS-1228, FS-1227, FS-1226, FS-1231, FS-1234, FS-1235]
-last_reviewed: 2026-11-24
+last_reviewed: 2026-11-25
 ---
 
 # Document register
@@ -216,7 +216,7 @@ shared, agreed, issued, superseded or withdrawn, the design system's words
 | DC-FS-DK-MTG-001 | Dibon for SBM Bank, the deck for the meeting of 22 October | DK | 1.0 | issued | 2026-10-22 | build/proposals/ |
 | DC-FS-DK-MTG-002 | Reconciliation today, and the road from here: the deck for the meeting with Flex Money of 18 November | DK | 1.0 | issued | 2026-11-18 | Kept with the client's papers, outside git: the copy of record is the one presented, in the meeting's folder, five figures changed by our team before the meeting (FS-1225); its builder not yet in design/system (FS-1220) |
 | DC-FS-LT-BNK-001 | Requests to banks for statements, alerts and balances, one copy per bank | LT | 0.1 | draft | — | design/outreach-pdf/ |
-| DC-FS-LT-HST-002 | Hosting Dibon's financial platform in Kenya, with Liquid: the brief before the meeting | LT | 1.1 | draft | — | docs/outreach/liquid-hosting-brief.md, by design/system/brief.js |
+| DC-FS-LT-HST-002 | Hosting Dibon's financial platform in Kenya, with Liquid: the brief before the meeting | LT | 1.1 | issued | 2026-11-25 | docs/outreach/liquid-hosting-brief.md, by design/system/brief.js |
 | DC-FS-QN-PRD-001 | Roan Capital: the 30-day loan (Biashara), its questionnaire, parts A to C in one file | QN | 0.9 | shared | — | Kept with the client's papers, outside git: v0.9 built from v0.8 by a script beside it; earlier versions by tools/products/questionnaires.js |
 | DC-FS-QN-PRD-002 | Roan Capital: Motor Vehicle, its questionnaire, parts A to C in one file | QN | 0.2 | draft | — | tools/products/questionnaires.js |
 | DC-FS-QN-PRD-003 | Roan Capital: Title Deed, its questionnaire, parts A to C in one file | QN | 0.2 | draft | — | tools/products/questionnaires.js |
@@ -257,3 +257,4 @@ FS-1235).
 | DC-FS-LT-HST-002 | 1.0 | Lillian, engineering lead | 2026-11-24 | `docs/outreach/liquid-hosting-brief.md`, `design/system/brief.js` | `06c0aef0288a` |
 | DC-FS-LT-HST-002 | 1.0 | Eric, team lead | 2026-11-24 | `docs/outreach/liquid-hosting-brief.md`, `design/system/brief.js` | `06c0aef0288a` |
 | DC-FS-LT-HST-002 | 1.0 | Allan, ops lead | 2026-11-24 | `docs/outreach/liquid-hosting-brief.md`, `design/system/brief.js` | `06c0aef0288a` |
+| DC-FS-LT-HST-002 | 1.1 | Eric, team lead | 2026-11-25 | `docs/outreach/liquid-hosting-brief.md`, `design/system/brief.js` | `1e516fa3bc01` |
