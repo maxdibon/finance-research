@@ -239,6 +239,12 @@ Africa North plus 25%, FS-1212), servers only, at the floor's shapes:
 | 8 cores, 64 GB | 552 | 491 | 613 |
 | A lender on its own, warm standby: 6 control servers, 6 workers | 2,760 | 2,781 | 3,477 |
 
+The comparison assumes one class of machine, and that Liquid's "core" is
+a virtual CPU, one hyperthread, as Azure's is. If it is a physical core
+with both its threads, Liquid costs about half as much as shown; if its
+cores are shared at a high overcommit, less is bought than on Azure.
+Both are asked in the next reply, with its machine and disk classes.
+
 Liquid's servers cost about what Azure lists in South Africa, a fifth
 below the floor's assumption, but they are already its reserved price:
 the floor's "servers reserved a year" column, 38% off, is lower than
