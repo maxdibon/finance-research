@@ -6,8 +6,8 @@ status: living
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-1196]
-last_reviewed: 2026-11-14
+review_ids: [FS-1196, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # The team's skills
@@ -59,12 +59,12 @@ By first name, as in ways-of-working §1. "Strong here" is from the CV;
 
 | Who | Squad or role | Strong here | Skills to acquire |
 |---|---|---|---|
-| Eric | Team lead, architect, security lead | Banking channels end to end: USSD, SMS, M-Pesa; Java, Python and PHP; databases; running services, ITIL | Azure Stack and Kubernetes at the platform's size; a formal security qualification (ISO 27001 lead implementer), as security lead; handing roles on as the squads take them |
+| Eric | Team lead, architect, security lead | Banking channels end to end: USSD, SMS, M-Pesa; Java, Python and PHP; databases; running services, ITIL | OpenStack (Liquid's cloud) and Kubernetes at the platform's size; a formal security qualification (ISO 27001 lead implementer), as security lead; handing roles on as the squads take them |
 | Jimmy | Commercial lead | Mobile operators' messaging and USSD services from the inside, at scale; consulting with clients from scope to training; ITIL | Selling a platform to regulated lenders: the 2026 regulations as the pitch, pricing by money moved, a pipeline kept in the CRM |
 | Lillian | Backend, leads | Java and Spring Boot; APIs for banks; mobile-money and payment integrations; microservices; Docker and Kubernetes; PostgreSQL and Oracle | Fineract from the inside (its data model, where it is extended); Kafka and events; Keycloak; automated tests; leading reviews as engineering lead |
 | Gasine | Backend | Integrations and automation in Python: REST, webhooks, OAuth; access roles and user provisioning in Odoo; Linux, Kubernetes, CI/CD | Java and Spring for the services; Keycloak, building on the access work; Kafka; automated tests |
 | Cliff | Channels | Android in Kotlin, iOS in Swift, Kotlin Multiplatform; offline-first apps that sync; release pipelines; test baselines | Signing in through Keycloak from a phone; device binding and the endpoints' rules; USSD and the web channel beside the apps; money journeys (a loan, a repayment) end to end |
-| Allan | Ops, leads | Kubernetes, Docker and Rancher; Linux; CI/CD with Jenkins; AWS, GCP and Azure; PostgreSQL and MySQL | Flux and OpenTofu; CloudNativePG; OpenBao; alerts and on-call from service levels; chairing the change advisory board; Azure Stack |
+| Allan | Ops, leads | Kubernetes, Docker and Rancher; Linux; CI/CD with Jenkins; AWS, GCP and Azure; PostgreSQL and MySQL | Flux and OpenTofu; CloudNativePG; OpenBao; alerts and on-call from service levels; chairing the change advisory board; OpenStack (Liquid's cloud) |
 | Max | Ops | Python and Flask; SQL; teaching others; an interest in security | The CI/CD seat's own tools: GitHub Actions, containers and Kubernetes, signed images, Flux, OpenTofu. CV to be brought up to date |
 | Gibeon | Odoo, leads | Senior Python; Odoo modules and deployments; AWS (certified architect); Kubernetes and Helm; Terraform and Ansible; Kafka; Prometheus and Grafana; penetration testing; M-Pesa's Daraja | Azure; Odoo behind the back-office gateway. Can teach: Kafka, monitoring and security testing |
 | Daniel | Odoo | Odoo as consultant and developer: accounting, HR, CRM and inventory configured; modules in Python; training and user manuals | Odoo behind the back-office gateway and its interfaces; a lender's own processes and chart of accounts; data migration; automated tests |

@@ -10,8 +10,8 @@ classification: Internal
 audience: [mfi]
 depends_on: [mandates, identity, rails, messaging, recon-observability, crb, financial-crime, access, collect, core, gateway, sme-recon, business-suite, escrow, decisioning]
 consumed_by: [omni-channel, insights, business-suite, sacco]
-review_ids: [FS-019, FS-020, FS-045, FS-088, FS-136, FS-137, FS-138, FS-139, FS-140, FS-141, FS-320, FS-354, FS-388, FS-400, FS-407, FS-423, FS-431, FS-435, FS-447, FS-453, FS-496, FS-499, FS-500, FS-522, FS-516, FS-517, FS-518, FS-519, FS-531, FS-532, FS-582, FS-581, FS-602, FS-618, FS-619, FS-625, FS-629, FS-764, FS-769, FS-812, FS-983, FS-989, FS-995, FS-996, FS-1069]
-last_reviewed: 2026-11-05
+review_ids: [FS-019, FS-020, FS-045, FS-088, FS-136, FS-137, FS-138, FS-139, FS-140, FS-141, FS-320, FS-354, FS-388, FS-400, FS-407, FS-423, FS-431, FS-435, FS-447, FS-453, FS-496, FS-499, FS-500, FS-522, FS-516, FS-517, FS-518, FS-519, FS-531, FS-532, FS-582, FS-581, FS-602, FS-618, FS-619, FS-625, FS-629, FS-764, FS-769, FS-812, FS-983, FS-989, FS-995, FS-996, FS-1069, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Kapu MFI
@@ -246,7 +246,7 @@ approval engine decides (docs/specs/approval-engine.md); Fineract records
 
 ## 9 · Deployment
 
-Hosted by us, one tenant per MFI, on Liquid's Azure Stack (FS-032). A
+Hosted by us, one tenant per MFI, on Liquid's OpenStack cloud (FS-032). A
 three-person lender will not run its own infrastructure. Shared platform
 services as in docs/architecture/README.md §6. The MFI PRD calls it sales-led and
 ops-provisioned through Odoo CRM.

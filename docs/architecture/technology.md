@@ -6,8 +6,8 @@ status: draft
 released: 2026.10.15
 owner: Solution architect
 classification: Internal
-review_ids: [FS-217, FS-403, FS-464, FS-693, FS-694, FS-695, FS-697, FS-698, FS-699, FS-700, FS-701, FS-703, FS-705, FS-712, FS-750, FS-759, FS-792, FS-896, FS-932, FS-970, FS-1041, FS-1042, FS-1093, FS-1187]
-last_reviewed: 2026-11-11
+review_ids: [FS-217, FS-403, FS-464, FS-693, FS-694, FS-695, FS-697, FS-698, FS-699, FS-700, FS-701, FS-703, FS-705, FS-712, FS-750, FS-759, FS-792, FS-896, FS-932, FS-970, FS-1041, FS-1042, FS-1093, FS-1187, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Technology: the register of components we run
@@ -62,7 +62,7 @@ yet tried) · *Bought* (commercial, chosen with its supplier). All checked
 
 | Component | Role | Licence | Governed by | Verdict | Alternatives | Why |
 |---|---|---|---|---|---|---|
-| Provider protection | A managed firewall in front of the edge, and flood protection (SE-03, FS-1093) | Commercial | Liquid | Bought; the product to confirm with Liquid (Azure Firewall is not offered on Azure Stack Hub) | — | Only the provider can absorb a flood before it reaches us |
+| Provider protection | A managed firewall in front of the edge, and flood protection (SE-03, FS-1093) | Commercial | Liquid | Bought; the product to confirm with Liquid (on its OpenStack cloud, FS-1243) | — | Only the provider can absorb a flood before it reaches us |
 | Envoy Gateway and Envoy | The edge proxy and its control (SE-02) | Apache-2.0 | CNCF (Envoy, graduated) | Trial, the default | APISIX; Kong, out (its open-source edition stopped at 3.9.1 in March 2025) | The Kubernetes Gateway API; the same Envoy that Cilium runs; the CNCF default (FS-698) |
 | Coraza | Web application firewall, OWASP Core Rule Set v4 (SE-01) | Apache-2.0 | OWASP | Keep; called by Envoy as an external processor, measured in the trial | ModSecurity (OWASP, not built for Envoy); a provider's WAF in front, as an extra layer | The rule set is the asset; Coraza's own WASM filter warns of memory and speed issues (FS-699) |
 | Envoy's rate-limit service, with Valkey | Shared counts per client | Apache-2.0; BSD-3 | Envoy; Linux Foundation | Trial, with the gateway | Redis, now under AGPL, SSPL or its own licence | Valkey keeps a permissive licence |
@@ -84,7 +84,7 @@ yet tried) · *Bought* (commercial, chosen with its supplier). All checked
 | CloudNativePG's Barman Cloud plugin | Database backups and the continuous archive (SE-10, SE-22) | Apache-2.0 | CloudNativePG | Change: replaces pgBackRest | pgBackRest, archived in April 2026 when its sponsor was sold, then revived; its plugin for CloudNativePG at 0.0.3 | The operator's own, supported path (FS-699) |
 | Apache Kafka, run by Strimzi | The event bus | Apache-2.0 | Apache Software Foundation; CNCF (Strimzi) | Keep; no cluster at site B under cold or warm standby (FS-694) | NATS JetStream; RabbitMQ | Ordered, replayable, the outbox in front of it |
 | Event schemas in the code repository | JSON Schema and AsyncAPI files, checked in the pipeline | — | Dibon | Change: no runtime registry in R1 | Apicurio, on PostgreSQL, when outside parties consume our events; Karapace; Confluent's registry (its licence fails §6.1) | The same protection with nothing to run (FS-697) |
-| Ceph through Rook; Azure Blob | Object storage: the document vault, Odoo's files | LGPL (Ceph), Apache-2.0 (Rook); commercial (Blob) | Ceph Foundation; CNCF (graduated); Microsoft | Keep | MinIO (AGPL) | On premises and on Liquid's Azure Stack (FS-500) |
+| Ceph through Rook; Liquid's S3-compatible storage; Azure Blob | Object storage: the document vault, Odoo's files | LGPL (Ceph), Apache-2.0 (Rook); commercial (Blob) | Ceph Foundation; CNCF (graduated); Microsoft | Keep | MinIO (AGPL) | On premises and on Liquid's OpenStack cloud (FS-500) |
 | Debezium | Change-data capture from an institution's own core into recon, in integrated mode (recon §3) | Apache-2.0 | The Debezium project; its governance to confirm at evaluation | Evaluate, with the first integrated-mode institution (FS-792) | The core's own extracts, nightly; a vendor's replication tool | Reads the core's log, so no load on its tables and nothing missed between extracts |
 | Valkey | The shadow ledger's balances in memory (recon §12) | BSD-3 | Linux Foundation | Keep (also the gateway's rate limits) | Redis, now AGPL | One in-memory store for the platform, under a permissive licence |
 
@@ -112,7 +112,7 @@ yet tried) · *Bought* (commercial, chosen with its supplier). All checked
 | Component | Role | Licence | Governed by | Verdict | Alternatives | Why |
 |---|---|---|---|---|---|---|
 | RKE2 | Kubernetes (SE-04) | Apache-2.0 | SUSE | Keep | Talos Linux (MPL-2.0); kubeadm | Hardened to the CIS Benchmarks by default |
-| OpenTofu, with cloud-init | Infrastructure as code: networks, machines, clusters, permissions and budgets, on Azure and Azure Stack; cloud-init installs RKE2 on the machines | MPL-2.0 (OpenTofu); Apache-2.0 or GPL-3.0 (cloud-init) | Linux Foundation; Canonical | Keep (FS-932) | Terraform (Business Source License since 2023, as Vault); Bicep (Azure only); Pulumi | Terraform's language and providers, under an open licence; its state never in git, kept in Azure storage signed into with Entra |
+| OpenTofu, with cloud-init | Infrastructure as code: networks, machines, clusters, permissions and budgets, on Azure and on Liquid's OpenStack cloud; cloud-init installs RKE2 on the machines | MPL-2.0 (OpenTofu); Apache-2.0 or GPL-3.0 (cloud-init) | Linux Foundation; Canonical | Keep (FS-932) | Terraform (Business Source License since 2023, as Vault); Bicep (Azure only); Pulumi | Terraform's language and providers, under an open licence; its state never in git, kept in Azure storage signed into with Entra |
 | Cilium | Network, policy, encryption between services (SE-05) | Apache-2.0 | CNCF (graduated) | Keep | Calico | Default deny, with Envoy inside |
 | Cilium's egress gateway | The rails' calls to each rail, from fixed addresses and to that rail's hosts only (rails rule 11) | Apache-2.0 | CNCF (Cilium, graduated) | Trial, with Cilium | An Envoy egress proxy | Cilium is already the network layer; a second proxy only if per-host policy needs one (FS-1187) |
 | cert-manager | Certificates, issued and renewed (SE-09) | Apache-2.0 | CNCF (graduated) | Keep | — | The standard |

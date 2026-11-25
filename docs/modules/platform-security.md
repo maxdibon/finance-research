@@ -10,8 +10,8 @@ classification: Internal
 audience: [bank, sacco, mfi, psp, imt, fintech]
 depends_on: [access, recon-observability]
 consumed_by: []
-review_ids: [FS-459, FS-460, FS-461, FS-462, FS-463, FS-464, FS-466, FS-468, FS-470, FS-471, FS-503, FS-588, FS-633, FS-636, FS-638, FS-639, FS-640, FS-645, FS-651, FS-655, FS-656, FS-661, FS-698, FS-699, FS-701, FS-711, FS-712, FS-775, FS-777, FS-793, FS-896, FS-1089, FS-1093, FS-1100, FS-1099, FS-1239, FS-1242]
-last_reviewed: 2026-11-24
+review_ids: [FS-459, FS-460, FS-461, FS-462, FS-463, FS-464, FS-466, FS-468, FS-470, FS-471, FS-503, FS-588, FS-633, FS-636, FS-638, FS-639, FS-640, FS-645, FS-651, FS-655, FS-656, FS-661, FS-698, FS-699, FS-701, FS-711, FS-712, FS-775, FS-777, FS-793, FS-896, FS-1089, FS-1093, FS-1100, FS-1099, FS-1239, FS-1242, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Platform Security
@@ -26,7 +26,7 @@ OpenBao for secrets, encryption, audit, traceability), but nothing is
 built, and the perimeter, the cluster, backup, endpoints, vulnerability
 management, the build pipeline and round-the-clock detection were not
 designed at all (FS-460). This module designs them, on open source we can
-run the same way on Liquid's Azure Stack, on a customer's premises or
+run the same way on Liquid's OpenStack cloud, on a customer's premises or
 self-managed, with managed detection bought in where we cannot staff it.
 
 ## 2 · Who it is for
@@ -58,7 +58,7 @@ not go live on less.
 |---|---|---|---|---|
 | SE-01 | A web application firewall in front of every public endpoint (Coraza with the OWASP core rule set, called by the edge proxy as an external processor; FS-699) | Planned | FS-459, FS-464 | 1 |
 | SE-02 | An API gateway (Envoy Gateway, decided by a trial against Apache APISIX, FS-698; docs/architecture/flows.md §1) with rate limits per client, and financial-grade API profiles through access (FAPI 2.0, AC-04) | Planned | FS-464 | 1 |
-| SE-03 | In front of every instance, the hosting provider's managed firewall and its protection from denial-of-service attacks: from the internet, only the edge's listeners are reachable, everything else (administration included) closed there, floods absorbed there | Planned | FS-464, FS-1093. Liquid's service; the product to confirm with it (PT-01): Azure Firewall is not offered on Azure Stack Hub | 1 |
+| SE-03 | In front of every instance, the hosting provider's managed firewall and its protection from denial-of-service attacks: from the internet, only the edge's listeners are reachable, everything else (administration included) closed there, floods absorbed there | Planned | FS-464, FS-1093. Liquid's service; the product to confirm with it (PT-01), on its OpenStack cloud (FS-1243) | 1 |
 | SE-04 | Kubernetes built and checked to the CIS Benchmarks (RKE2), the check run on every change | Planned | FS-461, FS-464 | 1 |
 | SE-05 | Network traffic denied by default between workloads (Cilium), each service with its own identity (SPIFFE/SPIRE), and encrypted between services | Planned | FS-464; the same identity signs traceability events (recon RO-23) | 1 |
 | SE-06 | Admission rules (Kyverno): only signed images from our registry, no privileged workloads | Planned | FS-464 | 1 |
@@ -279,12 +279,36 @@ the clock; Restricted values never enter one (architecture §7).
 
 ## 9 · Deployment
 
-The same build on Liquid's Azure Stack, on a customer's premises or
-self-managed: on Azure Stack we use only compute and Blob storage, and run
-everything else ourselves, because the Stack's database and Kubernetes
-services are deprecated or discontinued and its monitoring sends data to
-public Azure outside Kenya (FS-461). Managed detection telemetry is the one
-flow that may leave; it is named in §7.
+The same build on Liquid's OpenStack cloud, on a customer's premises or
+self-managed. Liquid has decommissioned Azure Stack Hub and runs OpenStack
+on KVM, with Virtuozzo as its technology partner: virtual machines,
+Kubernetes as a service, S3-compatible object storage and block storage,
+with databases as a service to come (Liquid, 25 November 2026; FS-1243).
+We use its machines, block storage and object storage, and run everything
+else ourselves (PostgreSQL, OpenBao, monitoring), so that every service,
+and what it records about itself, stays in Kenya (FS-461). Managed
+detection telemetry is the one flow that may leave; it is named in §7.
+
+**To settle: our own Kubernetes on Liquid's machines, or Liquid's
+Kubernetes as a service** (FS-1243). Today we run our own (RKE2), as the
+trial does on public Azure, so the same build runs on Azure, on Liquid
+and on an institution's premises. What we need from Liquid to decide:
+
+| # | To learn about its managed Kubernetes | Why it matters to us |
+|---|---|---|
+| K1 | Where the control plane runs, who operates it, and from where | Every part of the service in Kenya, and who can reach it |
+| K2 | Its Kubernetes versions, how soon it follows upstream, and who decides when a cluster is upgraded | Our releases are tested on pinned versions |
+| K3 | Whether we may harden it as our baseline asks (the CIS profile, pod security, audit policy) and install our operators (CloudNativePG, Keycloak's, OpenBao's) with the rights they need | The same controls as on our own clusters |
+| K4 | Its network layer: network policies enforced between namespaces, a private API endpoint, nothing open to the internet | One institution kept from another on a shared cluster (architecture §9) |
+| K5 | The control plane's audit logs: ours to read, kept in Kenya, for how long | A regulator's inspection, and our own detection |
+| K6 | Node pools: one per institution or per tier, their operating system, and whether we may reach a node | Co-hosting and the larger institutions' own clusters |
+| K7 | Backups of the cluster's own state (etcd), and how a cluster is rebuilt | Our recovery objectives (§3) |
+| K8 | Its availability commitment and support times, and its price against the same machines run by us | What it saves us, in money and in on-call time |
+| K9 | Whether it is CNCF-conformant and how we leave it | The same build elsewhere, and an exit |
+
+How we will judge it: the same build everywhere and a clean exit (K9,
+K2); the controls and the audit trail no weaker than on our own
+clusters (K3 to K5); every part in Kenya (K1); then what it saves (K8).
 
 ## 10 · What it does not do
 

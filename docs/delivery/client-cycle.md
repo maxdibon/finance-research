@@ -6,8 +6,8 @@ status: living
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-1192, FS-1193, FS-1196]
-last_reviewed: 2026-11-14
+review_ids: [FS-1192, FS-1193, FS-1196, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Each client's cycle
@@ -82,10 +82,12 @@ rules and the transaction model are (rules as data).
 | A client's test | Public Azure while hosting in Kenya is settled; then Kenya | Made up on Azure; real only in Kenya | The test period | Ops, by pull request |
 | Production | Kenya: site A and site B (deployment) | Real | Until the service ends | The change authority (ways-of-working §4) |
 
-**Build only on what Liquid's Azure Stack will also run** (FS-1192):
-Kubernetes, Flux, CloudNativePG, Kafka, OpenBao and Keycloak in the
-cluster, storage the cluster mounts; no Azure platform service that Azure
-Stack lacks. Otherwise the move to Kenya is a rebuild, not a redeploy.
+**Build only on what Liquid's OpenStack cloud will also run** (FS-1192,
+FS-1243): Kubernetes, Flux, CloudNativePG, Kafka, OpenBao and Keycloak in
+the cluster, storage the cluster mounts, and S3-compatible object
+storage; no Azure platform service, since Liquid offers machines, block
+and object storage and Kubernetes, not Azure's services. Otherwise the
+move to Kenya is a rebuild, not a redeploy.
 
 ## 4 · Release
 

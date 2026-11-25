@@ -9,8 +9,8 @@ classification: Internal
 audience: [bank, sacco, mfi, psp, imt, sme, fintech]
 depends_on: [access]
 consumed_by: [mfi, sacco, gateway, escrow, mandates, recon-observability, sme-recon, collect, core, crb, financial-crime, omni-channel, access, business-suite, identity]
-review_ids: [FS-147, FS-148, FS-149, FS-150, FS-152, FS-153, FS-155, FS-156, FS-158, FS-159, FS-160, FS-161, FS-162, FS-163, FS-164, FS-165, FS-166, FS-416, FS-419, FS-487, FS-532, FS-533, FS-648, FS-663]
-last_reviewed: 2026-10-08
+review_ids: [FS-147, FS-148, FS-149, FS-150, FS-152, FS-153, FS-155, FS-156, FS-158, FS-159, FS-160, FS-161, FS-162, FS-163, FS-164, FS-165, FS-166, FS-416, FS-419, FS-487, FS-532, FS-533, FS-648, FS-663, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Messaging
@@ -214,7 +214,7 @@ more than the channel did:
 
 ## 9 · Deployment
 
-Part of the shared platform, on Liquid's Azure Stack (FS-032). SMPP
+Part of the shared platform, on Liquid's OpenStack cloud (FS-032). SMPP
 connections to the Kenyan operators come from our in-country deployment.
 Each other country uses its partners until volume justifies direct
 connections and the licence that requires.

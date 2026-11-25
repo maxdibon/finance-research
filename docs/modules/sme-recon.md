@@ -9,8 +9,8 @@ classification: Internal
 audience: [sme, fintech]
 depends_on: [access, recon-observability, rails, mandates, messaging, gateway, crb]
 consumed_by: [business-suite, insights, mfi, identity, treasury]
-review_ids: [FS-026, FS-027, FS-028, FS-033, FS-036, FS-037, FS-038, FS-095, FS-124, FS-125, FS-127, FS-130, FS-131, FS-132, FS-133, FS-134, FS-135, FS-439, FS-441, FS-522, FS-1033, FS-1186]
-last_reviewed: 2026-11-11
+review_ids: [FS-026, FS-027, FS-028, FS-033, FS-036, FS-037, FS-038, FS-095, FS-124, FS-125, FS-127, FS-130, FS-131, FS-132, FS-133, FS-134, FS-135, FS-439, FS-441, FS-522, FS-1033, FS-1186, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # SME Recon
@@ -209,7 +209,7 @@ is an allocation the accountant makes, not one the engine guesses.
 
 ## 9 · Deployment
 
-A multi-tenant service we operate on Liquid's Azure Stack (FS-032), with
+A multi-tenant service we operate on Liquid's OpenStack cloud (FS-032), with
 one connector per ERP. **Whether the Odoo wrapper is an installed module
 or uses Odoo's external API decides which Odoo customers we can serve.**
 Hosted Odoo Online may not allow custom modules, and its external API may

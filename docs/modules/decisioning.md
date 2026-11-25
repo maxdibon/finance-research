@@ -10,8 +10,8 @@ classification: Internal
 audience: [bank, sacco, mfi, fintech]
 depends_on: [core, recon-observability, identity, mandates, access]
 consumed_by: [mfi, sacco]
-review_ids: [FS-522, FS-581, FS-582, FS-583, FS-584]
-last_reviewed: 2026-10-16
+review_ids: [FS-522, FS-581, FS-582, FS-583, FS-584, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Decisioning
@@ -175,7 +175,7 @@ model. The product cannot tell which, and does not need to.
 
 ## 9 · Deployment
 
-In the institution's own instance, on-prem or on Liquid's Azure Stack
+In the institution's own instance, on-prem or on Liquid's OpenStack cloud
 (FS-032). No data leaves it. A model hosted by a third party, if one is
 ever proposed for DE-06, is named here first, with its data class.
 

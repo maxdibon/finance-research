@@ -6,8 +6,8 @@ status: living
 released: 2026.10.16
 owner: Solution architect
 classification: Internal
-review_ids: [FS-572, FS-627, FS-631, FS-633, FS-639, FS-641, FS-647, FS-660, FS-714, FS-719, FS-720, FS-744, FS-745, FS-753, FS-771, FS-806, FS-960, FS-962, FS-973, FS-1006, FS-1012, FS-1021, FS-1032, FS-1037, FS-1047, FS-1045, FS-1050, FS-1053, FS-1074, FS-1076, FS-1079, FS-1087, FS-1097, FS-1171, FS-1207, FS-1234]
-last_reviewed: 2026-11-23
+review_ids: [FS-572, FS-627, FS-631, FS-633, FS-639, FS-641, FS-647, FS-660, FS-714, FS-719, FS-720, FS-744, FS-745, FS-753, FS-771, FS-806, FS-960, FS-962, FS-973, FS-1006, FS-1012, FS-1021, FS-1032, FS-1037, FS-1047, FS-1045, FS-1050, FS-1053, FS-1074, FS-1076, FS-1079, FS-1087, FS-1097, FS-1171, FS-1207, FS-1234, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Overview — what we offer, and where everything is
@@ -68,7 +68,7 @@ regulated framework, through a partner bank (FS-045). We stay a platform
 for licensed institutions; Dibon does not become a bank (FS-379).
 
 Kenya is our home market. Uganda, Tanzania, Rwanda, Zambia, Zimbabwe and
-Nigeria are ready markets, following Liquid's Azure Stack footprint
+Nigeria are ready markets, following Liquid's OpenStack cloud footprint
 (FS-105, FS-371). Each country brings its own licence, data rules and
 partners (FS-109; docs/market/partners.md; docs/governance/compliance.md).
 

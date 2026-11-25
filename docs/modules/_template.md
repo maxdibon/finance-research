@@ -12,8 +12,8 @@ classification: Internal      # Public | Internal | Confidential
 audience: [bank, sacco, mfi, psp, imt, sme, fintech]   # who a pack may include this for
 depends_on: []                # module ids this needs (shared services, rails)
 consumed_by: []               # module ids that use this
-review_ids: []                # REVIEW.md ids that bear on this module
-last_reviewed: 2026-10-16
+review_ids: [FS-1243]                # REVIEW.md ids that bear on this module
+last_reviewed: 2026-11-25
 ---
 
 <!--
@@ -161,7 +161,7 @@ Never written as though there is one rail.
 
 ## 9 · Deployment
 
-On-prem or Liquid Azure Stack (FS-032). Anything that would leave that
+On-prem or Liquid's OpenStack cloud (FS-032). Anything that would leave that
 boundary is named here, with its data class.
 
 ## 10 · What it does not do

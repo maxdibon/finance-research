@@ -9,8 +9,8 @@ classification: Internal
 audience: [bank, sacco, mfi, psp, sme, fintech]
 depends_on: [access, messaging, rails]
 consumed_by: [mfi, sacco, collect, gateway, sme-recon, escrow, recon-observability, core, crb, financial-crime, omni-channel, business-suite, insights, identity, decisioning, treasury]
-review_ids: [FS-042, FS-046, FS-097, FS-122, FS-132, FS-138, FS-142, FS-143, FS-144, FS-145, FS-146, FS-402, FS-416, FS-449, FS-453, FS-494, FS-495, FS-498, FS-497, FS-561, FS-582, FS-987, FS-1058, FS-1171]
-last_reviewed: 2026-11-11
+review_ids: [FS-042, FS-046, FS-097, FS-122, FS-132, FS-138, FS-142, FS-143, FS-144, FS-145, FS-146, FS-402, FS-416, FS-449, FS-453, FS-494, FS-495, FS-498, FS-497, FS-561, FS-582, FS-987, FS-1058, FS-1171, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Mandates — signing and debit
@@ -197,7 +197,7 @@ The build specification for R1 is docs/specs/approval-engine.md (FS-495).
 ## 9 · Deployment
 
 Part of the shared platform, inside each deployment (docs/architecture/README.md
-§6). On-prem or on Liquid's Azure Stack (FS-032).
+§6). On-prem or on Liquid's OpenStack cloud (FS-032).
 
 ## 10 · What it does not do
 

@@ -10,8 +10,8 @@ classification: Internal
 audience: [bank, sacco, mfi, fintech, sme]
 depends_on: [mandates, messaging, recon-observability, identity, access]
 consumed_by: [mfi, sacco, sme-recon]
-review_ids: [FS-004, FS-005, FS-019, FS-020, FS-022, FS-137, FS-186, FS-187, FS-188, FS-189, FS-190, FS-191, FS-447]
-last_reviewed: 2026-10-16
+review_ids: [FS-004, FS-005, FS-019, FS-020, FS-022, FS-137, FS-186, FS-187, FS-188, FS-189, FS-190, FS-191, FS-447, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # CRB — credit bureau connections
@@ -179,7 +179,7 @@ decision used, or a person's bureau history as our own record.
 
 ## 9 · Deployment
 
-Part of the shared platform, on Liquid's Azure Stack (FS-032). Bureau
+Part of the shared platform, on Liquid's OpenStack cloud (FS-032). Bureau
 connections come from our in-country deployment.
 
 ## 10 · What it does not do

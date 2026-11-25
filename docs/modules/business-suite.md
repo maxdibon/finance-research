@@ -10,8 +10,8 @@ classification: Internal
 audience: [bank, sacco, mfi, psp, imt, sme, fintech]
 depends_on: [access, messaging, sme-recon, mandates, insights, sacco, mfi, identity]
 consumed_by: [insights, mfi, treasury]
-review_ids: [FS-293, FS-294, FS-295, FS-296, FS-002, FS-025, FS-026, FS-036, FS-131, FS-145, FS-156, FS-172, FS-280, FS-281, FS-282, FS-288, FS-289, FS-290, FS-291, FS-292, FS-336, FS-499, FS-522, FS-518, FS-521, FS-527, FS-532, FS-606, FS-608, FS-618, FS-644, FS-769, FS-770, FS-772, FS-777, FS-805, FS-970, FS-965, FS-996, FS-1011, FS-1021, FS-1056, FS-1058, FS-1183]
-last_reviewed: 2026-11-11
+review_ids: [FS-293, FS-294, FS-295, FS-296, FS-002, FS-025, FS-026, FS-036, FS-131, FS-145, FS-156, FS-172, FS-280, FS-281, FS-282, FS-288, FS-289, FS-290, FS-291, FS-292, FS-336, FS-499, FS-522, FS-518, FS-521, FS-527, FS-532, FS-606, FS-608, FS-618, FS-644, FS-769, FS-770, FS-772, FS-777, FS-805, FS-970, FS-965, FS-996, FS-1011, FS-1021, FS-1056, FS-1058, FS-1183, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Business Suite, on Odoo and Zoho
@@ -165,7 +165,7 @@ accounts, or a ledger of funds that a core already holds.
   an SME that stays on Community goes without them (docs/architecture/README.md
   §8, FS-644). Whether the Enterprise
   Agreement limits serving internal work through them is open (FS-036).
-- **Hosting:** on OLP, to be hosted on Liquid's Azure Stack so that data
+- **Hosting:** on OLP, to be hosted on Liquid's OpenStack cloud so that data
   stays in-country (FS-289, FS-293).
 - **Data:** customers, invoices and tickets are Confidential. Signed
   documents may carry ID numbers, which are Restricted.
@@ -184,7 +184,7 @@ accounts, or a ledger of funds that a core already holds.
 ## 9 · Deployment
 
 Odoo Enterprise, run and managed on **OLP** (Odoo Launch Pad), Dibon's own Odoo management
-platform (BS-11). OLP is to be hosted locally on Liquid's Azure Stack
+platform (BS-11). OLP is to be hosted locally on Liquid's OpenStack cloud
 (FS-289, FS-293). On a customer's premises where it requires. Odoo's own cloud is
 not the default: it holds data abroad.
 

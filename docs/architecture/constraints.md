@@ -7,8 +7,8 @@ law: LR-11
 released: 2026.10.16
 owner: Solution architect
 classification: Internal
-review_ids: [FS-649, FS-1187]
-last_reviewed: 2026-11-11
+review_ids: [FS-649, FS-1187, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Constraints we design within
@@ -23,7 +23,7 @@ What the architecture may not change, and where each comes from
 | Personal data stays in Kenya unless a transfer is lawful | Data Protection Act (law register LR-17) | Hosting; channels; the insights model |
 | A bank's material outsourcing needs CBK's approval; Saccos' vendors meet SASRA's terms | compliance LC-08, LC-05 | The approval pack; the access register (SE-26) |
 | Lenders' conduct and pricing rules | CBK lender regulations 2026 (law register LR-03) | Lender rules; messaging; the collection ladder |
-| In-country hosting on Liquid's Azure Stack, for now | FS-032; partners PT-01 | [Deployment](deployment.md) |
+| In-country hosting on Liquid's OpenStack cloud, for now | FS-032; partners PT-01 | [Deployment](deployment.md) |
 | Licences we may use | [README](README.md) §6.1 | Every component chosen |
 | Odoo Enterprise, priced per internal user | README §8; FS-036, FS-644 | Portal users, Sign, API accounts |
 | An institution's core stays authoritative | README §4 | Integrated mode first |

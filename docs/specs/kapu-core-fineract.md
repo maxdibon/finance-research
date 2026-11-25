@@ -12,8 +12,8 @@ depends_on: [access-keycloak, event-bus-kafka, transactions]
 used_by: [approval-engine, lender-rules, end-of-day-runner, recon, lending-service, deposits-service, product-versions]
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-136, FS-139, FS-185, FS-625, FS-626, FS-630, FS-634, FS-642, FS-667, FS-674, FS-792, FS-793, FS-802, FS-965, FS-983, FS-1050, FS-1053, FS-1054, FS-1056, FS-1058, FS-1069, FS-1154, FS-1188, FS-1236]
-last_reviewed: 2026-11-24
+review_ids: [FS-136, FS-139, FS-185, FS-625, FS-626, FS-630, FS-634, FS-642, FS-667, FS-674, FS-792, FS-793, FS-802, FS-965, FS-983, FS-1050, FS-1053, FS-1054, FS-1056, FS-1058, FS-1069, FS-1154, FS-1188, FS-1236, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Kapu Core on Apache Fineract — component specification
@@ -40,7 +40,7 @@ the law allows, and Fineract records the result.
 | KC-07 | End of day, run by the end-of-day runner (end-of-day-runner) | Yes |
 | KC-08 | Maker-checker through the approval engine, not Fineract's own | Yes |
 | KC-09 | Mobile-money repayments posted in real time | Yes, M-Pesa; Airtel Money and T-Kash later |
-| KC-12 | Hosted per institution, isolated, on Liquid's Azure Stack | Yes |
+| KC-12 | Hosted per institution, isolated, on Liquid's OpenStack cloud | Yes |
 | KC-15 | Working days and holidays set from the business calendar | Yes |
 | MF-09 | Restructuring: reschedule, refinance, top-up (§6) | Yes |
 | MF-22 | The regulated repayment order, as a product setting (§4) | Yes |
@@ -93,7 +93,7 @@ FS-185. Groups (KC-01, later).
 - **No fork.** Anything Fineract lacks is added through its documented
   custom modules (custom services, business steps, transaction
   processors), never by changing its code.
-- **Hosting:** one Fineract per institution on Liquid's Azure Stack in
+- **Hosting:** one Fineract per institution on Liquid's OpenStack cloud in
   Kenya (KC-12), with PostgreSQL (architecture §6). Tenant time zone
   Africa/Nairobi (§7).
 - **Sign-in:** Keycloak's tokens, through Fineract's "OIDC federation"

@@ -12,8 +12,8 @@ depends_on: [access-keycloak, event-bus-kafka]
 used_by: [lending-service, back-office, lending-partners]
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-491, FS-500, FS-525, FS-527, FS-532, FS-537, FS-1022, FS-1069, FS-1070, FS-1071, FS-1072, FS-1073, FS-1140, FS-1148]
-last_reviewed: 2026-11-09
+review_ids: [FS-491, FS-500, FS-525, FS-527, FS-532, FS-537, FS-1022, FS-1069, FS-1070, FS-1071, FS-1072, FS-1073, FS-1140, FS-1148, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # The document vault — build specification
@@ -239,8 +239,9 @@ events: they go to the access log (§7).
 
 ## 9 · Storage and recovery
 
-- **Object storage:** Ceph through Rook on premises, Azure Blob on Azure
-  Stack in the cloud (technology register), a bucket per institution,
+- **Object storage:** Ceph through Rook on premises, Liquid's
+  S3-compatible object storage in its cloud, Azure Blob on public Azure
+  (technology register), a bucket per institution,
   versioned and locked per file until its clock ends (rule 8).
 - **Site B:** each bucket replicated, versioned and locked; at most 15
   minutes behind (deployment §2, row 4). A file deleted at its clock is
@@ -296,9 +297,10 @@ events: they go to the access log (§7).
 
 **For the owner:**
 
-1. **Object lock on Azure Stack Hub:** whether its Blob storage locks a
-   file for a retention set per file, as rule 8 needs; if not, the lock
-   is the vault's own, and weaker (a question for Liquid, FS-048).
+1. **Object Lock on Liquid's S3-compatible storage** (Azure Stack Hub is
+   decommissioned, FS-1243): whether it locks a file for a retention set
+   per file, as rule 8 needs, and holds against the operator too; if not,
+   the lock is the vault's own, and weaker (a question for Liquid, FS-048).
 2. **How long a link lives:** proposed 15 minutes and one use; the
    quarantine's 7 days likewise proposed.
 

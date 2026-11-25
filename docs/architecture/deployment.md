@@ -6,8 +6,8 @@ status: draft
 released: 2026.10.15
 owner: Solution architect
 classification: Internal
-review_ids: [FS-032, FS-359, FS-466, FS-491, FS-645, FS-649, FS-651, FS-655, FS-656, FS-657, FS-658, FS-659, FS-660, FS-691, FS-692, FS-693, FS-694, FS-701, FS-703, FS-775, FS-896, FS-1032, FS-1037, FS-1094, FS-1187]
-last_reviewed: 2026-11-11
+review_ids: [FS-032, FS-359, FS-466, FS-491, FS-645, FS-649, FS-651, FS-655, FS-656, FS-657, FS-658, FS-659, FS-660, FS-691, FS-692, FS-693, FS-694, FS-701, FS-703, FS-775, FS-896, FS-1032, FS-1037, FS-1094, FS-1187, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Deployment: sites, the fleet, and what is central
@@ -171,7 +171,7 @@ the active site only.
 | 1 | Databases: Fineract, every service's, Keycloak's, the approval engine's, Odoo's | CloudNativePG: a primary and a synchronous standby, so a server's loss loses nothing | A replica cluster streaming asynchronously, and every WAL segment archived to site B's object storage (SE-22) | 5 minutes | Minutes, to promote | Lag under 60 seconds; paged at 3 minutes, before the 5-minute objective is at risk | Promoted; the last transaction it applied marks the start of the loss window |
 | 2 | Event bus | Three brokers, each message on three | Nothing: every service's outbox keeps each published event 7 days, in its database (1) | As its database | Minutes, to build a cluster from code | Outbox age under 5 minutes | A fresh cluster built from GitOps; the relays republish 7 days of events, and consumers skip any they have applied (event-bus-kafka §6, FS-694) |
 | 3 | OpenBao | Three nodes, its data in PostgreSQL | With the databases (1) | As the databases | Minutes, then unsealed | As the databases | Started against the promoted database; unsealed with site B's own key, not the backup keys, which are for the offline copy (§4) (FS-693) |
-| 4 | Object storage: the vault's files, Odoo's filestore | Ceph, or Azure Blob | Bucket replication, versioned and locked against deletion at site B | 15 minutes for the vault; 1 hour for Odoo's files (tier 2) | None: already there | Backlog under 15 minutes | Site B's buckets used |
+| 4 | Object storage: the vault's files, Odoo's filestore | Ceph, Liquid's S3-compatible storage, or Azure Blob | Bucket replication, versioned and locked against deletion at site B | 15 minutes for the vault; 1 hour for Odoo's files (tier 2) | None: already there | Backlog under 15 minutes | Site B's buckets used |
 | — | Images, manifests, configuration | Dibon central's registry and GitOps | Both sites pull the same signed images | — | Minutes | — | The active-site setting switched in GitOps |
 
 **What we promise, and what we watch:**

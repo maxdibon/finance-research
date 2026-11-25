@@ -9,8 +9,8 @@ classification: Internal
 audience: [bank, sacco, mfi, psp, imt, sme, fintech]
 depends_on: [messaging, identity]
 consumed_by: [mandates, messaging, rails, recon-observability, identity, financial-crime, core, collect, gateway, mfi, sacco, sme-recon, escrow, crb, omni-channel, insights, business-suite, platform-security, decisioning]
-review_ids: [FS-132, FS-142, FS-144, FS-156, FS-159, FS-170, FS-193, FS-194, FS-195, FS-196, FS-197, FS-198, FS-201, FS-206, FS-449, FS-491, FS-498, FS-503, FS-504, FS-588, FS-618, FS-642, FS-675, FS-812]
-last_reviewed: 2026-10-14
+review_ids: [FS-132, FS-142, FS-144, FS-156, FS-159, FS-170, FS-193, FS-194, FS-195, FS-196, FS-197, FS-198, FS-201, FS-206, FS-449, FS-491, FS-498, FS-503, FS-504, FS-588, FS-618, FS-642, FS-675, FS-812, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Access — login, roles and step-up
@@ -165,7 +165,7 @@ system it federates to.
 
 ## 9 · Deployment
 
-Keycloak on Kubernetes through its operator, on Liquid's Azure Stack or on
+Keycloak on Kubernetes through its operator, on Liquid's OpenStack cloud or on
 an institution's premises (FS-032). Highly available; its outage would stop
 every login.
 

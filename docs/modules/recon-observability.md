@@ -9,8 +9,8 @@ classification: Internal
 audience: [bank, sacco, mfi, psp, imt, fintech]
 depends_on: [access, rails, messaging, mandates]
 consumed_by: [collect, gateway, mfi, sacco, sme-recon, financial-crime, core, escrow, crb, rails, insights, platform-security, decisioning, treasury]
-review_ids: [FS-011, FS-012, FS-038, FS-063, FS-095, FS-096, FS-097, FS-098, FS-099, FS-100, FS-101, FS-102, FS-103, FS-388, FS-390, FS-405, FS-418, FS-421, FS-431, FS-445, FS-453, FS-532, FS-509, FS-510, FS-585, FS-618, FS-101, FS-633, FS-634, FS-635, FS-699, FS-700, FS-767, FS-792, FS-793, FS-812, FS-1171]
-last_reviewed: 2026-11-11
+review_ids: [FS-011, FS-012, FS-038, FS-063, FS-095, FS-096, FS-097, FS-098, FS-099, FS-100, FS-101, FS-102, FS-103, FS-388, FS-390, FS-405, FS-418, FS-421, FS-431, FS-445, FS-453, FS-532, FS-509, FS-510, FS-585, FS-618, FS-101, FS-633, FS-634, FS-635, FS-699, FS-700, FS-767, FS-792, FS-793, FS-812, FS-1171, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Recon & Observability
@@ -235,7 +235,7 @@ zero, and that is what closing the day means.
 ## 9 · Deployment
 
 Cloud-native on Kubernetes, as the July proposal describes. It will run
-on the customer's premises or on Liquid's Azure Stack (FS-032). For an
+on the customer's premises or on Liquid's OpenStack cloud (FS-032). For an
 institution it will sit beside the core. For Kapu products it will run
 once, shared, inside Kapu's own deployment. On-call runs
 beside it on GoAlert, as proposed in docs/specs/observability-grafana.md

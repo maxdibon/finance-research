@@ -12,8 +12,8 @@ depends_on: [access-keycloak, observability-grafana]
 used_by: []
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-458, FS-459, FS-464, FS-708, FS-709, FS-710, FS-711, FS-712, FS-769, FS-777, FS-896, FS-1054, FS-1100, FS-1099, FS-1101, FS-1102, FS-1178, FS-1242]
-last_reviewed: 2026-11-24
+review_ids: [FS-458, FS-459, FS-464, FS-708, FS-709, FS-710, FS-711, FS-712, FS-769, FS-777, FS-896, FS-1054, FS-1100, FS-1099, FS-1101, FS-1102, FS-1178, FS-1242, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Endpoints — devices, their protection, and a lost device
@@ -306,11 +306,13 @@ PR-13).
    with Keycloak and reading device compliance; Pomerium, OpenZiti and
    Teleport are the ones to try. "Where it sits" gains its box once one
    is chosen.
-7. **The virtual desktop's product** (SE-29): Azure Virtual Desktop on
-   Liquid's Azure Stack, its desktops in Kenya and its control plane
-   abroad; or Kasm or Apache Guacamole, all of it in Kenya; Windows 365
-   only where its nearest region, South Africa, is acceptable. For the
-   hosting brief with Liquid.
+7. **The virtual desktop's product** (SE-29): with Liquid's Azure Stack
+   decommissioned for OpenStack (FS-1243), Azure Virtual Desktop in Kenya
+   through Liquid is no longer an option. The choices in Kenya are Kasm or
+   Apache Guacamole, run by us on Liquid's OpenStack cloud, all of it in
+   Kenya; Windows 365 only where its nearest region, South Africa, is
+   acceptable. Liquid was asked for desktops of its own in the hosting
+   brief (item 15), not yet answered.
 8. **For counsel:** LQ-65, checking and wiping an own device.
 
 ## Regulations cited

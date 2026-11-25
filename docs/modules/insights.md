@@ -10,8 +10,8 @@ classification: Internal
 audience: [bank, sacco, mfi, psp, imt, sme, fintech]
 depends_on: [access, recon-observability, collect, gateway, escrow, mfi, sacco, sme-recon, omni-channel, business-suite, core, mandates]
 consumed_by: [business-suite]
-review_ids: [FS-006, FS-033, FS-043, FS-048, FS-151, FS-156, FS-157, FS-159, FS-220, FS-223, FS-224, FS-225, FS-226, FS-227, FS-228, FS-229, FS-446, FS-497, FS-532]
-last_reviewed: 2026-10-16
+review_ids: [FS-006, FS-033, FS-043, FS-048, FS-151, FS-156, FS-157, FS-159, FS-220, FS-223, FS-224, FS-225, FS-226, FS-227, FS-228, FS-229, FS-446, FS-497, FS-532, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Insights — governed metrics and natural-language questions
@@ -183,7 +183,7 @@ authority would need to correct here as well as at home.
 
 ## 9 · Deployment
 
-Part of the shared platform, on Liquid's Azure Stack (FS-032). The model
+Part of the shared platform, on Liquid's OpenStack cloud (FS-032). The model
 runs on KServe where Liquid provides GPUs (FS-048). Without them, phase 2
 waits, or runs only on data classes allowed to leave.
 

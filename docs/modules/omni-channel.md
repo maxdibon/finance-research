@@ -9,8 +9,8 @@ classification: Internal
 audience: [bank, sacco, mfi, fintech]
 depends_on: [access, identity, messaging, rails, mandates, collect, mfi, sacco, financial-crime, core]
 consumed_by: [insights]
-review_ids: [FS-075, FS-160, FS-167, FS-168, FS-169, FS-170, FS-171, FS-232, FS-233, FS-234, FS-235, FS-236, FS-237, FS-238, FS-320, FS-386, FS-416, FS-431, FS-443, FS-450, FS-452, FS-453, FS-487, FS-488, FS-532, FS-580, FS-637, FS-1010]
-last_reviewed: 2026-10-27
+review_ids: [FS-075, FS-160, FS-167, FS-168, FS-169, FS-170, FS-171, FS-232, FS-233, FS-234, FS-235, FS-236, FS-237, FS-238, FS-320, FS-386, FS-416, FS-431, FS-443, FS-450, FS-452, FS-453, FS-487, FS-488, FS-532, FS-580, FS-637, FS-1010, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Omni-channel — apps, internet banking and USSD
@@ -207,7 +207,7 @@ own phone through rails, never cash.
 
 ## 9 · Deployment
 
-The channel API runs on the shared platform, on Liquid's Azure Stack
+The channel API runs on the shared platform, on Liquid's OpenStack cloud
 (FS-032). Apps are published to the stores under each institution's name,
 or Dibon's, depending on FS-232. USSD connects through the operators from
 the in-country deployment.

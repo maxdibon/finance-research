@@ -6,8 +6,8 @@ status: living
 released: unreleased
 owner: Project manager
 classification: Internal
-review_ids: [FS-925, FS-928, FS-929, FS-930, FS-931, FS-938, FS-950, FS-951, FS-952, FS-953, FS-954, FS-955, FS-956, FS-960, FS-962, FS-1074, FS-1079, FS-1208]
-last_reviewed: 2026-11-17
+review_ids: [FS-925, FS-928, FS-929, FS-930, FS-931, FS-938, FS-950, FS-951, FS-952, FS-953, FS-954, FS-955, FS-956, FS-960, FS-962, FS-1074, FS-1079, FS-1208, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # MVP day · Friday 6 November 2026 · 12:00 to 16:00 · in person
@@ -132,7 +132,7 @@ templates and material, which live in this repository (FS-956).
 
 - **Made-up data only.** Public Azure has no region in Kenya: no real
   customer, borrower or staff data goes in. Production stays in Kenya,
-  on Liquid's Azure Stack.
+  on Liquid's OpenStack cloud.
 - **No secrets in git, chat or on paper.** Everyone signs in to Azure,
   GitHub and Daraja themselves; only sandbox and test credentials today.
 - **Each person's Claude** acts on that person's word, on its own

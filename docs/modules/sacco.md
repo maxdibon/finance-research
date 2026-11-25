@@ -9,8 +9,8 @@ classification: Internal
 audience: [sacco]
 depends_on: [mandates, identity, rails, messaging, recon-observability, collect, crb, financial-crime, access, core, gateway, mfi, decisioning]
 consumed_by: [omni-channel, insights, business-suite]
-review_ids: [FS-023, FS-062, FS-066, FS-146, FS-172, FS-173, FS-174, FS-175, FS-176, FS-177, FS-402, FS-407, FS-431, FS-453, FS-499, FS-522, FS-539, FS-554, FS-582, FS-983, FS-985]
-last_reviewed: 2026-10-27
+review_ids: [FS-023, FS-062, FS-066, FS-146, FS-172, FS-173, FS-174, FS-175, FS-176, FS-177, FS-402, FS-407, FS-431, FS-453, FS-499, FS-522, FS-539, FS-554, FS-582, FS-983, FS-985, FS-1243]
+last_reviewed: 2026-11-25
 ---
 
 # Kapu Sacco
@@ -200,9 +200,9 @@ loans move to Fineract (FS-066).
 
 ## 9 · Deployment
 
-Native: hosted by us, one tenant per Sacco, on Liquid's Azure Stack
+Native: hosted by us, one tenant per Sacco, on Liquid's OpenStack cloud
 (FS-032). Integrated: beside the Sacco's core, on its premises or on
-Liquid's Azure Stack.
+Liquid's OpenStack cloud.
 
 ## 10 · What it does not do
 

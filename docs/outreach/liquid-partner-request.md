@@ -84,6 +84,38 @@ outline in the brief, until a mutual NDA is signed; our legal questions.
 **Afterwards:** what Liquid says goes into partners PT-01 and here, and the
 prices into the floor (FS-1212).
 
+### Liquid's reply of 25 November
+
+From its C2 product manager for cloud platforms, at 10:44, kept as an
+original in clients/liquid/originals/. **Microsoft 365** stays global,
+served from Microsoft's data centres, and Liquid can resell it: LQ-63
+stands, and it is not offered until answered. **Hosting:** Azure Stack Hub
+is decommissioned; Liquid runs OpenStack on KVM, with Virtuozzo as its
+technology partner, and offers virtual machines, Kubernetes as a service,
+S3-compatible object storage and block storage, with databases as a
+service to come. Our design changes little: we run our own services on
+its machines (platform-security §9, FS-1243). The rest of the brief is
+not yet answered.
+
+**Now to ask, at the meeting or before it:**
+
+1. **Where:** the OpenStack cloud's sites in Kenya, how many, and how far
+   apart; whether every copy, and the platform's own operation, stays in
+   Kenya.
+2. **Object storage:** S3 Object Lock, by retention set per object and
+   holding against Liquid as the operator too; versioning; replication to
+   a second Kenyan site; prices per gigabyte a month (the vault's
+   question, FS-048, and our S1 to S10, asked again of its S3).
+3. **Its managed Kubernetes:** K1 to K9 in platform-security §9, so that
+   we can choose between our own Kubernetes on its machines and its
+   service.
+4. **Databases as a service:** when, which engines, and whether it runs
+   in Kenya; until then we run PostgreSQL ourselves.
+5. **The brief's open items:** a second site, the audit clause for CBK
+   and SASRA, availability and support, certifications, exit, Sophos,
+   virtual desktops and a zero-trust gateway in Kenya, partner terms and
+   billing in shillings, and Intune and Defender for our own devices.
+
 ### The covering email
 
 Sent by the owner with the two kept copies attached (the brief, and the
@@ -112,7 +144,66 @@ before we meet
 > Technology Lead, Dibon Consulting\
 > +254721214848 · emokaya@dibon.co.ke
 
+### The follow-up email
+
+Drafted on 25 November after Liquid's reply, for the owner to send to the
+same people; "[name]" is its product manager for cloud platforms.
+
+**Subject:** Re: Hosting our financial platform in Kenya with Liquid
+
+> Dear [name],
+>
+> Thank you for the quick and clear reply. OpenStack suits us well: we run
+> our own platform services on virtual machines and Kubernetes, and use
+> S3-compatible object storage and block storage, so the move from Azure
+> Stack changes little in our design. Reselling Microsoft 365 through
+> Liquid is helpful too.
+>
+> So that our meeting can settle as much as possible, could you or your
+> team let us know, or bring to the meeting:
+>
+> 1. **Where:** the OpenStack cloud's sites in Kenya, how many and how far
+>    apart, and whether all copies of our customers' data, and the
+>    platform's own operation, stay in Kenya.
+> 2. **Object storage:** whether it supports S3 Object Lock, with a
+>    retention period per object that holds against everyone, including
+>    Liquid as the operator; versioning; replication to a second Kenyan
+>    site; and the price per gigabyte a month.
+> 3. **Kubernetes as a service:** where its control plane runs and who
+>    operates it; its versions and how upgrades are decided; whether we
+>    may apply our own hardening and install our own operators; network
+>    policies between namespaces and a private API endpoint; access to the
+>    control plane's audit logs, kept in Kenya; node pools, and how a
+>    cluster's own state is backed up; its availability commitment,
+>    support times and price; and whether it is CNCF-conformant.
+> 4. **Databases as a service:** when you expect it, which engines, and
+>    whether it will run in Kenya.
+> 5. **From our brief:** a second Kenyan site; the audit and inspection
+>    clause for the Central Bank of Kenya and SASRA; availability and
+>    support commitments; certifications; exit terms; Sophos managed
+>    detection and response; virtual desktops and a zero-trust access
+>    gateway hosted in Kenya; partner terms and billing in shillings; and
+>    Intune and Defender for our own devices.
+> 6. **Other countries:** which other countries the OpenStack cloud runs
+>    in today, or will soon, and whether the same services are offered in
+>    each. We are preparing for Uganda, Tanzania, Rwanda, Zambia, Zimbabwe
+>    and Nigeria, and in each our customers will need their data held in
+>    that country.
+>
+> Could we meet on [date], [date] or [date]? A mutual non-disclosure
+> agreement before then would let us go into our architecture in detail.
+>
+> With thanks,
+>
+> Eric Mokaya\
+> Technology Lead, Dibon Consulting\
+> +254721214848 · emokaya@dibon.co.ke
+
 ## Storage, in detail (FS-821, FS-822)
+
+Written for Azure Stack Hub, which Liquid has since decommissioned
+(25 November, FS-1243): the questions stand, asked again of its
+S3-compatible storage (For the meeting, item 2).
 
 Records of money are kept seven years, twelve for some loans, so storage
 is most of an instance's long-run cost. Microsoft's documentation for
