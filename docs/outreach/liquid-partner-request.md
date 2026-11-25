@@ -146,8 +146,9 @@ before we meet
 
 ### The follow-up email
 
-Drafted on 25 November after Liquid's reply, for the owner to send to the
-same people; "[name]" is its product manager for cloud platforms.
+Drafted on 25 November after Liquid's reply, and sent by the owner at
+11:38 to the same people; "[name]" is its product manager for cloud
+platforms.
 
 **Subject:** Re: Hosting our financial platform in Kenya with Liquid
 
