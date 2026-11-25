@@ -110,9 +110,6 @@ three before the first commit.
   in docs/deployments/mvp-sandbox.md §3 first, and its measured use goes
   in §10. Nothing from the trial is added to the technology register, and
   the MVP day's rows are left as they are (his word, 17 November).
-  docs/deployments/mvp-sandbox.md §3 first, and its measured use goes in
-  §10. Nothing from the trial is added to the technology register, and
-  the MVP day's rows are left as they are (his word, 17 November).
 - **Roan Capital's updated documents, reviewed** (FS-1224), 18 November:
   its answers on the Biashara questionnaire, our v0.8 asking it to
   clarify them (sent that day), its note on its credit committee and
