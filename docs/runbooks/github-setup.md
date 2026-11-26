@@ -7,8 +7,8 @@ law: LR-17
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-895, FS-896, FS-954, FS-1058]
-last_reviewed: 2026-10-30
+review_ids: [FS-895, FS-896, FS-954, FS-1058, FS-1207]
+last_reviewed: 2026-11-26
 ---
 
 # Setting up GitHub
@@ -46,6 +46,12 @@ Once, to create Dibon's organisation and move this repository into it.
 | 10 | **Change your clone's address** to the organisation's: `git remote set-url origin https://github.com/dibon-consulting/finance.git` | Each person |
 | 11 | **Update the words** (tools/dibon.js): the single-owner exception ends, and each person uploads and shares their own branches | The team lead |
 | 12 | **Set your Claude** once with `dibon claude` (FS-905) | Each person |
+| 13 | **Make Claude's GitHub App,** `dibon-claude` (github §7): contents read, pull requests and their comments write, `claude/` branches only by the branch ruleset; no administration, no secrets, no merging; installed on the organisation's repositories | The team lead |
+| 14 | **Make the squads' teams** (github §4.1) beside the role teams, and add each person to their squad | The team lead |
+| 15 | **Transfer finance-code** as this repository was in step 5, with the cluster running and the operations lead beside you | The team lead |
+| 16 | **Move finance-code's images:** rebuild each by its workflow under the organisation's name, `ghcr.io/dibon-consulting/finance-code/…`; put each new digest in the manifests by pull request; make a new read-only pull token for the cluster, and its `ghcr-pull` secret again | The operations lead |
+| 17 | **Point Flux at the new address,** with a new read-only deploy key, by pull request; watch it apply cleanly | The operations lead |
+| 18 | **Update the documents that name the old address:** `contracts.lock`'s notes, this specification's links, each clone's remote | The engineering lead; each person |
 
 ## 4 · Check it worked
 

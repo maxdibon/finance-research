@@ -6,8 +6,8 @@ status: draft
 released: 2026.10.15
 owner: Solution architect
 classification: Internal
-review_ids: [FS-217, FS-403, FS-464, FS-693, FS-694, FS-695, FS-697, FS-698, FS-699, FS-700, FS-701, FS-703, FS-705, FS-712, FS-750, FS-759, FS-792, FS-896, FS-932, FS-970, FS-1041, FS-1042, FS-1093, FS-1187, FS-1243]
-last_reviewed: 2026-11-25
+review_ids: [FS-217, FS-403, FS-464, FS-693, FS-694, FS-695, FS-697, FS-698, FS-699, FS-700, FS-701, FS-703, FS-705, FS-712, FS-750, FS-759, FS-792, FS-896, FS-932, FS-970, FS-1041, FS-1042, FS-1093, FS-1187, FS-1243, FS-1250]
+last_reviewed: 2026-11-26
 ---
 
 # Technology: the register of components we run
@@ -75,6 +75,8 @@ yet tried) · *Bought* (commercial, chosen with its supplier). All checked
 | Odoo | Back office: Sign, Helpdesk, HR, CRM | LGPL-3.0 core; Enterprise bought | Odoo SA | Keep; Enterprise for institutions (FS-644), behind the back-office gateway (FS-970) | Odoo Community with OCA, ERPNext (GPL) and Tryton (GPL), to evaluate (FS-970); Zoho for a business's own books | Dibon is a partner; one back office for every product |
 | Apache Superset | Insights | Apache-2.0 | Apache Software Foundation | Keep | Metabase (AGPL) | Permissive, and governed (FS-230) |
 | Flowza | The team inbox for conversations | Dibon's own | Dibon | Keep, once FS-664 to FS-666 close | — | Ours; messaging stays the only sender (FS-663) |
+| Go | The language of our own services, beginning with the lending service (FS-1250); its rules in engineering-go | BSD-3 | The Go project (Google) | Trial, for Roan Capital's go-live (FS-1250) | Rust; Node.js; Java; Python | Plain, so the team reads it within days; the language of the platform beneath it; one static binary and a small image per service |
+| pgx; sqlc; goose; go-oidc | Go's PostgreSQL driver; typed queries generated from SQL; migrations; checking a token against the realm's keys (engineering-go G8) | MIT; MIT; MIT; Apache-2.0 | Their maintainers | Trial (FS-1250) | database/sql; an ORM; hand-written checks | Few, well used, and nothing hand-rolled for security |
 
 ### Data
 
@@ -144,6 +146,9 @@ yet tried) · *Bought* (commercial, chosen with its supplier). All checked
 | OSV-Scanner | A second dependency scanner | Apache-2.0 | Google | Keep | — | A second opinion |
 | ZAP | Dynamic testing | Apache-2.0 | Checkmarx-sponsored | Keep | — | The standard |
 | MobSF | Mobile app testing | GPL-3.0, a test tool only | Community | Keep (§6.1) | — | Never shipped |
+| golangci-lint; govulncheck | Go's linters, at a pinned release; known vulnerabilities in the code a Go service calls (engineering-go G3, G14) | GPL-3.0, a build tool only, never shipped; BSD-3 | Their maintainers; the Go project | Trial (FS-1250) | staticcheck alone | The standard pair |
+| testcontainers-go; gotestsum | Real components started inside a test; test results as a JUnit report for the coverage matrix (engineering-go G21, G23) | MIT; Apache-2.0 | Docker; its maintainers | Trial (FS-1250) | A shared test instance | Each test gets its own, at our pinned versions |
+| syft; distroless images | The SBOM of each image; the minimal base our images are built on (engineering-go G15, G16) | Apache-2.0 | Anchore; Google | Trial (FS-1250) | Trivy's own SBOM; a slim distribution | No shell, nothing to patch but ours |
 
 ### Collaboration
 
