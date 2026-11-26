@@ -1606,6 +1606,7 @@ function checkSettings(root) {
 // from code/, a copy git ignores, made by tools/contracts.js at the commit
 // contracts.lock names; a missing copy, or a copy of another commit, fails,
 // so the documents are always checked against the contracts they pin.
+const CONTRACT_FILES = ['lender-rules', 'transactions', 'approvals'].map((d) => `code/${d}/rules.js`);
 function checkContracts(root) {
   const lockFile = 'contracts.lock';
   if (!fs.existsSync(path.join(root, lockFile))) return [];
@@ -1616,6 +1617,9 @@ function checkContracts(root) {
   if (!fs.existsSync(path.join(root, pinFile))) return [fail('contracts', 'code/', 0, `no copy of the contracts: run node tools/contracts.js (finance-code ${lock.commit.slice(0, 7)})`)];
   const pin = read(root, pinFile).trim();
   if (pin !== lock.commit) return [fail('contracts', 'code/', 0, `the copy is finance-code ${pin.slice(0, 7)}, contracts.lock names ${lock.commit.slice(0, 7)}: run node tools/contracts.js`)];
+  // A checkout that switches branches can leave the pin and lose the files.
+  const missing = CONTRACT_FILES.filter((p) => !fs.existsSync(path.join(root, p)));
+  if (missing.length) return [fail('contracts', 'code/', 0, `the copy lacks ${missing.join(', ')}: run node tools/contracts.js`)];
   return [];
 }
 
@@ -2489,6 +2493,9 @@ function counts(root) {
 
 function runAll(root) {
   const files = walk(root);
+  // The checks that read the contracts run only on a sound copy of them.
+  const contracts = checkContracts(root);
+  const onContracts = (fn) => (contracts.length ? [] : fn(root));
   return [
     ...checkNames(root, files),
     ...checkRegister(root),
@@ -2520,10 +2527,10 @@ function runAll(root) {
     ...checkHandbook(root, files),
     ...checkOverview(root, files),
     ...checkSpecs(root),
-    ...checkProducts(root),
-    ...checkContracts(root),
-    ...checkTransactions(root),
-    ...checkApprovals(root),
+    ...onContracts(checkProducts),
+    ...contracts,
+    ...onContracts(checkTransactions),
+    ...onContracts(checkApprovals),
     ...checkBriefs(root),
     ...checkDeployments(root),
     ...checkRunbooks(root),

@@ -16,6 +16,13 @@ const ROOT = path.join(__dirname, '..');
 const COPY = ['README.md', 'REVIEW.md', 'review', 'CHANGELOG.md', 'HANDOFF.md', 'docs', 'changes', path.join('sources', 'kapu'), path.join('design', 'portfolio-pdf'), path.join('design', 'system'), 'code', 'contracts.lock',
   path.join('sources', 'confidential', 'protected-names.txt')];
 
+// A fresh clone has no copy of the contracts (git ignores code/); a real
+// checkout runs node tools/contracts.js, and a pretend one is given this
+// checkout's copy (FS-1208).
+function withContracts(dir) {
+  fs.cpSync(path.join(ROOT, 'code'), path.join(dir, 'code'), { recursive: true });
+}
+
 // A fresh copy of the checked files, perturbed by `edit`, then checked.
 function runWith(edit) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-check-'));
@@ -1389,6 +1396,7 @@ test('words: new and resume, in a pretend repository', () => {
   try {
     run('git', ['clone', '--quiet', '--bare', ROOT, path.join(where, 'shared.git')]);
     run('git', ['clone', '--quiet', path.join(where, 'shared.git'), work]);
+    withContracts(work);
     for (const f of ['tools/dibon.js', 'tools/register.js']) fs.copyFileSync(path.join(ROOT, f), path.join(work, f));
     for (const [k, v] of [['user.name', 'Betty Test'], ['user.email', 'betty@example.test'], ['dibon.role', 'Project manager'], ['core.hooksPath', '/dev/null']]) run('git', ['config', k, v]);
     run('git', ['commit', '-qam', 'FS-888: the tool under test']);
@@ -1446,6 +1454,7 @@ test('words: download brings two people\'s register rows together', () => {
   try {
     run(where, 'git', ['clone', '--quiet', '--bare', ROOT, shared]);
     run(where, 'git', ['clone', '--quiet', shared, at('setup')]);
+    withContracts(at('setup'));
     for (const f of ['tools/dibon.js', 'tools/register.js', 'tools/check.js', 'tools/citations.js', 'tools/docregister.js', 'tools/board.js', 'docs/service-management/ways-of-working.md', 'docs/service-management/the-words.md']) fs.copyFileSync(path.join(ROOT, f), path.join(at('setup'), f));
     run(at('setup'), 'git', ['add', '-A', 'tools', 'docs']);
     run(at('setup'), 'git', ['-c', 'user.name=Setup', '-c', 'user.email=s@example.test', '-c', 'core.hooksPath=/dev/null', 'commit', '-qm', 'FS-890: the tools under test']);
@@ -1453,6 +1462,7 @@ test('words: download brings two people\'s register rows together', () => {
     const people = { betty: 'Betty', allan: 'Allan' };
     for (const [who, name] of Object.entries(people)) {
       run(where, 'git', ['clone', '--quiet', shared, at(who)]);
+      withContracts(at(who));
       for (const [k, v] of [['user.name', `${name} Test`], ['user.email', `${who}@example.test`], ['core.hooksPath', '/dev/null']]) run(at(who), 'git', ['config', k, v]);
       fs.mkdirSync(path.join(at(who), 'sources', 'confidential'), { recursive: true });
       fs.writeFileSync(path.join(at(who), 'sources', 'confidential', 'protected-names.txt'), '# test list\nZzqx Nobody\n');
@@ -1519,6 +1529,7 @@ test('words: join, leave and the board, in a pretend repository', () => {
   try {
     run('git', ['clone', '--quiet', '--bare', ROOT, path.join(where, 'shared.git')]);
     run('git', ['clone', '--quiet', path.join(where, 'shared.git'), work]);
+    withContracts(work);
     for (const f of ['tools/dibon.js', 'tools/register.js', 'tools/board.js', 'tools/check.js', 'docs/service-management/ways-of-working.md', 'docs/service-management/the-words.md']) fs.copyFileSync(path.join(ROOT, f), path.join(work, f));
     for (const [k, v] of [['user.name', 'Lillian Test'], ['user.email', 'lillian@example.test'], ['core.hooksPath', '/dev/null']]) run('git', ['config', k, v]);
     run('git', ['add', '-A', 'tools', 'docs']);
@@ -1558,6 +1569,7 @@ test('words: save does the routine for you, in a pretend repository', () => {
   try {
     run('git', ['clone', '--quiet', '--bare', ROOT, path.join(where, 'shared.git')]);
     run('git', ['clone', '--quiet', path.join(where, 'shared.git'), work]);
+    withContracts(work);
     for (const f of ['tools/dibon.js', 'tools/register.js', 'tools/check.js', 'tools/board.js', 'tools/citations.js', 'tools/docregister.js', 'tools/site.js', 'docs/service-management/ways-of-working.md', 'docs/service-management/the-words.md']) fs.copyFileSync(path.join(ROOT, f), path.join(work, f));
     for (const [k, v] of [['user.name', 'Betty Test'], ['user.email', 'betty@example.test'], ['core.hooksPath', '/dev/null']]) run('git', ['config', k, v]);
     run('git', ['add', '-A', 'tools', 'docs']);
@@ -1597,6 +1609,7 @@ test('words: session start and end keep a personal handover, in a pretend reposi
   try {
     run('git', ['clone', '--quiet', '--bare', ROOT, path.join(where, 'shared.git')]);
     run('git', ['clone', '--quiet', path.join(where, 'shared.git'), work]);
+    withContracts(work);
     for (const f of ['tools/dibon.js', 'tools/register.js', 'tools/board.js', 'HANDOFF.md', 'docs/service-management/ways-of-working.md', 'docs/service-management/the-words.md']) fs.copyFileSync(path.join(ROOT, f), path.join(work, f));
     for (const [k, v] of [['user.name', 'Betty Test'], ['user.email', 'betty@example.test'], ['core.hooksPath', '/dev/null']]) run('git', ['config', k, v]);
     run('git', ['add', '-A', 'tools', 'docs', 'HANDOFF.md']);
@@ -1634,6 +1647,11 @@ const AP_RULES = path.join('code', 'approvals', 'rules.js');
 
 test('contracts: no copy of the contracts fails', () => {
   const f = runWith((d) => fs.rmSync(path.join(d, 'code', '.pin')));
+  assert.deepStrictEqual(names(f), ['contracts']);
+});
+
+test('contracts: a copy that has lost its files fails, and alone', () => {
+  const f = runWith((d) => fs.rmSync(path.join(d, 'code', 'lender-rules'), { recursive: true }));
   assert.deepStrictEqual(names(f), ['contracts']);
 });
 
