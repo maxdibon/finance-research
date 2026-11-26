@@ -7,7 +7,7 @@ law: LR-17
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1037, FS-1045, FS-1046, FS-1074, FS-1079, FS-1093, FS-1115, FS-1192, FS-1208, FS-1213, FS-1217, FS-1218, FS-1219, FS-1236, FS-1238, FS-1240]
+review_ids: [FS-1037, FS-1045, FS-1046, FS-1074, FS-1079, FS-1093, FS-1115, FS-1192, FS-1208, FS-1213, FS-1217, FS-1218, FS-1219, FS-1236, FS-1238, FS-1240, FS-1248]
 last_reviewed: 2026-11-26
 ---
 
@@ -38,7 +38,7 @@ a site in Kenya (LQ-46).
 | Sites | One: public Azure, South Africa North; Azure has no region in Kenya, so nothing real goes here |
 | Who runs it | Dibon's platform workstream; each person their own group |
 | Availability | None: rebuilt from code; personal and workstream groups removed at the end of the day |
-| Release | The MVP day, Friday 6 November (FS-962, FS-1074, FS-1079); built on from 11 November until production is in Kenya (FS-1192) |
+| Release | The MVP day, Friday 6 November (FS-962, FS-1074, FS-1079); built on from 11 November until production is in Kenya (FS-1192); Roan Capital's build tested here, with made-up data, from 1 to 3 December, before the move to Liquid (FS-1248) |
 | Go-live | Not applicable |
 
 ## 2 · Components

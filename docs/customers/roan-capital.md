@@ -7,7 +7,7 @@ law: LR-03
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-395, FS-397, FS-398, FS-399, FS-400, FS-401, FS-402, FS-403, FS-413, FS-414, FS-415, FS-423, FS-431, FS-435, FS-449, FS-453, FS-500, FS-516, FS-517, FS-531, FS-532, FS-533, FS-551, FS-556, FS-561, FS-562, FS-565, FS-570, FS-571, FS-574, FS-581, FS-582, FS-583, FS-586, FS-618, FS-619, FS-620, FS-622, FS-674, FS-680, FS-681, FS-755, FS-763, FS-765, FS-767, FS-768, FS-769, FS-773, FS-775, FS-793, FS-805, FS-806, FS-808, FS-811, FS-807, FS-812, FS-827, FS-831, FS-830, FS-835, FS-837, FS-838, FS-845, FS-903, FS-957, FS-965, FS-978, FS-979, FS-981, FS-982, FS-1050, FS-1058, FS-1053, FS-1079, FS-1091, FS-1098, FS-1110, FS-1113, FS-1114, FS-1115, FS-1132, FS-1133, FS-1148, FS-1231]
+review_ids: [FS-395, FS-397, FS-398, FS-399, FS-400, FS-401, FS-402, FS-403, FS-413, FS-414, FS-415, FS-423, FS-431, FS-435, FS-449, FS-453, FS-500, FS-516, FS-517, FS-531, FS-532, FS-533, FS-551, FS-556, FS-561, FS-562, FS-565, FS-570, FS-571, FS-574, FS-581, FS-582, FS-583, FS-586, FS-618, FS-619, FS-620, FS-622, FS-674, FS-680, FS-681, FS-755, FS-763, FS-765, FS-767, FS-768, FS-769, FS-773, FS-775, FS-793, FS-805, FS-806, FS-808, FS-811, FS-807, FS-812, FS-827, FS-831, FS-830, FS-835, FS-837, FS-838, FS-845, FS-903, FS-957, FS-965, FS-978, FS-979, FS-981, FS-982, FS-1050, FS-1058, FS-1053, FS-1079, FS-1091, FS-1098, FS-1110, FS-1113, FS-1114, FS-1115, FS-1132, FS-1133, FS-1148, FS-1231, FS-1248, FS-736]
 last_reviewed: 2026-11-26
 ---
 
@@ -47,8 +47,17 @@ the NTSA and land registry steps done by hand and tracked in the system
 - **Products:** Kapu MFI (docs/modules/mfi.md) on Kapu Core
   (docs/modules/core.md), with mandates, identity, access, messaging and
   reconciliation as shared services.
-- **Hosting:** Dibon's cloud (the document's assumption 4). The prototype
-  runs on Vercel; real borrower data stays off it (FS-398).
+- **Hosting:** Dibon's cloud (the document's assumption 4): Liquid, in
+  Kenya, from the week of 7 December; until then the sandbox on public
+  Azure, with made-up data only (FS-1192, FS-1248). The prototype runs on
+  Vercel; real borrower data stays off it (FS-398).
+- **Go-live:** 11 December 2026, moved from 30 November (FS-1248).
+  Before it: our build window closes on 1 December; our tests run to 3 December on the sandbox, with made-up data, then a review with Roan Capital; the move to Liquid in the week of 7 December; fixes and retests on 9 and 10 December; sign-off on 11 December.
+- **Who builds it** (FS-736): the platform is our build, on the trial
+  cluster. What the team showed on 24 November is a prototype, as the
+  one on Vercel is; once our build is complete it is handed over to the
+  team, which then runs it. Which of the two runs from 11 December is to
+  confirm (FS-1248).
 - **Its deployment:** [its production deployment](../deployments/roan-capital-production.md),
   with each component's settings in its own file beside it, against the
   baselines every deployment follows (FS-1050).

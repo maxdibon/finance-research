@@ -7,8 +7,8 @@ law: LR-17
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1037, FS-1045, FS-1046, FS-1050, FS-1053, FS-1058, FS-1088, FS-1093, FS-1094, FS-1096, FS-1109, FS-1110, FS-1114, FS-1115, FS-1133, FS-1148, FS-1239]
-last_reviewed: 2026-11-23
+review_ids: [FS-1037, FS-1045, FS-1046, FS-1050, FS-1053, FS-1058, FS-1088, FS-1093, FS-1094, FS-1096, FS-1109, FS-1110, FS-1114, FS-1115, FS-1133, FS-1148, FS-1239, FS-1248]
+last_reviewed: 2026-11-26
 ---
 
 # Roan Capital · production
@@ -23,12 +23,12 @@ Written from the design (FS-1037); generated from the code once it exists
 |---|---|
 | Institution | Roan Capital (customers CU-01), a non-deposit-taking lender; three or four staff (FS-982) |
 | Environment | Production |
-| Sites | Site A and site B, both in Kenya; the provider is to decide: Liquid is not yet contracted (FS-032), and site B is needed before go-live (FS-775) |
+| Sites | Site A and site B, both in Kenya; Liquid, in discussion and not yet contracted (FS-032, FS-1237), the move to it planned for the week of 7 December (FS-1248); site B is needed before go-live (FS-775) |
 | Who runs it | Dibon (architecture README §9) |
 | Cluster | Meets the criteria for a shared cluster of credit-only lenders (architecture README §9, FS-1239): its own until a second lender joins it; its contract to say so (LQ-64) |
 | Availability | Warm standby, as its contract takes (RC-35; deployment §2) |
 | Release | R1 (delivery plan) |
-| Go-live | A soft launch on 30 November 2026, Roan Capital's current process run in parallel for about a month (FS-1088, FS-1096); waits on R1's build, site B (FS-775), the tests before go-live (ICT policy, Annex D), and CBK's thirty days' notice of the channel (open answer 30) |
+| Go-live | 11 December 2026, moved from 30 November (FS-1248), Roan Capital's current process run in parallel for about a month (FS-1088, FS-1096). Before it: our build window closes on 1 December; our tests run to 3 December on the sandbox, with made-up data, then a review with Roan Capital; the move to Liquid in the week of 7 December; fixes and retests on 9 and 10 December; sign-off on 11 December (FS-1248). It waits on R1's build, site B (FS-775), the tests before go-live (ICT policy, Annex D), and CBK's thirty days' notice of the channel (open answer 30) |
 
 ## 2 · Components
 
