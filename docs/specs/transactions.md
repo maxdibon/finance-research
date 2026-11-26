@@ -11,7 +11,7 @@ depends_on: [event-bus-kafka]
 used_by: [recon, lending-service, deposits-service, approval-engine, kapu-core-fineract, rails, investor-funds]
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1119, FS-1120, FS-1121, FS-1122, FS-1123, FS-1124, FS-1125, FS-1126, FS-1127, FS-1128, FS-1129, FS-1131, FS-1137, FS-1142, FS-1143, FS-1144, FS-1145, FS-1146, FS-1149, FS-1150, FS-1151, FS-1152, FS-1153, FS-1154, FS-1155, FS-1163, FS-1164, FS-1171, FS-1187, FS-1188, FS-1233, FS-1208]
+review_ids: [FS-1119, FS-1120, FS-1121, FS-1122, FS-1123, FS-1124, FS-1125, FS-1126, FS-1127, FS-1128, FS-1129, FS-1131, FS-1137, FS-1142, FS-1143, FS-1144, FS-1145, FS-1146, FS-1149, FS-1150, FS-1151, FS-1152, FS-1153, FS-1154, FS-1155, FS-1163, FS-1164, FS-1171, FS-1187, FS-1188, FS-1233, FS-1208, FS-1246]
 last_reviewed: 2026-11-26
 ---
 
@@ -283,7 +283,14 @@ money arriving; journeys none yet.
    model 1.1, `receiver` on each charge and `shares` when it is shared
    (dictionary TF-17); a tax is received by the tax authority. A
    partner's commission paid apart from the borrower's charges is a
-   transaction of its own (product-versions §4, Partner).
+   transaction of its own (product-versions §4, Partner). A charge
+   received by a third party (the collateral registry, an insurer, a
+   bureau) is money the institution holds for that party until it pays it
+   onward: its books hold it as owed to that receiver, and the onward
+   payment is a payment of its own, matched against what was collected
+   (recon). A charge whose receiver is not engaged is refused at approval,
+   as its product version could not offer it (product-versions §4,
+   Third-party costs; LQ-55; FS-1246).
 9. **Dates and times.** Three dates on every money record, as the
    architecture sets them (architecture README §10): the value date, the
    business date and our created time; the booking time beside them.
@@ -398,6 +405,10 @@ order and author.
 | W26 | 1,000 units of a money market fund at 10.5000 | Units and price, settling two days after pricing |
 | W27 | An SME's customer pays an invoice into the SME's own bank | Observed: read from the statement, never approved or sent |
 | W28 | Treasury tops up the B2C float from the bank before a month-end | Treasury: the institution's own money, approved |
+| W29 | A repeat Biashara loan of KES 10,000 withdrawn within its cooling-off period: the borrower returns the KES 8,280 received; the loan closes as withdrawn, the KES 1,720 deducted at disbursement waived (the application fee, KES 500, with its excise, KES 100; the remittance, KES 120; the chattels mortgage, KES 1,000), the excise reversed, and the registry's fee, already paid onward, borne by the lender | A repayment, then a waiver of the remainder; excise reversed as its own line; nothing left owing (product-versions §4, Cooling-off period; FS-1246) |
+| W30 | The registry's chattels mortgage fee, collected on a week's loans, paid onward to the collateral registry | Money held for a third party, then paid onward, matched against what was collected (rule 8) |
+| W31 | Collateral sold at auction for KES 9,000; the auctioneer deducts its charges and pays the rest, with an itemised account; a debt collection agency then collects KES 2,000 of what is still owed, keeping its share | `recovers`; the auctioneer's charges deducted, received by it, within the arrears cap; the agency's share recorded as its receiver (MF-43; lender-rules 2.1) |
+| W32 | An insurer pays off a performing loan after the borrower's death | A payment from a third party, allocated to principal and interest, closing the loan (product-versions §4, Insurance) |
 | H1, H2 | A card's authorisation, captured; a guarantor's pledge, reduced, then released | Holds, beside the transactions |
 
 ## 5 · States

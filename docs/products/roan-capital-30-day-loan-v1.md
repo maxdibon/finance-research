@@ -143,8 +143,8 @@ answer differs from the tables above, the answer stands.
 
 | Item | Its answer | What it changes, or what is open |
 |---|---|---|
-| A9 | Counted from the missed due date; a loan goes into default when its term expires, on day 31, not on each missed instalment; "the default period starts on day 30 regardless" | Default is at term expiry. Open: whether a 14-day loan defaults on day 15 or on day 31 (its answers say both), and what the 7 days in the CBK documents mark |
-| A10, A3 | Collection is the same for 14- and 30-day loans, and begins on day 31; on default, it waits until the loan matures | Our proposal, steps counted from the last due date, is not confirmed for the 14-day loan: to settle with A9 |
+| A9 | Counted from the missed due date; a loan goes into default when its term expires, on day 31, not on each missed instalment; "the default period starts on day 30 regardless" | Default on day 31 from disbursement, for both terms: the owner's decision of 26 November, taking its answer as lawful (lender-rules 2.12; FS-1246). Open: what the 7 days in the CBK documents mark |
+| A10, A3 | Collection is the same for 14- and 30-day loans, and begins on day 31; on default, it waits until the loan matures | One ladder, counted from the default day, for both terms (FS-1246) |
 | D3 | Messages daily; the loan officer visits 3 days after disbursement, before the due date, earlier if at risk, and the day after default (mandatory); nothing charged besides default interest; a promise to pay pauses the default run, and a broken one resumes it | The collection steps and the pause on a promise to pay |
 | A22 | Several guarantors may back one borrower, each by an addendum form; a guarantor consents before disbursement and is told at once on default; reg 42 is followed, and the guarantor is pressed only if the borrower has moved or closed the business | Settled |
 | A24 | The borrower gets a statement after disbursement and on request; the guarantor only the loan's status and position, not the statement | Settled |
@@ -161,10 +161,10 @@ answer differs from the tables above, the answer stands.
 | A15, A21 | Every loan has collateral or chattels and at least one guarantor; the smallest loan stays KES 3,000; chattels, discounted by half, cover principal and interest; below KES 5,000, whether to register the chattel is Roan Capital's own decision, through approval; collateral revalued at each repeat loan; no loans against fast-moving consumer stock; a fall in value is Roan Capital's loss | Registering a chattel below KES 5,000 becomes a step its approvers decide |
 | B1 | As we had it | Settled |
 | B2 | Not answered | The affordability rule (reg 25(2)(s)) is still needed |
-| B3, B4 | The cap of KES 100,000 applies to a first loan too; above it is a secured loan; the limit grows by 25%, "after 3 months" in one answer and "after 3 consecutive borrowings" in the other | Which of the two is the rule |
+| B3, B4 | The cap of KES 100,000 applies to a first loan too; above it is a secured loan; the limit grows by 25%, "after 3 months" in one answer and "after 3 consecutive borrowings" in the other | Both, as the owner decided on 26 November: 25% after three loans repaid in a row and at least three months, never beyond affordability (reg 28; FS-1246) |
 | B5 | One loan at a time; no top-ups on unsecured loans; a guarantor backs one loan at a time and may not be an active borrower | Settled |
 | B6 | Once the bureau is onboarded, a report on every application | Settled for later; the fee until then: LQ-55 |
-| B7 | Within the 3 days' cooling-off a borrower may cancel and return the money as received, net of deductions; no instalment is due in those days, and the borrower is not in default | Whether "net of deductions" keeps the fees taken at disbursement |
+| B7 | Within the 3 days' cooling-off a borrower may cancel and return the money as received, net of deductions; no instalment is due in those days, and the borrower is not in default | Read as the borrower returning what they received, nothing kept, the rest waived: the reading that fits both its answers and "without charge" (LQ-15; FS-1246) |
 | C2 | Add a legal ID and a passport-size photo | The checklist |
 | C3 | By bank only | Settled |
 | C4 | No payout released from 20:00 to 08:00 | Changed from 23:00 to 04:00 |
@@ -428,6 +428,7 @@ it is activated from its effective date, for new loans only.
 | Provision | Cited here as | What it requires |
 |---|---|---|
 | reg 25 | reg 25(2)(f), reg 25(2)(s) | A written credit policy, consistent with the law, stating among other things the cooling-off period (25(2)(f)) and how the borrower's ability to repay is determined (25(2)(s)) |
+| reg 28 | reg 28 | Applications considered under the credit policy, ability to repay assessed and no reckless lending (28(1)); a refusal given at once, with reasons (28(2)); a loan may be restructured on the borrower's request or with prior notice (28(3)) |
 | reg 29 | reg 29 | What can be recovered on a non-performing loan is capped at the principal then owing, interest up to that principal, and reasonable recovery costs; the cap is measured from the last time the loan became non-performing (29(3)); interest under a court order after the order is outside it (29(4)) |
 | reg 30 | reg 30(1)(d), reg 30(1)(e), reg 30(1)(k), reg 30(2), reg 30(4) | No harassing, shaming or threatening collection: nothing posted to shame a borrower (30(1)(d)), no messages to their contacts (30(1)(e)), no calls outside working hours, no taking of essential personal effects (30(1)(k)); no charges not disclosed in the contract (30(2)); land security recovered under the Land Act (30(3)); thirty days' notice before selling movable security (30(4)) |
 | reg 42 | reg 42 | A guarantor's consent sought and obtained before the appointment; recourse to a guarantor only after non-judicial recovery from the borrower is exhausted, and after fourteen days' notice of the default |

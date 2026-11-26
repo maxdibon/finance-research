@@ -57,15 +57,24 @@ here.
 
 ## Where I left off
 
-As at 25 November 2026. Main is pushed and current: cd2bd30 on origin,
-both sessions' branches level with it, one line of history. Merging and
-pushing are his word ("push"); a copy that leaves is built only from main
-(design-system §7). `origin` is still github.com/eric-mokaya/finance. The
-next ids are the ones after FS-1242, LQ-65 and DR-091; the next DR id
-is the build session's, for the investor questionnaire's second sharing. Ask the other session before
-taking any id.
+As at 26 November 2026. Main is pushed and current here, and
+finance-code's main holds the contracts (FS-1208). contracts.lock names
+c6d3cb3, the vocabulary's new term Default (FS-1246), merged into
+finance-code's main as dce6bce and pushed on his word. Merging and pushing are his word ("push"); a copy
+that leaves is built only from main (design-system §7). `origin` is
+still github.com/eric-mokaya/finance. The next ids are the ones after
+FS-1246, LQ-66 and DR-097; neither session holds one in advance. Ask
+the other session before taking any id.
 
-The break tests last passed, all 226, on 24 November (a19da1d).
+**On a fresh clone, after any fast-forward, and whenever
+contracts.lock moves, run `node tools/contracts.js`** before the checks
+or `dibon save`: code/ is now a copy git
+ignores, made from the finance-code checkout beside this one at the
+commit the lock names. A change to a contract (the product vocabulary's
+schema, the transaction model) is made in finance-code first, then the
+lock moved (FS-1246 did it that way).
+
+The break tests last passed, all 228, on 26 November (f140d0c).
 
 **Two sessions share one register.** How they keep out of each other's
 way, and how the register is kept under its size limit, are in the traps
@@ -82,9 +91,10 @@ three before the first commit.
   standards registry, the apps' framework, FS-1059) wait on his word.
 - **Where the code lives** (FS-1208, the build session's): one
   repository for all the code for now, finance-code; the Azure sandbox
-  and the GitHub project files have moved there, under platform/. The
-  lender rules and the transaction model stay in code/ here until that
-  repository publishes them at a pinned version.
+  and the GitHub project files have moved there, under platform/, and
+  the contracts (the lender rules, the transaction model, the approval
+  engine's rules) under contracts/, the only copy. Here they are read at
+  the commit contracts.lock names (above).
 - **Where the build stands** (FS-1240, FS-1236, FS-1238, FS-1242; FS-1219
   before them), as at 24 November: the owner's own trial, before the team
   is included. The cluster runs in working hours, started on his word;
@@ -120,7 +130,23 @@ three before the first commit.
   ours is brought in line:** that waits on his go, and the pricing
   session leaves the cost review as it is until the clarifications are
   back. Also waiting on his word: the received files kept as originals,
-  and v0.8 and its sending in the document register.
+  and v0.8 and its sending in the document register. **Since, 26
+  November:** its answers to v0.9 (DR-097) and to the investor
+  questionnaire (DR-096) are kept as originals and read; the Biashara
+  answers are set out item by item in its product's page, "Roan
+  Capital's answers to v0.9", which stands where the tables above it
+  differ. On his word, its three open answers are taken where lawful
+  (FS-1246): default on day 31 from disbursement for both terms; limit
+  growth of 25% after three loans repaid in a row and three months; on
+  a cooling-off withdrawal the borrower returns what they received. The
+  design follows: three clocks kept apart (lender-rules 2.12), a new
+  term Default, recovery partners (MF-43, phase 2; LQ-59), charges for
+  a third party only once it is engaged, what a guarantor sees, and in
+  transactions money held for a third party, with W29 to W32. Its
+  14-day minimum interest (LQ-13) and its bureau fee with no check
+  (LQ-55) are confirmed as its practice and not built. Still open with
+  it: the charge sheet, the affordability rule, what the 7 days in the
+  CBK documents mark; and the investor follow-up (FS-1230).
 - **A follow-up email to Roan Capital is drafted and not sent** (DR-075,
   in clients/roan-capital/working/, its earlier versions in superseded/
   there): the committee, each charge's amount, who receives it and how
@@ -169,14 +195,31 @@ three before the first commit.
   DC-FS-LT-HST-002 v1.1 and the overview v1.3, both named for Liquid,
   sent by him on 25 November at 10:22 to two of its people (their roles
   to confirm; names on the CRM opportunity), copied to Jimmy, Lillian,
-  Allan, Gibeon and Betty (DR-090, DR-091). v1.0 was read by Allan,
-  Jimmy, Lillian and him and never sent; v1.1 added a virtual desktop
-  and a zero-trust gateway in Kenya and Intune for our own devices
-  (FS-1242), issued on his word. **Waiting on Liquid:** the meeting. Our
-  preparation, not shared, is in docs/outreach/liquid-partner-request.md,
-  "For the meeting": hosting in Kenya first (it would settle LQ-46),
-  prices both ways, the audit clause, partner terms, Microsoft 365
-  (LQ-63: its data sits outside Kenya; not offered until answered).
+  Allan, Gibeon and Betty (DR-090, DR-091). Liquid has replaced Azure
+  Stack with OpenStack (DR-092, FS-1243). Its answers to our follow-up
+  (DR-093): two Kenyan sites over 400 km apart, Nairobi and Mombasa (being
+  brought up); our own hardening and tools in our tenant; prices a month,
+  servers near Azure's list, a fifth under the floor's assumption. Its
+  object storage at USD 0.25 a GB is taken, on his word, as a misquote:
+  the floor keeps its assumption until Liquid answers. **Our second reply
+  went at 17:52 on 25 November**, its questions in five groups
+  (technical, service levels, security and assurance, commercial,
+  legal), the meeting not asked a third time; whether to ask again waits
+  on its answer. LQ-66 asks about access from outside Kenya and locked
+  records. All in docs/outreach/liquid-partner-request.md.
+- **NBK** (FS-1244): someone in its SME banking (a role to do with user
+  experience, to confirm) was shown the deck DC-FS-DK-MTG-003 and the
+  full portfolio on 25 November, and he sent both that evening at 18:33,
+  copied to Jimmy and Carol (DR-094, DR-095). The deck was issued at 1.0
+  on his review alone; the team's read is to come. NBK is owned by Access
+  Bank since May 2025, a merger with Access Bank Kenya planned. The next
+  step proposed: a working session with SME banking and digital.
+- **Pricing models** (FS-1245): a proposal in
+  docs/reviews/pricing-models-2026-11-26.md, waiting on his decision: a
+  fixed fee by tier at the floor, stepping up; a variable part per unit
+  of what each kind of institution earns from, stepping down; exceptions
+  our desk works charged as work. Flex Money about KES 1.6 million a
+  month warm; for a lender like Roan Capital the fixed fee is the price.
 - **Co-hosting is decided** (FS-1239): smaller institutions of one kind
   share a cluster, three to five to it; a larger one, and every
   deposit-taker, has its own (his word). Each keeps its own instance:
@@ -196,8 +239,9 @@ three before the first commit.
   for Word and PowerPoint is re-rendered at 3000 px.
 - **Waiting on his word:** HFCB's recipient's role; SBM Bank's portfolio
   v1.2 sending and whether its slides were sent; who presented Flex
-  Money's deck; Liquid's recipients' roles; the shelf in Odoo; the docs
-  release.
+  Money's deck; Liquid's recipients' roles; NBK's contact's role; the
+  pricing models (FS-1245); the investor follow-up to Roan Capital
+  (FS-1230); the shelf in Odoo; the docs release.
 
 - **Flex Money, after the meeting of 18 November** (FS-1225; FS-1220 and
   FS-1221 closed). It went well and ran out of time; our deck and the

@@ -12,8 +12,8 @@ depends_on: [kapu-core-fineract, messaging, event-bus-kafka, product-versions]
 used_by: [end-of-day-runner, recon, lending-service]
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-492, FS-531, FS-565, FS-625, FS-627, FS-629, FS-648, FS-667, FS-744, FS-763, FS-764, FS-792, FS-793, FS-796, FS-802, FS-805, FS-808, FS-807, FS-811, FS-814, FS-815, FS-816, FS-817, FS-823, FS-825, FS-830, FS-899, FS-896, FS-983, FS-978, FS-981, FS-989, FS-991, FS-1004, FS-1054, FS-1058, FS-1071]
-last_reviewed: 2026-11-01
+review_ids: [FS-492, FS-531, FS-565, FS-625, FS-627, FS-629, FS-648, FS-667, FS-744, FS-763, FS-764, FS-792, FS-793, FS-796, FS-802, FS-805, FS-808, FS-807, FS-811, FS-814, FS-815, FS-816, FS-817, FS-823, FS-825, FS-830, FS-899, FS-896, FS-983, FS-978, FS-981, FS-989, FS-991, FS-1004, FS-1054, FS-1058, FS-1071, FS-1246]
+last_reviewed: 2026-11-26
 ---
 
 # Lender rules — build specification
@@ -531,6 +531,36 @@ cap (§2.1).
 **Where enforced.** The lender-rules service holds the case and its
 dates; the collateral record keeps the evidence; messaging sends the
 notices under §2.6's checks.
+
+### 2.12 Three clocks: arrears, default and non-performing — regs 29, 42, 57; MF-25, MF-39
+
+**What it is.** A late loan runs three clocks, which a product sets
+apart (product-versions §4: Grace, Default, Default period), because
+Roan Capital's answers of 26 November showed they need not agree
+(FS-1246):
+
+| Clock | Starts | What it starts | Set by |
+|---|---|---|---|
+| **Arrears** | The day after an instalment is missed, after any grace | Default interest on what is overdue (2.1); the reminders the ladder sends before default | The product's grace and default interest |
+| **Default** | At each missed instalment, a number of days after the last due date, or on a fixed day from disbursement | The collection ladder's default stages, the default notice, the guarantor's notice of the default (reg 42) | The product's default term, stated in the agreement (reg 57(3)) |
+| **Non-performing** | More than 30 days past due (90 for a loan longer than 30 days), counted from the oldest unpaid due date (2.5; LQ-04) | Classification, the cap's episode (2.1), the bureau notice (2.7) | The regulations, or a shorter default period in the agreement |
+
+**Behaviour.** Each is computed daily, per loan, on its own: the default
+clock never moves the non-performing one, and paying up a loan's arrears
+stops the arrears and default clocks without undoing what non-performing
+has already started (2.1). A product whose default comes after its
+non-performing day is allowed, and flagged at configuration, so the
+institution sees that classification may come before collection.
+
+**Roan Capital's Biashara loan** (its answers, FS-1224): no grace;
+default interest at 0.9% a day on each instalment in arrears, from the
+day after it was missed; default on day 31 from disbursement, for the
+14-day and the 30-day loan alike, its ladder counted from there; a
+borrower who misses the first daily instalment and pays nothing more is
+non-performing from day 32, the day after default.
+
+**Where enforced.** The service is the authority for all three, as for
+2.5; Fineract's overdue days follow the arrears clock only.
 
 ## 3 · Interfaces
 
