@@ -12,8 +12,8 @@ depends_on: [kapu-core-fineract, access-keycloak, event-bus-kafka, transactions]
 used_by: [recon, staff-workspace, lending-service, deposits-service, kapu-console, product-versions, rails, investor-funds]
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-492, FS-494, FS-495, FS-498, FS-516, FS-532, FS-547, FS-586, FS-587, FS-588, FS-606, FS-622, FS-625, FS-627, FS-642, FS-661, FS-667, FS-769, FS-770, FS-792, FS-793, FS-802, FS-965, FS-983, FS-1018, FS-1032, FS-1053, FS-1054, FS-1056, FS-1058, FS-1154, FS-1155, FS-1157, FS-1233]
-last_reviewed: 2026-11-23
+review_ids: [FS-492, FS-494, FS-495, FS-498, FS-516, FS-532, FS-547, FS-586, FS-587, FS-588, FS-606, FS-622, FS-625, FS-627, FS-642, FS-661, FS-667, FS-769, FS-770, FS-792, FS-793, FS-802, FS-965, FS-983, FS-1018, FS-1032, FS-1053, FS-1054, FS-1056, FS-1058, FS-1154, FS-1155, FS-1157, FS-1233, FS-1208]
+last_reviewed: 2026-11-26
 ---
 
 # Approval engine — build specification
@@ -181,7 +181,7 @@ phone showed), FS-1233.
 
 Each rule has a test in §14. Rules 2, 3, 6, 8, 12, 14 and 15, on one
 decision as it arrives, have a typed form with worked examples that the
-engine's tests must pass: [code/approvals](../../code/approvals/README.md)
+engine's tests must pass: [contracts/approvals](https://github.com/eric-mokaya/finance-code/blob/main/contracts/approvals/README.md), in finance-code
 (FS-1233).
 
 1. **Resolution.** On submission the engine finds the active mandate

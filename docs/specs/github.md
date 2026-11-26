@@ -12,7 +12,7 @@ used_by: []
 owner: Chief Technology and Innovation Officer
 classification: Internal
 review_ids: [FS-750, FS-805, FS-846, FS-886, FS-894, FS-895, FS-896, FS-897, FS-901, FS-902, FS-904, FS-905, FS-953, FS-954, FS-1056, FS-1058, FS-1054, FS-1208]
-last_reviewed: 2026-11-17
+last_reviewed: 2026-11-26
 ---
 
 # GitHub — code, reviews, planning and pipelines — component specification
@@ -265,6 +265,21 @@ continuity, suppliers):
   the lender rules, rails, messaging, reconciliation and identity; each
   then versions and releases on its own, shared libraries in their own,
   the shared workflows in `ci`.
+- **Contracts:** the typed forms every service shares, the lender rules
+  (the product vocabulary's schema and its rules), the transaction model
+  and the approval engine's rules, each a schema, rules and worked
+  examples, live only in `finance-code`, under `contracts/` (FS-1208,
+  moved 26 November 2026). This repository's check still holds them to
+  the documents they type, reading them at the commit `contracts.lock`
+  names: `node tools/contracts.js` copies that commit's `contracts/` into
+  `code/`, which git ignores, from the `finance-code` checkout beside
+  this one (or the folder `FINANCE_CODE` names), and the check refuses a
+  copy of any other commit. A change to a contract follows the
+  engineering standard's rule 1: the document here first, then the
+  contract there, then the pin moved here, the check passing on both.
+  Not chosen: a git submodule, which every checkout and worktree must
+  fetch and update by hand; and reading `finance-code`'s working files,
+  which would check whatever happens to be on its disk.
 - **Manifests:** `platform`, a folder per institution and stage, which
   Flux follows. Until there is something to deploy it is not created,
   and the sandbox's own set-up sits in `finance-code`.

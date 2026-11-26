@@ -6,8 +6,8 @@ status: living
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1163, FS-1164, FS-1119, FS-1120, FS-1121, FS-1122, FS-1123, FS-1124, FS-1125, FS-1126, FS-1127, FS-1128, FS-1129, FS-1131, FS-1137, FS-1143, FS-1144, FS-1145, FS-1146, FS-1149, FS-1150, FS-1152, FS-1187, FS-1233]
-last_reviewed: 2026-11-23
+review_ids: [FS-1163, FS-1164, FS-1119, FS-1120, FS-1121, FS-1122, FS-1123, FS-1124, FS-1125, FS-1126, FS-1127, FS-1128, FS-1129, FS-1131, FS-1137, FS-1143, FS-1144, FS-1145, FS-1146, FS-1149, FS-1150, FS-1152, FS-1187, FS-1233, FS-1208]
+last_reviewed: 2026-11-26
 ---
 
 # Transaction fields
@@ -16,8 +16,8 @@ last_reviewed: 2026-11-23
 once, so `body.money.amount` means the same thing to the rails, the core, the
 back office and reconciliation. The shape, the rules and the kinds are in
 [the transactions spec](specs/transactions.md); the typed form is
-[the schema](../code/transactions/transaction.schema.json), with
-[worked examples](../code/transactions/examples.json). The check holds
+[the schema](https://github.com/eric-mokaya/finance-code/blob/main/contracts/transactions/transaction.schema.json), with
+[worked examples](https://github.com/eric-mokaya/finance-code/blob/main/contracts/transactions/examples.json). The check holds
 the three together: a field in one and not the others fails.
 
 Ids are TF-01 onwards, never reused ([ids](ids.md)). ISO 20022 names are
@@ -367,7 +367,7 @@ until it is released or captured (FS-1163). A guarantor's pledged
 savings (sacco SC-08), an escrow's held funds, a lien, a card's
 authorisation, funds not yet cleared, a court's order. It is a companion
 record, not a kind of transaction, typed in
-[hold.schema.json](../code/transactions/hold.schema.json); the money it
+[hold.schema.json](https://github.com/eric-mokaya/finance-code/blob/main/contracts/transactions/hold.schema.json); the money it
 holds moves, if it ever does, as a transaction of its own, named in the
 hold's history (H1, a card's authorisation captured as W24). The service
 that owns the account keeps its holds (FS-1187).

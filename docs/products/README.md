@@ -7,8 +7,8 @@ law: LR-03
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-802, FS-805, FS-806, FS-816, FS-817, FS-823, FS-825, FS-989, FS-1029, FS-1039, FS-1043, FS-1049, FS-1058, FS-1233]
-last_reviewed: 2026-11-23
+review_ids: [FS-802, FS-805, FS-806, FS-816, FS-817, FS-823, FS-825, FS-989, FS-1029, FS-1039, FS-1043, FS-1049, FS-1058, FS-1233, FS-1208]
+last_reviewed: 2026-11-26
 ---
 
 # Products
@@ -45,7 +45,7 @@ every value** (FS-825): what we propose, each typed option and each
 settled value against the vocabulary's schema, and the product as it
 stands against the rules across terms (a minimum below its maximum, a
 default period within reg 57, no early-repayment charge, and the rest),
-both in [code/lender-rules/](../../code/lender-rules/README.md). The
+both in finance-code's [contracts/lender-rules/](https://github.com/eric-mokaya/finance-code/blob/main/contracts/lender-rules/README.md). The
 read-back checks a typed value before writing it, and reports any rule
 the answers would break.
 

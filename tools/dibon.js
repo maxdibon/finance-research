@@ -924,8 +924,8 @@ const word = {
     if (hasRemote()) git(['fetch', '--quiet', 'origin']);
     const base = hasRemote() ? 'origin/main' : 'main';
     const touched = git(['diff', '--name-only', `${base}...HEAD`]).split('\n');
-    if (touched.some((f) => /^(tools|code)\//.test(f))) {
-      say('tools/ or code/ changed, so the tests run too…');
+    if (touched.some((f) => /^tools\//.test(f) || f === 'contracts.lock')) {
+      say('tools/ or the contracts\' pin changed, so the tests run too…');
       const t = spawnSync(process.execPath, ['--test', path.join(ROOT, 'tools', 'check.test.js')], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
       const pass = (t.stdout.match(/^ℹ pass (\d+)/m) || [])[1];
       const failed = +((t.stdout.match(/^ℹ fail (\d+)/m) || [])[1] || 0);

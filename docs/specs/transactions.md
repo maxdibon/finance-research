@@ -11,8 +11,8 @@ depends_on: [event-bus-kafka]
 used_by: [recon, lending-service, deposits-service, approval-engine, kapu-core-fineract, rails, investor-funds]
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1119, FS-1120, FS-1121, FS-1122, FS-1123, FS-1124, FS-1125, FS-1126, FS-1127, FS-1128, FS-1129, FS-1131, FS-1137, FS-1142, FS-1143, FS-1144, FS-1145, FS-1146, FS-1149, FS-1150, FS-1151, FS-1152, FS-1153, FS-1154, FS-1155, FS-1163, FS-1164, FS-1171, FS-1187, FS-1188, FS-1233]
-last_reviewed: 2026-11-23
+review_ids: [FS-1119, FS-1120, FS-1121, FS-1122, FS-1123, FS-1124, FS-1125, FS-1126, FS-1127, FS-1128, FS-1129, FS-1131, FS-1137, FS-1142, FS-1143, FS-1144, FS-1145, FS-1146, FS-1149, FS-1150, FS-1151, FS-1152, FS-1153, FS-1154, FS-1155, FS-1163, FS-1164, FS-1171, FS-1187, FS-1188, FS-1233, FS-1208]
+last_reviewed: 2026-11-26
 ---
 
 # Transactions — build specification
@@ -25,7 +25,7 @@ its kinds, its links, its ids and its versions, and the standards it uses.
 Each field is defined once in [the field dictionary](../transaction-fields.md);
 the typed form, the rules a schema cannot say and twenty-eight worked
 transactions (W1 to W28), with two holds, are in
-[code/transactions](../../code/transactions/README.md). Decided by the
+[contracts/transactions](https://github.com/eric-mokaya/finance-code/blob/main/contracts/transactions/README.md), in finance-code. Decided by the
 owner in FS-1123 (decisions 1 to 4) and FS-1131 (5 to 10, with the amount
 type). Nothing is built: every behaviour here is **designed**.
 
@@ -318,7 +318,7 @@ approval, the rails its progress and settlement, the core adapter and
 reconciliation its books.
 
 **W1, as it is held** (cut down; every value in
-[examples.json](../../code/transactions/examples.json)):
+[examples.json](https://github.com/eric-mokaya/finance-code/blob/main/contracts/transactions/examples.json)):
 
 ```
   header   model_version  1.1
@@ -376,7 +376,7 @@ order and author.
 | redemption | out of a fund | Yes | — | The fund's administrator | — |
 | distribution | out of a fund: income paid on units | No: the fund's declaration | `in_batch` | The fund's administrator | — |
 
-**The worked set** ([examples.json](../../code/transactions/examples.json)):
+**The worked set** ([examples.json](https://github.com/eric-mokaya/finance-code/blob/main/contracts/transactions/examples.json)):
 
 | # | What happens | What it shows |
 |---|---|---|
@@ -443,7 +443,7 @@ payout that settled and came back.
 | Find by any id | Reconciliation | A scheme, a value and an issuer in; the txid out (rule 7) |
 | Confirm a number's operator | Rails, over our connections to each operator | A number in; whether it is on that operator's network now (rule 4) |
 | The night's link checks | Reconciliation | The link rules over the day's transactions: forward facts, reversals within the original, parts summing (recon §4.8) |
-| The schema, rules and examples | code/transactions | Read by the docs' check today, by each service's contract tests when built |
+| The schema, rules and examples | finance-code's contracts/transactions | Read by the docs' check today, at a pinned commit, by each service's contract tests when built |
 
 ## 7 · Security and audit
 
