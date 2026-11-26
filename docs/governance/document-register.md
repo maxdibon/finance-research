@@ -7,7 +7,7 @@ released: 2026.10.16
 owner: Delivery lead
 classification: Internal
 review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225, FS-1228, FS-1227, FS-1226, FS-1231, FS-1234, FS-1235, FS-1244]
-last_reviewed: 2026-11-25
+last_reviewed: 2026-11-26
 ---
 
 # Document register
@@ -118,6 +118,8 @@ Each party's documents in a table of their own, the parties in the order they fi
 | DR-076 | Roan Capital | Biashara: our questions, and the loan from first day to last (DC-FS-QN-PRD-005) | questionnaire | Our draft for Roan Capital: the 14- and 30-day loans day by day, and ten questions; not sent; folded into the questionnaire's v0.9. [Detail](../customers/roan-capital.md#dr-076). | Working | 1.0 | superseded | 2026-11-19 | Dibon | `clients/roan-capital/working/` | — | FS-1228, FS-1224 |
 | DR-079 | Roan Capital | Investor terms questionnaire, the copy shared (DC-FS-QN-INV-006) | questionnaire | Our questions on Roan Capital's investment product, shared as a Google Doc on 19 November; this copy a PDF of it; renumbered INV-006. [Detail](../customers/roan-capital.md#dr-079). | Record | 1.0 | to keep | 2026-11-19 | Dibon | `clients/roan-capital/updates/` | `7dc0e0243746` | FS-1224, FS-1170 |
 | DR-089 | Roan Capital | Biashara questionnaire v0.9, the copy shared (DC-FS-QN-PRD-001) | questionnaire | The Biashara questionnaire v0.9 as the owner shared it on 19 November at 13:23, a Word file on the shared drive; kept as it went. [Detail](../customers/roan-capital.md#dr-089). | Record | 0.9 | to keep | 2026-11-19 | Dibon | `clients/roan-capital/issued/` | `4bf3ef49cb8a` | FS-1224, FS-1228 |
+| DR-096 | Roan Capital | Its answers to the investor terms questionnaire | questionnaire | Roan Capital's answers on its investment product, to our questionnaire (DC-FS-QN-INV-006), shared by a member of its team at 16:27. | Original | — | kept | 2026-11-19 | Roan Capital | `clients/roan-capital/originals/` | `e21cd02bbe03` | FS-1230, FS-1170 |
+| DR-097 | Roan Capital | Its answers to the Biashara questionnaire v0.9 | questionnaire | Roan Capital's answers written into the Biashara questionnaire v0.9 (DC-FS-QN-PRD-001) we shared on 19 November (DR-089). | Original | — | kept | 2026-11-26 | Roan Capital, through Eric | `clients/roan-capital/originals/` | `c955c6975de8` | FS-1224, FS-1228 |
 
 ### Prembly
 
