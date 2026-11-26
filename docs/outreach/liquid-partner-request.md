@@ -9,7 +9,7 @@ version: 0.2.0
 owner: Commercial lead
 classification: Internal
 review_ids: [FS-457, FS-464, FS-481, FS-821, FS-822, FS-1237, FS-1243]
-last_reviewed: 2026-11-25
+last_reviewed: 2026-11-26
 ---
 
 # Partner enquiry to Liquid
@@ -260,6 +260,10 @@ institution, that is USD 1,500 a site a month, about KES 190,000, where
 the floor assumed under USD 170. Either the figure is to be confirmed (0.025
 would sit near Azure's), or our older records go on our own object storage on
 its disks (S5's alternative) or on a cheaper tier, if it has one.
+
+**The owner's working assumption** (26 November): the figure is a
+misquote, and the floor keeps its own assumption, Azure's list plus 25%,
+until Liquid answers the second reply (FS-1212).
 
 **What it does not yet answer** (to ask at the meeting):
 
