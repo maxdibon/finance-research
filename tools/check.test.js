@@ -13,7 +13,7 @@ const test = require('node:test');
 const { runAll } = require('./check');
 
 const ROOT = path.join(__dirname, '..');
-const COPY = ['README.md', 'REVIEW.md', 'review', 'CHANGELOG.md', 'HANDOFF.md', 'docs', 'changes', path.join('sources', 'kapu'), path.join('design', 'portfolio-pdf'), path.join('design', 'system'), 'code',
+const COPY = ['README.md', 'REVIEW.md', 'review', 'CHANGELOG.md', 'HANDOFF.md', 'docs', 'changes', path.join('sources', 'kapu'), path.join('design', 'portfolio-pdf'), path.join('design', 'system'), 'code', 'contracts.lock',
   path.join('sources', 'confidential', 'protected-names.txt')];
 
 // A fresh copy of the checked files, perturbed by `edit`, then checked.
@@ -1631,6 +1631,16 @@ const TX_EXAMPLES = path.join('code', 'transactions', 'examples.json');
 
 const AP_EXAMPLES = path.join('code', 'approvals', 'rules.examples.json');
 const AP_RULES = path.join('code', 'approvals', 'rules.js');
+
+test('contracts: no copy of the contracts fails', () => {
+  const f = runWith((d) => fs.rmSync(path.join(d, 'code', '.pin')));
+  assert.deepStrictEqual(names(f), ['contracts']);
+});
+
+test('contracts: a copy of another commit than the pin fails', () => {
+  const f = runWith((d) => patch(d, 'contracts.lock', (t) => t.replace(/"commit": "[0-9a-f]{40}"/, `"commit": "${'0'.repeat(40)}"`)));
+  assert.deepStrictEqual(names(f), ['contracts']);
+});
 
 test('approvals: an example refused by another rule than it says fails', () => {
   const f = runWith((d) => patch(d, AP_EXAMPLES, (t) => t.replace('"refused_by": "not-two-steps-running"', '"refused_by": "originator-never-decides"')));

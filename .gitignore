@@ -44,3 +44,7 @@ sources/dibon/financials and team/
 *.tfstate.*
 *.auto.tfvars
 .terraform.lock.hcl.bak
+
+# The contracts, copied from finance-code at the commit contracts.lock
+# names (node tools/contracts.js; FS-1208). finance-code holds the only copy.
+/code/

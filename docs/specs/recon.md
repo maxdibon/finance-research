@@ -12,8 +12,8 @@ depends_on: [kapu-core-fineract, event-bus-kafka, observability-grafana, access-
 used_by: [end-of-day-runner]
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-095, FS-388, FS-509, FS-635, FS-766, FS-767, FS-785, FS-788, FS-789, FS-790, FS-791, FS-792, FS-793, FS-794, FS-796, FS-802, FS-809, FS-970, FS-1053, FS-1058, FS-1054, FS-1137, FS-1155, FS-1171]
-last_reviewed: 2026-11-11
+review_ids: [FS-095, FS-388, FS-509, FS-635, FS-766, FS-767, FS-785, FS-788, FS-789, FS-790, FS-791, FS-792, FS-793, FS-794, FS-796, FS-802, FS-809, FS-970, FS-1053, FS-1058, FS-1054, FS-1137, FS-1155, FS-1171, FS-1208]
+last_reviewed: 2026-11-26
 ---
 
 # Reconciliation platform — build specification
@@ -348,7 +348,7 @@ and the law allow.
 
 **4.8 The transaction model's night checks** (FS-1137). Each night,
 after the cycle closes, recon runs the transactions spec's link rules
-(code/transactions/rules.js) over every transaction the day touched: each
+(finance-code's contracts/transactions/rules.js) over every transaction the day touched: each
 link's forward fact on its target's footer (`forward-links-recorded`),
 reversals and refunds within the original, a split's parts summing to
 their parent, and every link resolving to an earlier transaction of the

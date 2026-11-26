@@ -7,8 +7,8 @@ law: LR-03
 released: 2026.10.16
 owner: Solution architect
 classification: Internal
-review_ids: [FS-025, FS-026, FS-027, FS-031, FS-032, FS-034, FS-036, FS-037, FS-038, FS-043, FS-056, FS-061, FS-062, FS-063, FS-403, FS-410, FS-428, FS-431, FS-444, FS-446, FS-448, FS-449, FS-453, FS-464, FS-490, FS-491, FS-500, FS-525, FS-527, FS-532, FS-584, FS-588, FS-590, FS-612, FS-630, FS-634, FS-635, FS-636, FS-644, FS-645, FS-646, FS-649, FS-661, FS-662, FS-699, FS-700, FS-703, FS-712, FS-793, FS-970, FS-984, FS-985, FS-1032, FS-1033, FS-1034, FS-1035, FS-1036, FS-1037, FS-1050, FS-1051, FS-1053, FS-1056, FS-1068, FS-1070, FS-1072, FS-1077, FS-1078, FS-1182, FS-1184, FS-1187, FS-1239, FS-1242, FS-1243]
-last_reviewed: 2026-11-25
+review_ids: [FS-025, FS-026, FS-027, FS-031, FS-032, FS-034, FS-036, FS-037, FS-038, FS-043, FS-056, FS-061, FS-062, FS-063, FS-403, FS-410, FS-428, FS-431, FS-444, FS-446, FS-448, FS-449, FS-453, FS-464, FS-490, FS-491, FS-500, FS-525, FS-527, FS-532, FS-584, FS-588, FS-590, FS-612, FS-630, FS-634, FS-635, FS-636, FS-644, FS-645, FS-646, FS-649, FS-661, FS-662, FS-699, FS-700, FS-703, FS-712, FS-793, FS-970, FS-984, FS-985, FS-1032, FS-1033, FS-1034, FS-1035, FS-1036, FS-1037, FS-1050, FS-1051, FS-1053, FS-1056, FS-1068, FS-1070, FS-1072, FS-1077, FS-1078, FS-1182, FS-1184, FS-1187, FS-1239, FS-1242, FS-1243, FS-1208]
+last_reviewed: 2026-11-26
 ---
 
 # Platform architecture — who holds what
@@ -453,12 +453,12 @@ crime and insights read the same facts without asking each product.
 of a money movement for every component ([transactions](../specs/transactions.md)),
 a header fixed at creation, a body fixed at approval under its hash, a
 footer only appended to; each field defined once in
-[the dictionary](../transaction-fields.md) and typed in `code/transactions/`;
+[the dictionary](../transaction-fields.md) and typed in finance-code's `contracts/transactions/`;
 a component maps its own names to it, never adds one. The rails carry it
 to every rail and bank ([rails](../specs/rails.md)).
 
 **Rules as data** (FS-1187): where a body of rules must be the same in the
-documents and in the code, it is data in `code/`, a schema, its rules and
+documents and in the code, it is data in finance-code's `contracts/`, a schema, its rules and
 worked examples, checked on every commit and read by the code at a pinned
 version: lender rules' product vocabulary, the transaction model, and
 treasury's rulebooks (TR-14). A fourth is built the same way.

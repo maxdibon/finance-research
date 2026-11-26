@@ -317,6 +317,7 @@ in `docs/decisions.md` saying what it cost, and the standing rules are in
 ## Current state — ask, do not read
 
 ```bash
+node tools/contracts.js            # the contracts from finance-code, at contracts.lock's commit, into code/ (FS-1208)
 node tools/check.js --counts       # every check, the counts, each journey's statuses
 node --test tools/check.test.js    # breaks each check on purpose
 node tools/site.js                 # builds build/site/; the hook does this too

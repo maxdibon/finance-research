@@ -12,8 +12,8 @@ depends_on: [approval-engine, kapu-core-fineract]
 used_by: [lender-rules, lending-service, recon, staff-workspace, investor-funds]
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-800, FS-801, FS-802, FS-803, FS-805, FS-808, FS-813, FS-814, FS-816, FS-817, FS-823, FS-825, FS-978, FS-981, FS-991, FS-1058, FS-1054, FS-1233]
-last_reviewed: 2026-11-23
+review_ids: [FS-800, FS-801, FS-802, FS-803, FS-805, FS-808, FS-813, FS-814, FS-816, FS-817, FS-823, FS-825, FS-978, FS-981, FS-991, FS-1058, FS-1054, FS-1233, FS-1208]
+last_reviewed: 2026-11-26
 ---
 
 # Product versions — build specification
@@ -113,8 +113,9 @@ until the form exists are [docs/products/](../products/README.md).
    when we draft, when an institution's answers are read back, when a
    person encodes them, and later in the form, at approval and at
    activation. Its first files, the schema and the rules across terms
-   with their worked examples, are written in code/lender-rules/ until
-   the code repository exists, and move there when it does.
+   with their worked examples, are lender rules' contract, in
+   finance-code's contracts/lender-rules/ (moved there 26 November 2026,
+   FS-1208), which this repository's check reads at a pinned commit.
 4. **Approved** as a `product.version` request (approval engine), by two
    people, each re-authenticated; then held until CBK's letter is recorded
    (lender-rules §2.4); then activated from its effective date, for new loans.
@@ -153,7 +154,7 @@ until the form exists are [docs/products/](../products/README.md).
 **The vocabulary** (FS-813, FS-814): what describes a product, in three
 groups, because they are not all published. Each is a field with its
 allowed values; the schema in the code repository enforces it
-(code/lender-rules/ until that repository exists, FS-825). Why each
+(finance-code's contracts/lender-rules/, FS-825, FS-1208). Why each
 matters is shown beside it wherever an institution is asked about it, in
 the form and in the questionnaires (FS-816).
 

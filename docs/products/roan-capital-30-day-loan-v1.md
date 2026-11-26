@@ -7,8 +7,8 @@ law: LR-03
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-800, FS-801, FS-802, FS-806, FS-807, FS-814, FS-815, FS-816, FS-817, FS-823, FS-826, FS-831, FS-830, FS-934, FS-981, FS-1044, FS-1058, FS-1061, FS-1113, FS-1233]
-last_reviewed: 2026-11-23
+review_ids: [FS-800, FS-801, FS-802, FS-806, FS-807, FS-814, FS-815, FS-816, FS-817, FS-823, FS-826, FS-831, FS-830, FS-934, FS-981, FS-1044, FS-1058, FS-1061, FS-1113, FS-1233, FS-1224]
+last_reviewed: 2026-11-26
 ---
 
 # Roan Capital · Biashara, the 30-day loan · product version 1 · proposed
@@ -116,6 +116,60 @@ Linked configuration, never published.
 | C4 | Cut-off | No payout released 23:00 to 04:00 | Roan Capital's weekly update, 21 October; the requirement document | Confirm |
 | C5 | Purposes | The form asks for the purpose in the borrower's own words: a list to choose from, or free text? | Roan Capital's application form; the prototype | Provide |
 | C6 | Bureau reporting | Not in R1 (crb, phase 2) | Dibon's plan | — |
+
+## Roan Capital's answers to v0.9 (FS-1224)
+
+Its answers written into the questionnaire v0.9 we shared on 19 November
+(DR-089), kept as an original (DR-097), read on 26 November. The tables
+above and the typed product below are not yet updated from them: this is
+what the build takes from them, and what is still to settle. Where an
+answer differs from the tables above, the answer stands.
+
+**Pricing and charges**
+
+| Item | Its answer | What it changes, or what is open |
+|---|---|---|
+| A5, A8, A16 | Interest 0.9% a day, flat on the principal by days; default interest 0.9% a day on the instalment in arrears only, not on top, from the day after a missed payment | The rate is 0.9%, not 1% |
+| A16, A13 | Interest only for the days the loan is held, but at least 14 days' interest, and no full repayment before day 15; no penalty for early repayment | Conflicts with reg 56(3) and (4) and with A13: LQ-13, now confirmed as its practice. The build keeps A13 until counsel answers |
+| A6 | The KES 500 on the first loan: a third party's cost, not its income, non-refundable; no bureau check is made today | LQ-55, confirmed as its practice: a bureau fee with no check made. Open: whether it sits inside the KES 1,000 application fee; the name of the KES 100 fee; the application fee on a first loan of KES 20,000 or more |
+| A6, A17 | Excise duty at 20% on the application fee, on top of it | Settled for the application fee; the other fees not answered |
+| A6, D2 | A full schedule by loan size: not available; a new charge sheet to come from its loan officer | The D2 table is still empty: who receives each charge |
+| A7 | The Loan Insurance Fund is a proposal, not in effect until an insurer is onboarded; it will pay the principal and interest of a performing loan on the borrower's death, not a loan in default; a change is to be told to CBK with the rates | Not charged at launch |
+| A14 | Fixed for the life of the loan | Settled |
+| A15 | Risk classes from the bureau report, no rules defined; repayment behaviour lowers the rate or lengthens the term | One rate at launch; a rate by risk class needs rules and the range (reg 59(2)(c)) before it is built |
+| A18, A19 | The borrower pays the bank's charges; the chattels mortgage fee is the registry's charge, passed on at cost | Settled |
+
+**Default and collection**
+
+| Item | Its answer | What it changes, or what is open |
+|---|---|---|
+| A9 | Counted from the missed due date; a loan goes into default when its term expires, on day 31, not on each missed instalment; "the default period starts on day 30 regardless" | Default is at term expiry. Open: whether a 14-day loan defaults on day 15 or on day 31 (its answers say both), and what the 7 days in the CBK documents mark |
+| A10, A3 | Collection is the same for 14- and 30-day loans, and begins on day 31; on default, it waits until the loan matures | Our proposal, steps counted from the last due date, is not confirmed for the 14-day loan: to settle with A9 |
+| D3 | Messages daily; the loan officer visits 3 days after disbursement, before the due date, earlier if at risk, and the day after default (mandatory); nothing charged besides default interest; a promise to pay pauses the default run, and a broken one resumes it | The collection steps and the pause on a promise to pay |
+| A22 | Several guarantors may back one borrower, each by an addendum form; a guarantor consents before disbursement and is told at once on default; reg 42 is followed, and the guarantor is pressed only if the borrower has moved or closed the business | Settled |
+| A24 | The borrower gets a statement after disbursement and on request; the guarantor only the loan's status and position, not the statement | Settled |
+| D4 | A debt collection agency is used for every loan still owing after its collateral is sold, paid a percentage of what it collects; the platform is to hand loans to it, showing it only those | A hand-over to an agency, in the build; LQ-59 |
+| D5 | A licensed auctioneer is used today (named in its answers, may change); no amount is too small for a secured loan; rarely for unsecured loans | The auctioneer's costs on a small loan: to come |
+| D6 | No essentials taken (cooking items, cutlery); mostly electronics | The form lists what may never be charged; with counsel (reg 30(1)(k)) |
+
+**Eligibility, limits and how it runs**
+
+| Item | Its answer | What it changes, or what is open |
+|---|---|---|
+| A1, A2, A4, A11, A12, A23 | As told on 21 October | Settled |
+| A3 | Daily or weekly, chosen for each loan before disbursement, by the business (a bar, for one, counts its takings daily) | Weekly repayment, chosen per loan |
+| A15, A21 | Every loan has collateral or chattels and at least one guarantor; the smallest loan stays KES 3,000; chattels, discounted by half, cover principal and interest; below KES 5,000, whether to register the chattel is Roan Capital's own decision, through approval; collateral revalued at each repeat loan; no loans against fast-moving consumer stock; a fall in value is Roan Capital's loss | Registering a chattel below KES 5,000 becomes a step its approvers decide |
+| B1 | As we had it | Settled |
+| B2 | Not answered | The affordability rule (reg 25(2)(s)) is still needed |
+| B3, B4 | The cap of KES 100,000 applies to a first loan too; above it is a secured loan; the limit grows by 25%, "after 3 months" in one answer and "after 3 consecutive borrowings" in the other | Which of the two is the rule |
+| B5 | One loan at a time; no top-ups on unsecured loans; a guarantor backs one loan at a time and may not be an active borrower | Settled |
+| B6 | Once the bureau is onboarded, a report on every application | Settled for later; the fee until then: LQ-55 |
+| B7 | Within the 3 days' cooling-off a borrower may cancel and return the money as received, net of deductions; no instalment is due in those days, and the borrower is not in default | Whether "net of deductions" keeps the fees taken at disbursement |
+| C2 | Add a legal ID and a passport-size photo | The checklist |
+| C3 | By bank only | Settled |
+| C4 | No payout released from 20:00 to 08:00 | Changed from 23:00 to 04:00 |
+| C5 | Working capital only; no construction, no expansion | A list of purposes, or a rule: to settle |
+| D1 | Two approvals decide a loan; any of its three loan officers may sit on the committee; a delegate approves for an absent member; a loan officer prepares each payout and the CEO releases it | Two approvals, not three; the payout's maker and checker |
 
 ## The product, typed
 
@@ -373,14 +427,16 @@ it is activated from its effective date, for new loans only.
 
 | Provision | Cited here as | What it requires |
 |---|---|---|
-| reg 25 | reg 25(2)(f) | A written credit policy, consistent with the law, stating among other things the cooling-off period (25(2)(f)) and how the borrower's ability to repay is determined (25(2)(s)) |
+| reg 25 | reg 25(2)(f), reg 25(2)(s) | A written credit policy, consistent with the law, stating among other things the cooling-off period (25(2)(f)) and how the borrower's ability to repay is determined (25(2)(s)) |
 | reg 29 | reg 29 | What can be recovered on a non-performing loan is capped at the principal then owing, interest up to that principal, and reasonable recovery costs; the cap is measured from the last time the loan became non-performing (29(3)); interest under a court order after the order is outside it (29(4)) |
 | reg 30 | reg 30(1)(d), reg 30(1)(e), reg 30(1)(k), reg 30(2), reg 30(4) | No harassing, shaming or threatening collection: nothing posted to shame a borrower (30(1)(d)), no messages to their contacts (30(1)(e)), no calls outside working hours, no taking of essential personal effects (30(1)(k)); no charges not disclosed in the contract (30(2)); land security recovered under the Land Act (30(3)); thirty days' notice before selling movable security (30(4)) |
+| reg 42 | reg 42 | A guarantor's consent sought and obtained before the appointment; recourse to a guarantor only after non-judicial recovery from the borrower is exhausted, and after fourteen days' notice of the default |
 | reg 47 | reg 47(2) | Product information fair, clear and current, and easily available at branches, websites and every channel (47(1)(d)); the lender says it is regulated by the Central Bank, and shows its company name |
 | reg 54 | reg 54(4), reg 54(4)(h) | At signing, the customer receives the agreement, the repayment schedule and the total cost of credit; the agreement states the loan, charges, rates, the APR, early repayment without charge (54(4)(h)) and more (54(4)); a variation needs thirty days' notice and the borrower's acceptance (54(7)) |
 | reg 55 | reg 55 | Pricing parameters and credit terms change only with the Central Bank's prior written approval, after thirty days' notice to the customer and the customer's acceptance |
 | reg 56 | reg 56, reg 56(3), reg 56(4) | A repayment credited on the day it is paid, applied to due principal, then fees and charges, then interest; early repayment, in whole or part, without notice or penalty (56(3)), and no interest for the remaining term on full early repayment (56(4)) |
 | reg 57 | reg 57, reg 57(3) | A loan is non-performing when principal or interest is outstanding thirty days past due, for a loan of thirty days or less, or ninety days, for a longer one (57(1)); the credit policy (57(2)) and each loan agreement (57(3)) state the default period |
+| reg 59 | reg 59(2)(c) | A pricing model with clear parameters: its components and costs justified, rates that may vary with the borrower's creditworthiness (59(2)(c)), the criteria for non-performance, credit bureau scores, all-inclusive pricing except third-party costs (59(2)(f)), and the APR disclosed |
 
 **[LR-17](../law/LR-17.md) The Data Protection Act (Cap. 411C).** Regulator: Office of the Data Protection Commissioner. Made under: An Act of Parliament. In force: Yes. Version read: as at 2022-12-31, [Kenya Law](https://new.kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31).
 

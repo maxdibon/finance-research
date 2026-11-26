@@ -6,8 +6,8 @@ status: living
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-1192, FS-1193, FS-1196, FS-1243]
-last_reviewed: 2026-11-25
+review_ids: [FS-1192, FS-1193, FS-1196, FS-1243, FS-1208]
+last_reviewed: 2026-11-26
 ---
 
 # Each client's cycle
@@ -44,12 +44,12 @@ same instance.
 
 What makes one client's platform different from another's, kept as data
 in the deploy repository beside the client's instance, one folder each,
-and checked on every commit against a schema in `code/`, as the lender
+and checked on every commit against a schema in finance-code's `contracts/`, as the lender
 rules and the transaction model are (rules as data).
 
 | In the pack | Read by | Ids |
 |---|---|---|
-| Products, prices, fees and penalties | The lending and deposits services | `code/lender-rules/`; mfi, sacco |
+| Products, prices, fees and penalties | The lending and deposits services | finance-code's `contracts/lender-rules/`; mfi, sacco |
 | Approval chains and limits | The approval engine | approval-engine; FC-16 |
 | Calendars: holidays, peak and slow days, cut-offs | Kapu Core | core KC-15 |
 | Rulebooks: the regulator's ratios and returns | Treasury | treasury TR-14 to TR-16 |
@@ -145,7 +145,7 @@ first. A hackathon that ends with only a demo has taught a demo.
 ## 8 · Open
 
 - The hackathons' dates.
-- The configuration pack's schema: written in `code/` beside the lender
+- The configuration pack's schema: written in finance-code's `contracts/` beside the lender
   rules, by backend.
 - How long a demo instance lives before it is torn down.
 - The site in Kenya (FS-032, FS-775), and until then LQ-46 for any real

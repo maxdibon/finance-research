@@ -1600,14 +1600,33 @@ function checkSettings(root) {
   return failures;
 }
 
+// ── contracts ────────────────────────────────────────────────────────────
+// FS-1208: the contracts (lender rules, the transaction model, the
+// approval engine's rules) live only in finance-code. They are read here
+// from code/, a copy git ignores, made by tools/contracts.js at the commit
+// contracts.lock names; a missing copy, or a copy of another commit, fails,
+// so the documents are always checked against the contracts they pin.
+function checkContracts(root) {
+  const lockFile = 'contracts.lock';
+  if (!fs.existsSync(path.join(root, lockFile))) return [];
+  let lock;
+  try { lock = JSON.parse(read(root, lockFile)); } catch (e) { return [fail('contracts', lockFile, 0, `cannot be read: ${e.message}`)]; }
+  if (!/^[0-9a-f]{40}$/.test(lock.commit || '')) return [fail('contracts', lockFile, 0, 'names no full commit of finance-code')];
+  const pinFile = path.join('code', '.pin');
+  if (!fs.existsSync(path.join(root, pinFile))) return [fail('contracts', 'code/', 0, `no copy of the contracts: run node tools/contracts.js (finance-code ${lock.commit.slice(0, 7)})`)];
+  const pin = read(root, pinFile).trim();
+  if (pin !== lock.commit) return [fail('contracts', 'code/', 0, `the copy is finance-code ${pin.slice(0, 7)}, contracts.lock names ${lock.commit.slice(0, 7)}: run node tools/contracts.js`)];
+  return [];
+}
+
 // ── products ─────────────────────────────────────────────────────────────
 // FS-816, FS-817: a product version's draft is the data its questionnaires
 // are built from and its answers read back into. Every item has an id, a
 // source and an ask from the fixed list; every item asked about is a term
 // of the vocabulary, so the questionnaire can say why it matters.
 // FS-825: and their values, against the vocabulary's schema and the rules
-// across terms, both written as the first files of lender rules' code
-// repository (code/lender-rules/) until it exists; then read from it.
+// across terms, lender rules' contract, read from code/lender-rules/, the
+// copy of finance-code's at the pinned commit (FS-1208).
 const SCHEMA = path.join('code', 'lender-rules', 'product-vocabulary.schema.json');
 const RULES_FILE = path.join('code', 'lender-rules', 'rules.js');
 function checkProducts(root) {
@@ -2502,6 +2521,7 @@ function runAll(root) {
     ...checkOverview(root, files),
     ...checkSpecs(root),
     ...checkProducts(root),
+    ...checkContracts(root),
     ...checkTransactions(root),
     ...checkApprovals(root),
     ...checkBriefs(root),
