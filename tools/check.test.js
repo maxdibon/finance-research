@@ -16,11 +16,22 @@ const ROOT = path.join(__dirname, '..');
 const COPY = ['README.md', 'REVIEW.md', 'review', 'CHANGELOG.md', 'HANDOFF.md', 'docs', 'changes', path.join('sources', 'kapu'), path.join('design', 'portfolio-pdf'), path.join('design', 'system'), 'code', 'contracts.lock',
   path.join('sources', 'confidential', 'protected-names.txt')];
 
-// A fresh clone has no copy of the contracts (git ignores code/); a real
-// checkout runs node tools/contracts.js, and a pretend one is given this
-// checkout's copy (FS-1208).
+// A fresh clone has no copy of the contracts (git ignores code/). A pretend
+// one does what a real one does: runs its own tools/contracts.js, so the
+// copy is of the commit its own contracts.lock names, whatever this
+// checkout's pin is (FS-1208). finance-code is the checkout this one uses.
+function financeCode() {
+  const { execFileSync } = require('child_process');
+  const tries = [process.env.FINANCE_CODE, path.join(ROOT, '..', 'finance-code')];
+  try {
+    const common = execFileSync('git', ['-C', ROOT, 'rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8' }).trim();
+    tries.push(path.join(path.dirname(common), '..', 'finance-code'));
+  } catch { /* the first two only */ }
+  return tries.find((d) => d && fs.existsSync(path.join(d, '.git')));
+}
 function withContracts(dir) {
-  fs.cpSync(path.join(ROOT, 'code'), path.join(dir, 'code'), { recursive: true });
+  const { execFileSync } = require('child_process');
+  execFileSync(process.execPath, [path.join(dir, 'tools', 'contracts.js')], { stdio: 'pipe', env: { ...process.env, FINANCE_CODE: financeCode() } });
 }
 
 // A fresh copy of the checked files, perturbed by `edit`, then checked.
