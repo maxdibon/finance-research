@@ -56,8 +56,7 @@ the NTSA and land registry steps done by hand and tracked in the system
 - **Who builds it** (FS-736): the platform is our build, on the trial
   cluster. What the team showed on 24 November is a prototype, as the
   one on Vercel is; once our build is complete it is handed over to the
-  team, which then runs it. Which of the two runs from 11 December is to
-  confirm (FS-1248).
+  team, which then runs it. Ours runs from 11 December (FS-1248).
 - **Its deployment:** [its production deployment](../deployments/roan-capital-production.md),
   with each component's settings in its own file beside it, against the
   baselines every deployment follows (FS-1050).
