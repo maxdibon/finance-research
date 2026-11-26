@@ -6,8 +6,8 @@ status: living
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-1053, FS-1118, FS-1122, FS-1151, FS-1213, FS-1217, FS-1224, FS-1219, FS-1236]
-last_reviewed: 2026-11-25
+review_ids: [FS-1053, FS-1118, FS-1122, FS-1151, FS-1213, FS-1217, FS-1224, FS-1219, FS-1236, FS-1238]
+last_reviewed: 2026-11-26
 ---
 
 # Traps
@@ -200,7 +200,7 @@ two: the trap, then what to do.
   on it; the realm's default roles, which let a person see and manage
   their own account, are not added. List `default-roles-<realm>` on every
   account in the file; for a realm already imported, assign it by hand
-  under the account's Role mapping (FS-1219). To bring a changed realm file in, the owner removes the realm in Keycloak; then, once Flux has applied the file, delete the import's job (`kubectl delete job staff -n roan-capital`, the institution's namespace): the operator runs it again from the file.
+  under the account's Role mapping (FS-1219). To bring a changed realm file in, the owner removes the realm in Keycloak; then, once Flux has applied the file, delete the import's job (`kubectl delete job staff -n roan-capital`, the institution's namespace): the operator runs it again from the file. Check first that the import's resource in the cluster holds the change (`kubectl get keycloakrealmimport staff -n roan-capital -o yaml`): on 26 November the job was deleted 44 seconds before Flux applied the file, and the realm came back without Odoo's client (FS-1238).
 - **Fineract 1.15 does not sign staff in through Keycloak alone, as
   shipped:** with its OIDC federation on it will not start without a
   password encoder and without one of its own schemes; with one on, that
