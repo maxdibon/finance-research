@@ -12,8 +12,8 @@ depends_on: [kapu-core-fineract, event-bus-kafka, observability-grafana, access-
 used_by: [end-of-day-runner]
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-095, FS-388, FS-509, FS-635, FS-766, FS-767, FS-785, FS-788, FS-789, FS-790, FS-791, FS-792, FS-793, FS-794, FS-796, FS-802, FS-809, FS-970, FS-1053, FS-1058, FS-1054, FS-1137, FS-1155, FS-1171, FS-1208]
-last_reviewed: 2026-11-26
+review_ids: [FS-095, FS-388, FS-509, FS-635, FS-766, FS-767, FS-785, FS-788, FS-789, FS-790, FS-791, FS-792, FS-793, FS-794, FS-796, FS-802, FS-809, FS-970, FS-1053, FS-1058, FS-1054, FS-1137, FS-1155, FS-1171, FS-1208, FS-1252]
+last_reviewed: 2026-11-27
 ---
 
 # Reconciliation platform — build specification
@@ -246,6 +246,7 @@ precision and the same rule in both.
 | The same night | The shadow's and Fineract's GL movements for the day | Exact | Severity 2 |
 | Any time | A balance higher than its money explains | None | Severity 1 (FS-789) |
 | Each night | Fineract's live product settings, and each loan's copied terms, against the product version document | Exact | Severity 2 (kapu-core-fineract F15) |
+| Each month-end | The provisions posted, recomputed from the policy, the days past due and the collateral's last valuation | Exact | Severity 2 (lender-rules §2.12) |
 
 Each break goes to the queue with the companion's working, the master's
 figures and the inputs behind both, and is settled as rule 1 says.

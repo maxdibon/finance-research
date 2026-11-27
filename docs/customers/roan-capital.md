@@ -146,7 +146,7 @@ missing. *Gap* means no capability does it yet.
 | Ref | Requirement | Capabilities | Fit | Note |
 |---|---|---|---|---|
 | RC-23 | Ageing report, buckets from 1 to 360+ days, with export | MF-14 | Covered | |
-| RC-24 | Loan classification and a risk portfolio view | MF-14, MF-15, DE-04 | Covered | Covered (FS-618): classification reported (MF-14, MF-15) and changed by rule (DE-04). Reported; the rule that changes a classification is RC-15 |
+| RC-24 | Loan classification and a risk portfolio view | MF-14, MF-15, DE-04 | Covered | Covered (FS-618): classification reported (MF-14, MF-15) and changed by rule (DE-04). Reported; the rule that changes a classification is RC-15. Provisions by its own policy (DR-098), kept apart from reg 57's classification (MF-44, FS-1252); its four points to confirm are open answer 48 |
 | RC-25 | Internal management P&L: interest, fees, penalties | MF-15 | Covered | Income by component |
 | RC-26 | Loan calculator (rates 1% to 50%), with penalty interest after day 30 | KC-04, MF-21 | Covered | Covered (FS-618): the rate's unit is configuration, open answer 4. The rate's unit is not stated (a month, a year, flat?). Penalty interest must stay within the arrears cap: for lenders, interest recoverable on a non-performing loan stops at the principal owing (CBK lender regulations reg 29; MF-21, phase 1, FS-400) |
 | RC-27 | Delinquency ladder: reminder day 25, default run days 30 to 40, final warning days 40 to 47, hard closure day 47 | MF-13, MF-14, MF-39 | Covered | Reminders and arrears buckets exist; the collection ladder that moves a loan between stages by day is MF-39, in R1 (FS-618). The ladder itself must fit the conduct rules and the arrears cap (RC-37, open answer 3) |
