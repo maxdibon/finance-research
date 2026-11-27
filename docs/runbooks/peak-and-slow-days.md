@@ -7,8 +7,8 @@ law: LR-17
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1161, FS-1162]
-last_reviewed: 2026-11-10
+review_ids: [FS-1161, FS-1162, FS-1253]
+last_reviewed: 2026-11-27
 ---
 
 # Peak and slow days
@@ -54,6 +54,25 @@ pulls the rail's transactions); is a channel down; can customers pay at
 all (the operator's status); are holds too strict, or approvals stuck;
 and, for repayments below what the schedules expect, tell the
 institution's credit lead: an early warning of arrears, not an incident.
+
+### A season
+
+November's discounts and December are weeks above the usual in most of
+our markets, January's first weeks below (FS-1253). On top of each peak
+day's steps:
+
+| # | Step | Who |
+|---|---|---|
+| S1 | **By 1 November each year,** the season on each institution's calendar, with its multiple from last year's (core KC-15) | Operations lead |
+| S2 | **By 1 November,** a load test of each kind of instance (a lender, a remittance company, a merchant) at a margin above last season's peak; for a new institution, before it goes live | Platform engineer |
+| S3 | **Ask each outside party, in writing, for its season's limits:** M-Pesa's rate per shortcode, each bank's interface and its holiday cut-offs, our operators' message rates, the national register's rate. Our services grow in minutes; theirs do not. What is not raised is paced and queued, never failed (rails rule 15) | The rails' owner |
+| S4 | **Capacity booked with the provider** for the season, and given back in January where it can be | Operations lead |
+| S5 | **Fineract's holidays set** from the calendar: in December, Jamhuri Day (12th), Christmas (25th) and Boxing Day (26th), and New Year's Day (S22) | Operations lead |
+| S6 | **A change freeze on the season's high days** (the change calendar): only emergency changes from mid-December to the first week of January | Release lead |
+| S7 | **People:** the on-call rota and the help desk covered on every holiday, named | Operations lead |
+| S8 | **Fraud limits tightened, never loosened:** SIM swaps and false payment messages rise with the volume; the SIM-swap check (RL-22) on every payout | Security lead |
+| S9 | **January:** collections' work rises with arrears (messages, calls, visits); the season's multiple below one, so a quiet day is not an alarm | Operations lead, with the institution's credit lead |
+| S10 | **Storage and backups sized for the peak month,** their growth watched monthly | Platform engineer |
 
 ## 4 · Check it worked
 
