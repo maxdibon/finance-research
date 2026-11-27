@@ -6,8 +6,8 @@ status: living
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225, FS-1228, FS-1227, FS-1226, FS-1231, FS-1234, FS-1235, FS-1244]
-last_reviewed: 2026-11-26
+review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225, FS-1228, FS-1227, FS-1226, FS-1231, FS-1234, FS-1235, FS-1244, FS-1251]
+last_reviewed: 2026-11-27
 ---
 
 # Document register
@@ -120,6 +120,7 @@ Each party's documents in a table of their own, the parties in the order they fi
 | DR-089 | Roan Capital | Biashara questionnaire v0.9, the copy shared (DC-FS-QN-PRD-001) | questionnaire | The Biashara questionnaire v0.9 as the owner shared it on 19 November at 13:23, a Word file on the shared drive; kept as it went. [Detail](../customers/roan-capital.md#dr-089). | Record | 0.9 | to keep | 2026-11-19 | Dibon | `clients/roan-capital/issued/` | `4bf3ef49cb8a` | FS-1224, FS-1228 |
 | DR-096 | Roan Capital | Its answers to the investor terms questionnaire | questionnaire | Roan Capital's answers on its investment product, to our questionnaire (DC-FS-QN-INV-006), shared by a member of its team at 16:27. | Original | — | kept | 2026-11-19 | Roan Capital | `clients/roan-capital/originals/` | `e21cd02bbe03` | FS-1230, FS-1170 |
 | DR-097 | Roan Capital | Its answers to the Biashara questionnaire v0.9 | questionnaire | Roan Capital's answers written into the Biashara questionnaire v0.9 (DC-FS-QN-PRD-001) we shared on 19 November (DR-089). | Original | — | kept | 2026-11-26 | Roan Capital, through Eric | `clients/roan-capital/originals/` | `c955c6975de8` | FS-1224, FS-1228 |
+| DR-098 | Roan Capital | Its accounting rules for bad-debt provisions | policy | Roan Capital's rules for provisioning bad debts: a one-page summary of CBK/PG/04's classes, days past due and minimum provision rates, emailed 27 November. | Original | — | kept | 2026-11-27 | Roan Capital | `clients/roan-capital/originals/` | `3076a4aee9d1` | FS-1252 |
 
 ### Prembly
 

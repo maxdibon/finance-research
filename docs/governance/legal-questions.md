@@ -7,8 +7,8 @@ law: LR-03
 released: 2026.10.16
 owner: Compliance and risk officer
 classification: Internal
-review_ids: [FS-400, FS-624, FS-673, FS-740, FS-742, FS-744, FS-762, FS-807, FS-814, FS-830, FS-899, FS-989, FS-1004, FS-1010, FS-1023, FS-1029, FS-1035, FS-1033, FS-1042, FS-1052, FS-1058, FS-1061, FS-1066, FS-1077, FS-1078, FS-1081, FS-1095, FS-1098, FS-1134, FS-1140, FS-1178, FS-1183, FS-1185, FS-1192, FS-1200, FS-1202, FS-1212, FS-1221, FS-1222, FS-1224, FS-1227, FS-1228, FS-1230, FS-1233, FS-1235, FS-1237, FS-1239, FS-1242, FS-1243, FS-1247, FS-1248]
-last_reviewed: 2026-11-26
+review_ids: [FS-400, FS-624, FS-673, FS-740, FS-742, FS-744, FS-762, FS-807, FS-814, FS-830, FS-899, FS-989, FS-1004, FS-1010, FS-1023, FS-1029, FS-1035, FS-1033, FS-1042, FS-1052, FS-1058, FS-1061, FS-1066, FS-1077, FS-1078, FS-1081, FS-1095, FS-1098, FS-1134, FS-1140, FS-1178, FS-1183, FS-1185, FS-1192, FS-1200, FS-1202, FS-1212, FS-1221, FS-1222, FS-1224, FS-1227, FS-1228, FS-1230, FS-1233, FS-1235, FS-1237, FS-1239, FS-1242, FS-1243, FS-1247, FS-1248, FS-1251, FS-1252]
+last_reviewed: 2026-11-27
 ---
 
 # Legal questions
@@ -109,6 +109,7 @@ lost.
 | LQ-66 | Institutions' data is hosted on Liquid's cloud in Kenya, with Dibon as their processor and Liquid as our sub-processor. If Liquid's support or operations staff outside Kenya (its support line is in South Africa) can reach that cloud, is their access a transfer of personal data out of Kenya, needing the proof or safeguards the Data Protection Act asks; must the hosting contract rule it out, or name it to each institution and its regulator? And may a host, when its contract ends or a bill is disputed, delete records an institution must keep, or that sit under a retention lock, and what must the contract say to prevent it? | FS-1243 | Institutions, with Dibon as processor and Liquid as sub-processor | Data Protection Act (LR-17); reg 31 (LR-03) | Open | Our next reply to Liquid, drafted 25 November, asks for both in the contract: no access from outside Kenya, or access named; no deletion of locked records on termination or dispute | FS-1243, FS-1237, LQ-46, LQ-63, LQ-64 |
 | LQ-67 | May a borrower sign the loan agreement, the application form and the chattels mortgage electronically, through Odoo Sign with an emailed link and a code to the borrower's phone? Does a security right over movable property, or its registration, need an advanced electronic signature, a witness or a wet signature, and does a mortgage over a vehicle need anything the registry or NTSA requires on paper? | FS-1247 | Roan Capital | Kenya Information and Communications Act (LR-21); Movable Property Security Rights Act (LR-23) | Open | The three documents signed in Odoo Sign, the evidence kept in the vault; a paper route kept for any document counsel says needs it (as LQ-24) | FS-1247, LQ-24 |
 | LQ-68 | When a borrower's loan ends, may the lender keep the borrower's phone number and email apart from the loan record, to market to them: on what lawful basis (consent to direct marketing, or a legitimate interest), for how long, and how is an objection honoured; and do the 2026 regulations' conduct rules limit marketing to past borrowers? | FS-1247 | Roan Capital | Data Protection Act (LR-17); Non-Deposit Taking Credit Providers Regulations (LR-03) | Open | Marketing contacts kept apart from the loan record, used only with consent recorded at application, and an opt-out in every message | FS-1247 |
+| LQ-69 | Does CBK's prudential guideline on risk classification and provisioning (CBK/PG/04), written for institutions under the Banking Act, bind a non-deposit-taking credit provider licensed under the 2026 lender regulations? If not, what classification and provisioning must such a lender keep, and how do reg 57's thirty days to non-performance sit beside a ninety-day Watch class an institution adopts for provisioning? | FS-1252; Roan Capital DR-098 | Institutions | CBK lender regulations reg 57 (LR-03); the Banking Act and its prudential guidelines (LR-04) | Open | Two classifications kept apart: reg 57 for conduct, the cap and when income stops; the institution's own policy, configurable, for provisions | FS-1252 |
 
 ## For counsel, by sitting
 
@@ -189,6 +190,7 @@ Settles how the lender regulations' rules on the arrears cap, default timing, re
 - LQ-16: **blocks a CBK submission**
 - LQ-27: blocks a document we send
 - LQ-59: **blocks a CBK submission**
+- LQ-69: blocks a product design
 
 ### Sitting 6 · Flex Money: remittance, outsourcing, its data and its non-disclosure agreement
 
