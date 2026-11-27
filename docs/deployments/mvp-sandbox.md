@@ -8,7 +8,7 @@ released: unreleased
 owner: Solution architect
 classification: Internal
 review_ids: [FS-1037, FS-1045, FS-1046, FS-1074, FS-1079, FS-1093, FS-1115, FS-1192, FS-1208, FS-1213, FS-1217, FS-1218, FS-1219, FS-1236, FS-1238, FS-1240, FS-1248, FS-1250]
-last_reviewed: 2026-11-26
+last_reviewed: 2026-11-27
 ---
 
 # The MVP sandbox
@@ -178,6 +178,11 @@ FS-1046. What the sandbox sets; made-up data only, nothing secret here.
 | LENDING SERVICE | Its database and code | Its own PostgreSQL database, `lending`, on the Services cluster (the instance page), in Roan Capital's namespace as its other databases are (co-hosting, rehearsed); in finance-code under services/lending, its image built by a workflow and pinned by digest; the contracts (lender rules, approvals, transactions) used as they are | architecture instance; FS-1250 | The owner | Designed, 26 November 2026 |
 | STAFF WORKSPACE | Its screens, for the go-live | Our Odoo module: New application (convert a lead, capture the application, attach documents, submit), Client, My tasks (the committee's decisions), Payouts (record a payout made at the bank). Reads are live from the lending service, shown with when they were fetched; every write is a command to it (staff-workspace rules 1, 2). It holds only the lending service's references | staff-workspace §3, §4; FS-1250 | The owner | Designed, 26 November 2026 |
 | STAFF WORKSPACE | The three documents | The chattels mortgage, the loan agreement and the application form, made together from the application's approved terms as the lending service gives them, with the repayment schedule Fineract computes, and sent to Odoo Sign as one request: the borrower, the guarantor, Roan Capital's officer as witness. The signed copy's reference and fingerprint go back to the lending service. Whether an electronic signature holds for each: LQ-67 | staff-workspace; LQ-67; FS-1247 | The owner | Designed, 26 November 2026 |
+| OBSERVABILITY | For the go-live | Prometheus, Grafana and Loki on the cluster, in their own namespace, as observability-grafana has them, at trial size; every series and line labelled with its institution. Tempo for traces, and GoAlert's calls through Twilio, follow the go-live; until then the first alerts go by email and SMS | observability-grafana §1 to §4; FS-1250 | The owner | Designed, 27 November 2026 |
+| OBSERVABILITY | What each component gives | Our services: OpenTelemetry from the skeleton, the rate, errors and duration of every command and read, traces to Fineract, logs carrying the trace's id (engineering-go G20). Fineract: its metrics in Prometheus's form, if its 1.15 image carries Micrometer's registry, otherwise added by our extension image; its business date and night's close read through its interface. Odoo: its logs into Loki, a probe on its sign-in and health, its scheduled jobs' lag from its database. Keycloak: its own metrics and event metrics, switched on. PostgreSQL: CloudNativePG's metrics. The cluster: RKE2, Traefik, Flux and the nodes | observability-grafana §4; FS-1250 | The owner | Designed, 27 November 2026 |
+| OBSERVABILITY | Probes from outside | Every minute, a sign-in at `access` and an answer from `core` and `office`; availability (99.9%, RC-35) is measured from these, not from inside | quality, availability; FS-1250 | The owner | Designed, 27 November 2026 |
+| OBSERVABILITY | The go-live's first alerts | The watchdog; a probe failing; a backup failed; replication behind; disk; a certificate near expiry; sign-in failures; a lending command failing above 2% in fifteen minutes. Each with its runbook | observability-grafana §4; FS-1250 | The owner | Designed, 27 November 2026 |
+| OBSERVABILITY | Dashboards | The platform; each component; and Roan Capital's day: applications by stage and how long each waits, against the turnaround times it is to give (FS-1247); decisions waiting; help desk tickets against the response times agreed (FS-1249) | observability-grafana §1; FS-1250 | The owner | Designed, 27 November 2026 |
 
 ## 4 · Diagrams
 
