@@ -7,7 +7,7 @@ released: unreleased
 owner: Delivery lead
 classification: Internal
 review_ids: [FS-1200, FS-1201, FS-1210, FS-1221, FS-1222, FS-1225, FS-1231]
-last_reviewed: 2026-11-23
+last_reviewed: 2026-11-28
 ---
 
 # Flex Money · delivery map
@@ -16,7 +16,7 @@ Customer CU-08 in docs/customers.md. A money remittance operator and
 forex bureau in Kenya, with an office in Uganda, licensed by the Central
 Bank of Kenya. The sources are discovery in August, the prototype run on
 its files, and the meeting with its senior management of 18 November
-2026; the papers are in clients/flexmoney/ outside git. Its figures stay
+2026; the papers are in clients/flex-money/ outside git. Its figures stay
 there: its NDA forbids disclosure, and nothing of its data is written
 here (LQ-47, LQ-48). Statuses are not repeated here: each capability's
 status is in its module.

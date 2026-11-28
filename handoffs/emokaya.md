@@ -248,7 +248,7 @@ three before the first commit.
   portfolio were not gone through. No pilot: our team drafts a scope,
   Flex Money adds to it, it goes to the directors with the commercials
   apart, and they decide. Their concern is partners who send no
-  statements. The papers are in clients/flexmoney/ (meeting-2026-11-18/, issued/, originals/),
+  statements. The papers are in clients/flex-money/ (meeting-2026-11-18/, issued/, originals/),
   outside git: our team's debrief, Flex Money's own review deck, and the
   deck as presented, which is the copy of record for DC-FS-DK-MTG-002
   v1.0. **The deck is not corrected** (his word): they have what was
@@ -499,7 +499,7 @@ session's rows, FS-1132 to FS-1148, which may have settled some):
 | FS-1201 | What was first built for Flex Money is a prototype, which will be absorbed into the larger platform | High |
 | FS-1202 | With the 0.1% model, what do our revenues look like for Flex Money? | High, waiting |
 | FS-1204 | Review the four Markdown files in sources/dibon (STANDARDS, DESIGN_STANDARD, ENGINEERING_STANDARD, OBLIGATIONS | High |
-| FS-1205 | Review clients/flexmoney/docs/email_excerpt_sep.txt for additional context | High |
+| FS-1205 | Review clients/flex-money/docs/email_excerpt_sep.txt for additional context | High |
 | FS-1207 | The build session should write the standards it needs | High |
 | FS-1210 | What can we add for treasury as it relates to Flex Money? | High, waiting |
 | FS-1212 | Estimate the floor: Liquid's pricing taken as public Azure in the South Africa region plus 25%; the team's sal | High |
