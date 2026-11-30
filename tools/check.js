@@ -18,7 +18,7 @@ const path = require('path');
 
 // Mirrors .gitignore: these never reach a commit, so they are not checked.
 const SKIP_DIRS = new Set([
-  '.git', 'build', 'clients', 'node_modules',
+  '.git', 'build', 'clients', 'partners', 'node_modules',
   path.join('sources', 'confidential'), path.join('sources', 'gatekeepr'),
 ]);
 const TEXT_EXT = new Set(['.md', '.txt', '.html', '.js', '.json', '.gitignore']);
@@ -380,7 +380,7 @@ function checkPartners(root) {
 // internal references: register ids, partner or decision ids, or paths
 // into this repository.
 const PUBLIC_DIR = path.join('docs', 'marketing');
-const INTERNAL = /\b(FS-\d{3,4}|PT-\d{2}|SD-\d{2}|[A-Z]{2}-\d{2})\b|REVIEW\.md|sources\/|clients\/|docs\/(modules|architecture|partners|decisions)/;
+const INTERNAL = /\b(FS-\d{3,4}|PT-\d{2}|SD-\d{2}|[A-Z]{2}-\d{2})\b|REVIEW\.md|sources\/|clients\/|partners\/|docs\/(modules|architecture|partners|decisions)/;
 
 function checkPublic(root) {
   const dir = path.join(root, PUBLIC_DIR);
@@ -2181,7 +2181,7 @@ function checkDocRegister(root, files) {
     if (!DOC_STATUSES[kind]) at(`kind "${kind}" is not ${Object.keys(DOC_STATUSES).join(', ')}`);
     else if (!DOC_STATUSES[kind].includes(status)) at(`status "${status}" is not one a${kind === 'Original' ? 'n' : ''} ${kind} may have (${DOC_STATUSES[kind].join(', ')})`);
     if (!/^(?:file dated )?\d{4}-\d{2}-\d{2}$/.test(date)) at(`date "${date}" is not YYYY-MM-DD or "file dated YYYY-MM-DD"`);
-    if (!/^`(?:clients|sources\/confidential)\/[^`]*`$/.test(where)) at('its place must be in clients/ or sources/confidential/, outside git');
+    if (!/^`(?:clients|partners|sources\/confidential)\/[^`]*`$/.test(where)) at('its place must be in clients/, partners/ or sources/confidential/, outside git');
     if (status === 'kept' && !/\/originals\/`$/.test(where)) at('kept, but not in a party\'s originals/');
     if (kind === 'Working' ? print !== '—' : !/^`[0-9a-f]{12}`$/.test(print)) at(kind === 'Working' ? 'a working document has no fingerprint' : 'an original or a record needs its fingerprint, twelve hex characters');
     const ids = rows.match(/FS-\d{3,4}/g) || [];

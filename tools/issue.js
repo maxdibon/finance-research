@@ -10,7 +10,8 @@
 //                         the commit is on origin/main
 //   refusals(root)        why a copy may not be issued from here, if any
 //   keep(root, file, client)
-//                         the file copied read-only to clients/<client>/issued/,
+//                         the file copied read-only to clients/<client>/issued/
+//                         (or partners/<client>/issued/),
 //                         with the first twelve characters of its SHA-256
 //   rows({...})           the Record row and the distribution-log row to add
 //
@@ -46,10 +47,16 @@ function refusals(root, doc) {
   return out;
 }
 
-// clients/<client>/ must exist already: it is the party's folder (design-system §7).
+// The party's folder, in clients/ or partners/ (FS-1256), must exist already
+// (design-system §7); a name in both is refused, never guessed.
+function folderOf(root, client) {
+  const found = /^[a-z0-9-]+$/.test(client || '') ? ['clients', 'partners'].filter((top) => fs.existsSync(path.join(root, top, client))) : [];
+  if (found.length !== 1) throw new Error(found.length ? `${client} is in both clients/ and partners/; keep one` : `${client}/ does not exist in clients/ or partners/; --client names the party's folder, made first`);
+  return `${found[0]}/${client}`;
+}
+
 function keep(root, file, client) {
-  const dir = path.join(root, 'clients', client);
-  if (!/^[a-z0-9-]+$/.test(client) || !fs.existsSync(dir)) throw new Error(`clients/${client}/ does not exist; --client names the party's folder, made first`);
+  const dir = path.join(root, folderOf(root, client));
   const issued = path.join(dir, 'issued');
   fs.mkdirSync(issued, { recursive: true });
   const dest = path.join(issued, path.basename(file));
@@ -65,7 +72,7 @@ function keep(root, file, client) {
 
 function rows({ id, version, date, party, title, kind, fingerprint, client, commit }) {
   return {
-    record: `| DR-<next> | ${party} | ${title} v${version}, the named copy (${id}) | ${kind} | The copy prepared for ${party}, built from ${commit} | Record | ${version} | to keep | ${date} | Dibon | \`clients/${client}/issued/\` | \`${fingerprint}\` | FS-1234 |`,
+    record: `| DR-<next> | ${party} | ${title} v${version}, the named copy (${id}) | ${kind} | The copy prepared for ${party}, built from ${commit} | Record | ${version} | to keep | ${date} | Dibon | \`${folderOf(path.join(__dirname, '..'), client)}/issued/\` | \`${fingerprint}\` | FS-1234 |`,
     distribution: `| ${id} | ${version} | ${party} | <recipient's role> | <date sent> | <our person, name and role> | <how it went> | Yes | DR-<next> |`,
   };
 }
@@ -196,7 +203,7 @@ function waiting(root) {
   return { count: commits.length, oldest: commits.length ? commits[commits.length - 1].split(' ')[1] : null, newest: commits[0] || null, outward };
 }
 
-module.exports = { source, refusals, keep, rows, stamp, numbered, waiting, sourcesFor, sourceFingerprint, reviews, reviewRefusal, addReview, holders, holdersNote, REVIEWS_HEADER };
+module.exports = { source, refusals, keep, rows, stamp, numbered, waiting, sourcesFor, sourceFingerprint, reviews, reviewRefusal, addReview, holders, holdersNote, REVIEWS_HEADER, folderOf };
 
 // From the command line, for the builders that do not keep their own
 // copies (the decks, the Word documents, the letters to banks):

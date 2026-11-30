@@ -7,7 +7,7 @@ released: 2026.10.16
 owner: Delivery lead
 classification: Internal
 review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225, FS-1228, FS-1227, FS-1226, FS-1231, FS-1234, FS-1235, FS-1244, FS-1251, FS-1254, FS-1256]
-last_reviewed: 2026-11-28
+last_reviewed: 2026-11-30
 ---
 
 # Document register
@@ -38,7 +38,7 @@ are when it was received, sent or written; "file dated" where only the
 file's own date is known. **"To confirm"** marks provenance not yet
 checked with the owner (FS-840).
 
-**A client's folder,** in `clients/<party>/`, outside git, says where
+**A party's folder,** in `clients/<party>/` for a customer or prospect, or `partners/<party>/` for a partner (FS-1256; a person who may work with us, without being staff, in `partners/people/`), outside git, named as the party's page is, in lower case with hyphens, says where
 each file stands, as its name does (FS-1226): `originals/`, what the
 party sent us, kept read-only with its manifest; `updates/`, received
 and not yet kept; `working/`, our drafts and working copies; `issued/`,
@@ -146,7 +146,7 @@ Each party's documents in a table of their own, the parties in the order they fi
 
 | Id | Party | Title | Type | Summary | Kind | Version | Status | Date | From | Where | Fingerprint | Rows |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DR-030 | KCB and NBK | Our project list for KCB and NBK | note | Our own list of the projects for KCB and NBK | Working | — | internal | 2026-10-05 | Dibon | `clients/` | — | FS-443 |
+| DR-030 | KCB and NBK | Our project list for KCB and NBK | note | Our own list of the projects for KCB and NBK | Working | — | internal | 2026-10-05 | Dibon | `clients/kcb/working/` | — | FS-443, FS-1256 |
 
 ### Onit Bank
 
@@ -206,19 +206,24 @@ Each party's documents in a table of their own, the parties in the order they fi
 
 | Id | Party | Title | Type | Summary | Kind | Version | Status | Date | From | Where | Fingerprint | Rows |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DR-090 | Liquid Intelligent Technologies | Hosting Dibon's financial platform in Kenya, with Liquid v1.1, the named copy sent (DC-FS-LT-HST-002) | letter | Our hosting brief as sent to Liquid on 25 November with the overview: what we would run on its Azure Stack in Kenya, what to confirm, Microsoft 365. | Record | 1.1 | to keep | 2026-11-25 | Dibon | `clients/liquid/issued/` | `87be2280b601` | FS-1237 |
-| DR-091 | Liquid Intelligent Technologies | Dibon Financial Services Overview v1.3, the named copy sent (DC-FS-PF-OVR-002) | portfolio | Our overview, named for Liquid, sent with the hosting brief on 25 November; rebuilt with the sharper logo before it went. | Record | 1.3 | to keep | 2026-11-25 | Dibon | `clients/liquid/issued/` | `be7e4bd83160` | FS-1237, FS-1241 |
-| DR-092 | Liquid Intelligent Technologies | Its reply to our hosting brief, by email | email | Liquid C2's reply: Microsoft 365 stays global and can be resold; Azure Stack Hub decommissioned for OpenStack, with machines, Kubernetes, S3 and block storage. | Original | — | kept | 2026-11-25 | Liquid | `clients/liquid/originals/` | `d43a1072271f` | FS-1237, FS-1243 |
-| DR-093 | Liquid Intelligent Technologies | Its answers to our follow-up, by email | email | Liquid C2's answers to our follow-up: two Kenyan sites, Nairobi and Mombasa; our own controls on its Kubernetes; prices a month; the same services in five more countries. | Original | — | kept | 2026-11-25 | Liquid | `clients/liquid/originals/` | `32e079a5a258` | FS-1243, FS-1237 |
+| DR-090 | Liquid Intelligent Technologies | Hosting Dibon's financial platform in Kenya, with Liquid v1.1, the named copy sent (DC-FS-LT-HST-002) | letter | Our hosting brief as sent to Liquid on 25 November with the overview: what we would run on its Azure Stack in Kenya, what to confirm, Microsoft 365. | Record | 1.1 | to keep | 2026-11-25 | Dibon | `partners/liquid/issued/` | `87be2280b601` | FS-1237 |
+| DR-091 | Liquid Intelligent Technologies | Dibon Financial Services Overview v1.3, the named copy sent (DC-FS-PF-OVR-002) | portfolio | Our overview, named for Liquid, sent with the hosting brief on 25 November; rebuilt with the sharper logo before it went. | Record | 1.3 | to keep | 2026-11-25 | Dibon | `partners/liquid/issued/` | `be7e4bd83160` | FS-1237, FS-1241 |
+| DR-092 | Liquid Intelligent Technologies | Its reply to our hosting brief, by email | email | Liquid C2's reply: Microsoft 365 stays global and can be resold; Azure Stack Hub decommissioned for OpenStack, with machines, Kubernetes, S3 and block storage. | Original | — | kept | 2026-11-25 | Liquid | `partners/liquid/originals/` | `d43a1072271f` | FS-1237, FS-1243 |
+| DR-093 | Liquid Intelligent Technologies | Its answers to our follow-up, by email | email | Liquid C2's answers to our follow-up: two Kenyan sites, Nairobi and Mombasa; our own controls on its Kubernetes; prices a month; the same services in five more countries. | Original | — | kept | 2026-11-25 | Liquid | `partners/liquid/originals/` | `32e079a5a258` | FS-1243, FS-1237 |
 
 ### Sygnia Consult
 
 | Id | Party | Title | Type | Summary | Kind | Version | Status | Date | From | Where | Fingerprint | Rows |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DR-099 | Sygnia Consult | Its company profile, 2026 | deck | Sygnia Consult's profile: a Nairobi consultancy in strategy, project management, people and culture, and technology for financial institutions. | Original | — | kept | 2026-11-27 | Sygnia Consult, through Eric | `clients/sygnia-consult/originals/` | `7546c5fdf3cb` | FS-1254 |
-| DR-100 | Sygnia Consult | A systems integration specialist's profile | deck | One slide: a former Telkom colleague of Eric's, last at One Acre Fund, with Fineract and Mifos Payment Hub work live in nine African countries. Not Sygnia's; it moves with FS-1256. | Original | — | kept | 2026-11-27 | Its subject, through Eric | `clients/sygnia-consult/originals/` | `51ef6a16f94b` | FS-1254, FS-1256 |
-| DR-101 | Sygnia Consult | Dibon Financial Services Portfolio v1.0, the named copy sent (DC-FS-PF-FUL-001) | portfolio | The full portfolio, named for Sygnia's lead, built on 2 October and sent by 6 October, when he replied. | Record | 1.0 | to keep | 2026-10-02 | Dibon | `clients/sygnia-consult/issued/` | `c21fbf459868` | FS-1254 |
-| DR-102 | Sygnia Consult | Dibon Financial Services Overview v1.0, the named copy sent (DC-FS-PF-OVR-002) | portfolio | Our overview, named for Sygnia's lead, sent with the portfolio by 6 October. | Record | 1.0 | to keep | 2026-10-02 | Dibon | `clients/sygnia-consult/issued/` | `345b78991ca4` | FS-1254 |
+| DR-099 | Sygnia Consult | Its company profile, 2026 | deck | Sygnia Consult's profile: a Nairobi consultancy in strategy, project management, people and culture, and technology for financial institutions. | Original | — | kept | 2026-11-27 | Sygnia Consult, through Eric | `partners/sygnia-consult/originals/` | `7546c5fdf3cb` | FS-1254 |
+| DR-101 | Sygnia Consult | Dibon Financial Services Portfolio v1.0, the named copy sent (DC-FS-PF-FUL-001) | portfolio | The full portfolio, named for Sygnia's lead, built on 2 October and sent by 6 October, when he replied. | Record | 1.0 | to keep | 2026-10-02 | Dibon | `partners/sygnia-consult/issued/` | `c21fbf459868` | FS-1254 |
+| DR-102 | Sygnia Consult | Dibon Financial Services Overview v1.0, the named copy sent (DC-FS-PF-OVR-002) | portfolio | Our overview, named for Sygnia's lead, sent with the portfolio by 6 October. | Record | 1.0 | to keep | 2026-10-02 | Dibon | `partners/sygnia-consult/issued/` | `345b78991ca4` | FS-1254 |
+
+### Associates
+
+| Id | Party | Title | Type | Summary | Kind | Version | Status | Date | From | Where | Fingerprint | Rows |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DR-100 | Associates | A systems integration specialist's profile | deck | One slide: a former Telkom colleague of Eric's, last at One Acre Fund, with Fineract and Mifos Payment Hub work live in nine African countries. Not Sygnia's; it moves with FS-1256. | Original | — | kept | 2026-11-27 | Its subject, through Eric | `partners/people/originals/` | `51ef6a16f94b` | FS-1254, FS-1256 |
 
 ## Our documents, numbered, and who received them
 

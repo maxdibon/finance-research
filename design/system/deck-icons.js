@@ -24,8 +24,8 @@ const COL = { plum: '460d4d', amber: 'fbb236', aub: '280430', cream: 'fff2eb' };
 
 // Never into the repository's tracked files: inside it, only under a folder git ignores.
 const rel = path.relative(ROOT, OUT);
-if (!rel.startsWith('..') && !path.isAbsolute(rel) && !['build', 'clients'].includes(rel.split(path.sep)[0])) {
-  console.error(`not writing icons to ${OUT}: inside the repository, use a folder under build/ or clients/`);
+if (!rel.startsWith('..') && !path.isAbsolute(rel) && !['build', 'clients', 'partners'].includes(rel.split(path.sep)[0])) {
+  console.error(`not writing icons to ${OUT}: inside the repository, use a folder under build/, clients/ or partners/`);
   process.exit(1);
 }
 

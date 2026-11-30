@@ -8,8 +8,8 @@ released: 2026.10.16
 version: 0.2.0
 owner: Commercial lead
 classification: Internal
-review_ids: [FS-457, FS-464, FS-481, FS-821, FS-822, FS-1237, FS-1243]
-last_reviewed: 2026-11-26
+review_ids: [FS-457, FS-464, FS-481, FS-821, FS-822, FS-1237, FS-1243, FS-1256]
+last_reviewed: 2026-11-30
 ---
 
 # Partner enquiry to Liquid
@@ -87,7 +87,7 @@ prices into the floor (FS-1212).
 ### Liquid's reply of 25 November
 
 From its C2 product manager for cloud platforms, at 10:44, kept as an
-original in clients/liquid/originals/. **Microsoft 365** stays global,
+original in partners/liquid/originals/. **Microsoft 365** stays global,
 served from Microsoft's data centres, and Liquid can resell it: LQ-63
 stands, and it is not offered until answered. **Hosting:** Azure Stack Hub
 is decommissioned; Liquid runs OpenStack on KVM, with Virtuozzo as its
@@ -203,7 +203,7 @@ platforms.
 ### Liquid's answers of 25 November
 
 From the same product manager, at 13:14, written into our follow-up and
-kept as an original in clients/liquid/originals/ (DR-093). Taken item by
+kept as an original in partners/liquid/originals/ (DR-093). Taken item by
 item against what we asked; prices in US dollars a month, as quoted.
 
 **What it settles:**

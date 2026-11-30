@@ -4,6 +4,10 @@ build/
 # Real prospect and customer material (FS-069).
 clients/
 
+# Partners' material, laid out as clients/ is (FS-1256): organisations we
+# work with or may, and in people/ those who may work with us without being staff.
+partners/
+
 # Confidential source documents (FS-015, FS-069).
 sources/confidential/
 

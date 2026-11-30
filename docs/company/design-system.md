@@ -6,8 +6,8 @@ status: living
 released: 2026.10.15
 owner: Commercial lead
 classification: Internal
-review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226, FS-1227, FS-1224, FS-1229, FS-1234]
-last_reviewed: 2026-11-28
+review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226, FS-1227, FS-1224, FS-1229, FS-1234, FS-1256]
+last_reviewed: 2026-11-30
 ---
 
 # Design system
@@ -404,7 +404,7 @@ node tools/issue.js keep <file> --client <folder> --party "Organisation" \
 Each refuses to build or keep from changed files, from a commit not on
 origin/main (`git fetch` first), or without a review of that version
 whose sources are unchanged; keeps the file read-only in
-`clients/<folder>/issued/`; prints the Record row and the
+`clients/<folder>/issued/` (or `partners/<folder>/issued/`); prints the Record row and the
 distribution-log row to add; and names whoever holds an older version.
 
 ## 8 · Before it goes out
