@@ -12,8 +12,8 @@ depends_on: [access-keycloak, event-bus-kafka, transactions]
 used_by: [approval-engine, lender-rules, end-of-day-runner, recon, lending-service, deposits-service, product-versions]
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-136, FS-139, FS-185, FS-625, FS-626, FS-630, FS-634, FS-642, FS-667, FS-674, FS-792, FS-793, FS-802, FS-965, FS-983, FS-1050, FS-1053, FS-1054, FS-1056, FS-1058, FS-1069, FS-1154, FS-1188, FS-1236, FS-1243]
-last_reviewed: 2026-11-25
+review_ids: [FS-136, FS-139, FS-185, FS-625, FS-626, FS-630, FS-634, FS-642, FS-667, FS-674, FS-792, FS-793, FS-802, FS-965, FS-983, FS-1050, FS-1053, FS-1054, FS-1056, FS-1058, FS-1069, FS-1154, FS-1188, FS-1236, FS-1243, FS-1252]
+last_reviewed: 2026-11-27
 ---
 
 # Kapu Core on Apache Fineract — component specification
@@ -133,6 +133,7 @@ FS-185. Groups (KC-01, later).
 | Savings, shares, tellers | No, in R1 | Roan Capital takes no deposits |
 | Its SMS and email jobs | No | Messages go through our messaging service |
 | Its report mailing | No | Reports come from insights and Odoo |
+| Loan-loss provisioning: categories by days overdue, a rate each, its month-end job | Yes, configured from the institution's policy | Provisions (lender-rules §2.12, FS-1252); the collateral deduction, which it lacks as far as we know, is added by lender rules (F17) |
 
 ## 4 · Settings
 
@@ -318,6 +319,7 @@ On a running 1.15 instance, before the build relies on each (FS-625):
 | F13 | Kafka events through the adapter: order, duplicates, a broker down and back | RO-23 |
 | F14 | A balance updated directly in the database is caught by recon's companion as a severity 1, and pgAudit's record of it survives the account that made it | FS-789, FS-793; recon A2 |
 | F15 | A product setting changed directly in Fineract is found the next morning, against the product version document | product-versions, FS-802 |
+| F17 | Loan-loss provisioning with the institution's classes, days and rates: categories beyond the defaults, the month-end job's journal entries, and whether any collateral can be deducted before the rate | MF-44; lender-rules §2.12, A36 to A38 |
 | F16 | Staff sign in to the screens through Keycloak alone, with a released Mifos web app (not a development build) and Fineract's own schemes off; a bogus token refused with 401, never a password prompt | access AC-02; FS-1236 |
 
 ## 13 · Open questions

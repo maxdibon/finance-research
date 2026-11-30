@@ -242,7 +242,8 @@ in `docs/decisions.md` saying what it cost, and the standing rules are in
   (FS-903): our people open to the team, a customer's by role here and
   by name only in Dibon's Odoo.
 - **Clients:** client material lives in Dibon's Odoo Documents once it
-  exists, in `clients/` until then (rules, Dibon 10); Roan Capital's NDA
+  exists, in `clients/` until then, a partner's in `partners/` (rules,
+  Dibon 10; FS-1256); Roan Capital's NDA
   is in force (DR-003, FS-827); its licence, CBK's approval of its
   pricing and consent to processors are for a senior management meeting
   (FS-827).
@@ -268,8 +269,9 @@ in `docs/decisions.md` saying what it cost, and the standing rules are in
   open rows as cards by column (FS-891). In the desktop app,
   `preview_start` name `site`.
 - **Tools:** each one, and what it is for, in README, "The tools" (FS-1053).
-- **Git-ignored, holding real material:** `clients/` (per party:
-  `originals/`, `working/`, meeting folders), `sources/confidential/`,
+- **Git-ignored, holding real material:** `clients/` (per customer or
+  prospect: `originals/`, `working/`, meeting folders), `partners/` (the
+  same, per partner, and `people/`; FS-1256), `sources/confidential/`,
   `sources/gatekeepr/`, `sources/market/`, `sources/regulation/ke/reports/`
   and `build/`. The law texts themselves are in git (FS-901): add each
   new one with its register row. **Never commit them, and never copy names, ID

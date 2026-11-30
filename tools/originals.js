@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Third parties' documents, kept as received (rules, Dibon 11; FS-834).
-// A party's folder in clients/ has originals/: each file there is
+// A party's folder in clients/ or partners/ (FS-1256) has originals/: each file there is
 // read-only and recorded in originals/MANIFEST.json with its SHA-256, size,
 // when it arrived and from whom (by role). Work happens on a derived,
 // named, versioned document elsewhere, whose first version cites the
@@ -13,7 +13,7 @@
 // add moves the file into originals/ and makes it read-only; verify checks
 // every file against the manifest (present, unchanged, read-only) and
 // that nothing unrecorded sits beside them; cite prints the line a working
-// document quotes. clients/ is never in git: the manifest lives with the
+// document quotes. clients/ and partners/ are never in git: the manifest lives with the
 // files, until Odoo Documents' locked folders take over (rules, Dibon 10).
 
 'use strict';
@@ -78,11 +78,11 @@ function verify(dir) {
     }
   }
   // Against the document register (FS-835), for a party in this repository's
-  // clients/: every kept file has its row, and every row its kept file.
+  // clients/ or partners/: every kept file has its row, and every row its kept file.
   const repo = path.join(__dirname, '..');
   const register = path.join(repo, 'docs', 'governance', 'document-register.md');
   const rel = path.relative(repo, path.resolve(dir)).split(path.sep).join('/');
-  if (fs.existsSync(register) && rel.startsWith('clients/')) {
+  if (fs.existsSync(register) && /^(?:clients|partners)\//.test(rel)) {
     // By the register's header (tools/docregister.js, FS-857).
     const rows = require('./docregister').parse(fs.readFileSync(register, 'utf8')).rows.filter((r) => r.where === `\`${rel}/originals/\``);
     const printed = new Map(rows.map((r) => [r.print.replace(/`/g, ''), r.id]));

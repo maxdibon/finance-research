@@ -6,8 +6,8 @@ status: living
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-1196, FS-1243]
-last_reviewed: 2026-11-25
+review_ids: [FS-1196, FS-1243, FS-1250]
+last_reviewed: 2026-11-26
 ---
 
 # The team's skills
@@ -40,6 +40,7 @@ How many of the eleven CVs name each thing the platform is built on.
 | Kafka and event-driven design | 1 | One person |
 | Security testing | 1 | One person |
 | Azure | 1 | One person |
+| Go, the language of our own services (FS-1250) | 0 | To acquire: backend and ops first, by reviewing real pull requests before writing them (engineering standard, "People and their Claudes together") |
 | Apache Fineract, or Mifos | 0 | To acquire |
 | Keycloak, OpenID Connect | 0; access roles designed in Odoo, 1 | To acquire |
 | GitOps with Flux | 0 | To acquire |

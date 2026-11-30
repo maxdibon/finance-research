@@ -7,8 +7,8 @@ law: LR-03
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-395, FS-397, FS-398, FS-399, FS-400, FS-401, FS-402, FS-403, FS-413, FS-414, FS-415, FS-423, FS-431, FS-435, FS-449, FS-453, FS-500, FS-516, FS-517, FS-531, FS-532, FS-533, FS-551, FS-556, FS-561, FS-562, FS-565, FS-570, FS-571, FS-574, FS-581, FS-582, FS-583, FS-586, FS-618, FS-619, FS-620, FS-622, FS-674, FS-680, FS-681, FS-755, FS-763, FS-765, FS-767, FS-768, FS-769, FS-773, FS-775, FS-793, FS-805, FS-806, FS-808, FS-811, FS-807, FS-812, FS-827, FS-831, FS-830, FS-835, FS-837, FS-838, FS-845, FS-903, FS-957, FS-965, FS-978, FS-979, FS-981, FS-982, FS-1050, FS-1058, FS-1053, FS-1079, FS-1091, FS-1098, FS-1110, FS-1113, FS-1114, FS-1115, FS-1132, FS-1133, FS-1148, FS-1231]
-last_reviewed: 2026-11-26
+review_ids: [FS-395, FS-397, FS-398, FS-399, FS-400, FS-401, FS-402, FS-403, FS-413, FS-414, FS-415, FS-423, FS-431, FS-435, FS-449, FS-453, FS-500, FS-516, FS-517, FS-531, FS-532, FS-533, FS-551, FS-556, FS-561, FS-562, FS-565, FS-570, FS-571, FS-574, FS-581, FS-582, FS-583, FS-586, FS-618, FS-619, FS-620, FS-622, FS-674, FS-680, FS-681, FS-755, FS-763, FS-765, FS-767, FS-768, FS-769, FS-773, FS-775, FS-793, FS-805, FS-806, FS-808, FS-811, FS-807, FS-812, FS-827, FS-831, FS-830, FS-835, FS-837, FS-838, FS-845, FS-903, FS-957, FS-965, FS-978, FS-979, FS-981, FS-982, FS-1050, FS-1058, FS-1053, FS-1079, FS-1091, FS-1098, FS-1110, FS-1113, FS-1114, FS-1115, FS-1132, FS-1133, FS-1148, FS-1231, FS-1248, FS-736, FS-1251, FS-1252]
+last_reviewed: 2026-11-27
 ---
 
 # Roan Capital — delivery map
@@ -47,8 +47,16 @@ the NTSA and land registry steps done by hand and tracked in the system
 - **Products:** Kapu MFI (docs/modules/mfi.md) on Kapu Core
   (docs/modules/core.md), with mandates, identity, access, messaging and
   reconciliation as shared services.
-- **Hosting:** Dibon's cloud (the document's assumption 4). The prototype
-  runs on Vercel; real borrower data stays off it (FS-398).
+- **Hosting:** Dibon's cloud (the document's assumption 4): Liquid, in
+  Kenya, from the week of 7 December; until then the sandbox on public
+  Azure, with made-up data only (FS-1192, FS-1248). The prototype runs on
+  Vercel; real borrower data stays off it (FS-398).
+- **Go-live:** 11 December 2026, moved from 30 November (FS-1248).
+  Before it: our build window closes on 1 December; our tests run to 3 December on the sandbox, with made-up data, then a review with Roan Capital; the move to Liquid in the week of 7 December; fixes and retests on 9 and 10 December; sign-off on 11 December.
+- **Who builds it** (FS-736): the platform is our build, on the trial
+  cluster. What the team showed on 24 November is a prototype, as the
+  one on Vercel is; once our build is complete it is handed over to the
+  team, which then runs it. Ours runs from 11 December (FS-1248).
 - **Its deployment:** [its production deployment](../deployments/roan-capital-production.md),
   with each component's settings in its own file beside it, against the
   baselines every deployment follows (FS-1050).
@@ -138,7 +146,7 @@ missing. *Gap* means no capability does it yet.
 | Ref | Requirement | Capabilities | Fit | Note |
 |---|---|---|---|---|
 | RC-23 | Ageing report, buckets from 1 to 360+ days, with export | MF-14 | Covered | |
-| RC-24 | Loan classification and a risk portfolio view | MF-14, MF-15, DE-04 | Covered | Covered (FS-618): classification reported (MF-14, MF-15) and changed by rule (DE-04). Reported; the rule that changes a classification is RC-15 |
+| RC-24 | Loan classification and a risk portfolio view | MF-14, MF-15, DE-04 | Covered | Covered (FS-618): classification reported (MF-14, MF-15) and changed by rule (DE-04). Reported; the rule that changes a classification is RC-15. Provisions by its own policy (DR-098), kept apart from reg 57's classification (MF-44, FS-1252); its four points to confirm are open answer 48 |
 | RC-25 | Internal management P&L: interest, fees, penalties | MF-15 | Covered | Income by component |
 | RC-26 | Loan calculator (rates 1% to 50%), with penalty interest after day 30 | KC-04, MF-21 | Covered | Covered (FS-618): the rate's unit is configuration, open answer 4. The rate's unit is not stated (a month, a year, flat?). Penalty interest must stay within the arrears cap: for lenders, interest recoverable on a non-performing loan stops at the principal owing (CBK lender regulations reg 29; MF-21, phase 1, FS-400) |
 | RC-27 | Delinquency ladder: reminder day 25, default run days 30 to 40, final warning days 40 to 47, hard closure day 47 | MF-13, MF-14, MF-39 | Covered | Reminders and arrears buckets exist; the collection ladder that moves a loan between stages by day is MF-39, in R1 (FS-618). The ladder itself must fit the conduct rules and the arrears cap (RC-37, open answer 3) |
@@ -164,7 +172,7 @@ missing. *Gap* means no capability does it yet.
 | RC-37 | Conduct and disclosure rules for a licensed or registered lender: repayment order, APR and key information document, price changes, non-performing classification, collection conduct, complaints. Not in the document; required by the CBK lender regulations (law register LR-03) | MF-22, MF-23, MF-24, MF-25, MF-26, MF-28 | Covered | Covered (FS-618): the rules are designed; fitting the document's penalty and ladder within them is open answers 3 and 4. Added by Dibon (FS-435). The document's day-30 penalty interest and day-47 closure ladder (RC-26, RC-27) must fit within these and the arrears cap (MF-21) |
 | RC-38 | Loan agreements and key information documents, generated, signed by the borrower and guarantors, and kept. Not in the document; a lender cannot disburse without them | MF-34, BS-02, ID-17 | Covered | Covered (FS-618): templates and the signing route are open answer 10. Added by Dibon (FS-516). Templates and the signing route to agree with Roan Capital (open answer 10) |
 | RC-39 | Restructuring: reschedule, refinance or top-up, approved and disclosed, without resetting the arrears cap. Not in the document | MF-09 | Covered | Covered (FS-618): the policy is open answer 10. Added by Dibon (FS-516). Roan Capital's restructuring policy to agree (open answer 10) |
-| RC-40 | Loan officers: each borrower and loan assigned to a Credit Officer, reassigned with approval, performance per officer. Not in the document; Roan Capital's Credit Officers (RC-12, RC-34) hold the portfolios | MF-35 | Covered | Covered (FS-618). Added by Dibon (FS-517); owner, 2026-10-06: in R1 |
+| RC-40 | Loan officers: each borrower and loan assigned to a Credit Officer, reassigned with approval, performance per officer. Not in the document; Roan Capital's Credit Officers (RC-12, RC-34) hold the portfolios | MF-35 | Covered | Covered (FS-618). Added by Dibon (FS-517); owner, 2026-10-06: in R1. When an officer leaves, Roan Capital's answer (27 November, FS-1251): their whole portfolio goes to its head of credit, who reassigns it by capacity to the officers taking over; each move a reassignment with approval (MF-35) |
 | RC-41 | Guarantors' rights: consent before appointment, periodic statements, 14 days' notice before any demand, recourse only after recovery from the borrower. Not in the document; required by the CBK lender regulations, regs 39(3) and 42, and Roan Capital takes directors' guarantees (RC-04) | MF-37 | Covered | Covered (FS-618). Added by Dibon (FS-531) |
 | RC-42 | Borrowers' access: receipts, status messages and a free statement on request. Not in the document; required by reg 39(1) | MF-38, ID-17, ID-11, AC-03, AC-13, ID-12 | Covered | Covered (FS-618). Added by Dibon (FS-531). The borrower's phone number is confirmed by a one-time code before anything is sent to it (ID-11, FS-562) |
 | RC-43 | KYC tiers: each borrower's tier set from the checks done, and loan limits and rules per tier, so a borrower verified manually or with fewer checks cannot reach the larger loans. Not in the document; reg 63 of the CBK lender regulations requires a lender to guard against impersonation, and the AML regulations allow lighter checks only for lower risk (reg 21) | ID-19, ID-03 | Covered | Covered (FS-618): the limits per tier are configuration (onboarding OB-MF-06). Added by Dibon (FS-551); owner, 2026-10-06: in R1. Roan Capital sets the limits per tier and writes the risk assessment behind them. Re-verification (ID-03) re-checks an expiring document and upgrades a manual record once an electronic check exists (FS-556) |
@@ -228,6 +236,9 @@ By who answers (FS-1053); the numbers never change.
 | 43 | Do you take payments through Tende today, and for what? A channel in use is listed in your delivery channels document for CBK | FS-1114, FS-1115 | Settled by Dibon, 5 November: not for now; Tende Pay may be more a competitor than a channel |
 | 44 | The cooling-off period, the grace period and when a missed payment becomes a default, for your credit policy: we have sent each in plain words with our proposal | FS-1135 | Open, sent 9 November |
 | 45 | Which role mailboxes to create on roancapital.co.ke (privacy, complaints, support, security, compliance, a sending-only address) | FS-1141 | Open, sent 9 November |
+| 47 | The KES 1,000 legal fee (27 November): for which products (the motor vehicle and title deed loans carry a legal fee; Biashara does not), and is it Roan Capital's own fee or a lawyer's charge passed on at cost? Its own fee counts in the APR and the cap; a charge at cost does not (LQ-03) | FS-1251 | Open |
+| 48 | Its provisioning rules (DR-098, CBK/PG/04): (a) under the lender regulations a 30-day loan is non-performing 30 days past due (reg 57), where the table keeps it performing to 90: does provisioning follow the table while conduct and income follow reg 57? (b) Doubtful at 100%: the guideline's own minimum is lower, as we read it; which rate does Roan Capital want? (c) interest in suspense from 91 days, where our design already stops income at non-performance; (d) collateral deducted: which counts as eligible and perfected, and how often it is valued | FS-1252 | Open |
+| 49 | What its team is preparing with ours, and its feedback on the policies, both to follow (27 November) | FS-1251 | Waiting on Roan Capital |
 
 **For us,** with counsel where it is a reading of the law:
 
@@ -323,6 +334,7 @@ product drafts themselves are in docs/products/ by exception (FS-806).
 | DR-089 | Biashara questionnaire v0.9, the copy shared (DC-FS-QN-PRD-001) | questionnaire | The Biashara questionnaire v0.9 as the owner shared it on 19 November at 13:23, a Word file on the shared drive; kept as it went. [Detail](../customers/roan-capital.md#dr-089). | Record | to keep | 2026-11-19 | Dibon |
 | DR-096 | Its answers to the investor terms questionnaire | questionnaire | Roan Capital's answers on its investment product, to our questionnaire (DC-FS-QN-INV-006), shared by a member of its team at 16:27. | Original | kept | 2026-11-19 | Roan Capital |
 | DR-097 | Its answers to the Biashara questionnaire v0.9 | questionnaire | Roan Capital's answers written into the Biashara questionnaire v0.9 (DC-FS-QN-PRD-001) we shared on 19 November (DR-089). | Original | kept | 2026-11-26 | Roan Capital, through Eric |
+| DR-098 | Its accounting rules for bad-debt provisions | policy | Roan Capital's rules for provisioning bad debts: a one-page summary of CBK/PG/04's classes, days past due and minimum provision rates, emailed 27 November. | Original | kept | 2026-11-27 | Roan Capital |
 
 **Earlier versions,** replaced or withdrawn (19):
 
@@ -590,6 +602,7 @@ executed NDA (DR-001).
 | reg 54 | reg 54(4)(h), reg 54(7) | At signing, the customer receives the agreement, the repayment schedule and the total cost of credit; the agreement states the loan, charges, rates, the APR, early repayment without charge (54(4)(h)) and more (54(4)); a variation needs thirty days' notice and the borrower's acceptance (54(7)) |
 | reg 55 | reg 55 | Pricing parameters and credit terms change only with the Central Bank's prior written approval, after thirty days' notice to the customer and the customer's acceptance |
 | reg 56 | reg 56(3), reg 56(4) | A repayment credited on the day it is paid, applied to due principal, then fees and charges, then interest; early repayment, in whole or part, without notice or penalty (56(3)), and no interest for the remaining term on full early repayment (56(4)) |
+| reg 57 | reg 57 | A loan is non-performing when principal or interest is outstanding thirty days past due, for a loan of thirty days or less, or ninety days, for a longer one (57(1)); the credit policy (57(2)) and each loan agreement (57(3)) state the default period |
 | reg 63 | reg 63 | Customer due diligence, identity verified from independent source documents; for a transaction not face to face, the identity document is that of the person actually transacting (63(2)); a guard against impersonation (63(3)) |
 | reg 64 | reg 64 | Compliance with the Proceeds of Crime and Anti-Money Laundering Act and the Prevention of Terrorism Act, on pain of the Central Bank's penalties |
 

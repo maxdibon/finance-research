@@ -6,7 +6,7 @@ status: living
 released: 2026.10.16
 owner: Solution architect
 classification: Internal
-last_reviewed: 2026-11-23
+last_reviewed: 2026-11-27
 ---
 
 # Decisions — what each cost, and what was argued against it
@@ -49,9 +49,9 @@ check reads them all.
 | [400 to 499](decisions/400-499.md) | 13 | FS-402 to FS-498 |
 | [500 to 599](decisions/500-599.md) | 21 | FS-500 to FS-594 |
 | [600 to 699](decisions/600-699.md) | 20 | FS-606 to FS-674 |
-| [700 to 799](decisions/700-799.md) | 8 | FS-703 to FS-799 |
+| [700 to 799](decisions/700-799.md) | 9 | FS-703 to FS-799 |
 | [800 to 899](decisions/800-899.md) | 6 | FS-803 to FS-896 |
 | [900 to 999](decisions/900-999.md) | 15 | FS-900 to FS-996 |
 | [1000 to 1099](decisions/1000-1099.md) | 15 | FS-1004 to FS-1103 |
 | [1100 to 1199](decisions/1100-1199.md) | 26 | FS-1109 to FS-1193 |
-| [1200 to 1299](decisions/1200-1299.md) | 1 | FS-1239 to FS-1239 |
+| [1200 to 1299](decisions/1200-1299.md) | 3 | FS-1239 to FS-1252 |

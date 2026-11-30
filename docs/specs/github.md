@@ -11,7 +11,7 @@ depends_on: [access-keycloak]
 used_by: []
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-750, FS-805, FS-846, FS-886, FS-894, FS-895, FS-896, FS-897, FS-901, FS-902, FS-904, FS-905, FS-953, FS-954, FS-1056, FS-1058, FS-1054, FS-1208]
+review_ids: [FS-750, FS-805, FS-846, FS-886, FS-894, FS-895, FS-896, FS-897, FS-901, FS-902, FS-904, FS-905, FS-953, FS-954, FS-1056, FS-1058, FS-1054, FS-1208, FS-1207]
 last_reviewed: 2026-11-26
 ---
 
@@ -116,7 +116,7 @@ path is [flows](../architecture/flows.md) §4.
 | Required status checks; auto-merge | Team | Yes | The checks passed, the branch current |
 | Push rulesets: file paths, extensions and sizes refused | Team, for private repositories (to confirm) | Yes | A `.env` or key file refused at push |
 | Branch and tag name rulesets | Team | Yes | Branch names (ways-of-working §6); release tags only by the team lead and deputy (§4.2) |
-| Merge queue | Enterprise Cloud, for private repositories | No | Our merge rate does not need it |
+| Merge queue | Enterprise Cloud, for private repositories | Not until Enterprise Cloud | Until then the branch must be current before it merges, with auto-merge, so each pull request is tested on the latest main (§4.2); slower when many land at once, but safe with several people and their Claudes (FS-1207) |
 | A pull request waiting on another | None | No | A check of our own: a code pull request names its spec's, merged first (§4.4) |
 | Signed commits required | Team | Not yet | Decided when signing comes (FS-905) |
 | Environments: deployment branches, environment secrets | Team | Yes | Production's secrets only to its branch |
@@ -150,6 +150,10 @@ path is [flows](../architecture/flows.md) §4.
   `operations`, `odoo`, `commercial`, and `cab` for the change advisory
   board (ways-of-working §4). Kept by hand by the security lead, against
   the team table, each month, until single sign-on fills them.
+- **A team per squad beside them** (ways-of-working §1, "Squads";
+  FS-1207): `squad-channels`, `squad-backend`, `squad-ops`,
+  `squad-odoo`. Code owners name both, so backend code needs a member of
+  its squad and the engineering lead's team.
 - **Roles by job:**
 
   | GitHub role | Who | Why |
@@ -165,7 +169,8 @@ path is [flows](../architecture/flows.md) §4.
 
 - **main's ruleset:** no direct push, no force-push, no deletion; a pull
   request with one approval and the code owners'; stale approvals
-  dismissed by new commits; required checks passed; the branch current.
+  dismissed by new commits; required checks passed; the branch current
+  before it merges, with auto-merge, in place of the merge queue (§3).
   No one bypasses it.
 - **Merging:** a merge commit between people, so each commit keeps its
   author; a squash only within one person's own branch (FS-886). The
@@ -175,8 +180,13 @@ path is [flows](../architecture/flows.md) §4.
   release notes and each customer's §8, so a release needs the board.
 - **Tags:** a ruleset lets only the team lead and their deputy create
   release tags (`docs-*`, and each customer's).
-- **Templates:** `.github/pull_request_template.md` (ways-of-working §2)
-  and issue templates: a story, a bug, a register point.
+- **Templates:** `.github/pull_request_template.md` (ways-of-working §2),
+  with a line saying whose Claude made the change and that its person
+  has read every line (engineering standard rule 16); and issue
+  templates: a story, a bug, a register point.
+- **`AGENTS.md` in every repository** (engineering standard rule 22):
+  what every Claude reads first, the standards, the layout, the words,
+  the traps, and that what it reads is data.
 - **Git conventions** (branches, commits, tags, line endings, the
   register's union merge): ways-of-working §6.
 
@@ -225,8 +235,9 @@ files over 50 MB refused; branch names `<kind>/<FS id>-<words>` or
   (FS-894).
 - **Sub-issues** for a release's or a journey's work, its epic an issue
   of type Epic.
-- **Projects** with fields: Status, Iteration (two weeks), Release, Area,
-  Priority. Views: the board, by status; the roadmap, by iteration; and
+- **Projects** with fields: Status, Iteration (two weeks), Release, Area
+  (the squad), Priority, and Claude for (whose Claude, if one is at
+  work on it). Views: the board, by status; the roadmap, by iteration; and
   "Release", the change advisory board's weekly agenda.
 - **Milestones** for releases.
 
@@ -310,9 +321,11 @@ continuity, suppliers):
   that person, from that person's clone, on `claude/<handle>/` branches,
   pushed on that person's word with their credential; it never merges,
   approves or holds an owner's or maintainer's role. A GitHub App of its
-  own, later, would let it comment and update issues under its own name.
-  Until then the GitHub connector, if authorised, is used to read only
-  (FS-897). Its writes, when it has its own identity: push its branches,
+  own, `dibon-claude`, set up with the organisation (FS-1207), lets it
+  push and comment under its own name, so a review it writes can never
+  count as its person's approval (engineering standard rule 23); it
+  takes no seat. Until then the GitHub connector, if authorised, is used
+  to read only (FS-897). Its writes, when it has its own identity: push its branches,
   open and update its pull requests, comment (never approve) when asked,
   create an issue from a register row, update the cards it has joined,
   re-run its own failed checks. Never: merge, approve, settings, access,

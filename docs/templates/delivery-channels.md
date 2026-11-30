@@ -7,8 +7,8 @@ law: LR-03
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-1095, FS-1097, FS-1100, FS-1102, FS-1103, FS-1105, FS-1106, FS-1108, FS-1109, FS-1110, FS-1133]
-last_reviewed: 2026-11-09
+review_ids: [FS-1095, FS-1097, FS-1100, FS-1102, FS-1103, FS-1105, FS-1106, FS-1108, FS-1109, FS-1110, FS-1133, FS-1248]
+last_reviewed: 2026-11-26
 ---
 
 # Delivery channels · template DC-FS-TM-CHN-007
@@ -24,7 +24,7 @@ FS-1095). From the institution's deployment and our
 | Value | What it is | Roan Capital's |
 |---|---|---|
 | `institution`, `institution_legal`, `number`, `version`, `date`, `owner`, `approved_by`, `provider` | As in the ICT policy template | ROAN-DSC-CHN-001 |
-| `launch` | When the channels start, and how | A soft launch on 30 November 2026, the current process in parallel for about a month |
+| `launch` | When the channels start, and how | Go-live on 11 December 2026 (FS-1248), the current process in parallel for about a month |
 | `mpesa`, `airtel`, `tkash`, `banks` | What is live at launch on each rail, both ways, and what follows | M-Pesa repayments through its bank's paybill, payouts once it has its own B2C shortcode; Airtel Money and T-Kash both ways once the operators issue short codes and they are tested; NCBA Bank both ways, and further banks as accounts open |
 | `field_visits` | How officers record a visit | On a work-profile phone, in the browser; photos through the secure upload link, into the vault |
 | `not_offered` | The channels not used at launch. An institution that uses WhatsApp adds its row to the table: notifications and links only, through the official WhatsApp Business service | No WhatsApp, mobile app, USSD menu or agent network is used at launch. |

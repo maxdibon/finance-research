@@ -952,6 +952,22 @@ test('originals: a kept file in a subfolder passes, and an unrecorded one there 
   fs.rmSync(party, { recursive: true, force: true });
 });
 
+test('docregister: a place outside clients/, partners/ and sources/confidential/ fails (FS-1256)', () => {
+  const f = runWith((d) => patch(d, DOCREG, (t) => t.replace(/^(\| DR-090 \|.*\| Dibon \| )`partners\/liquid\/issued\/`/m, '$1`elsewhere/liquid/issued/`')));
+  assert.deepStrictEqual(names(f), ['docregister']);
+});
+
+test('issue: a party\'s folder is found in clients/ or partners/, never guessed between them (FS-1256)', () => {
+  const { folderOf } = require(path.join(ROOT, 'tools', 'issue.js'));
+  const r = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-folders-'));
+  for (const p of ['clients/a', 'partners/b', 'clients/c', 'partners/c']) fs.mkdirSync(path.join(r, p), { recursive: true });
+  assert.strictEqual(folderOf(r, 'a'), 'clients/a');
+  assert.strictEqual(folderOf(r, 'b'), 'partners/b');
+  assert.throws(() => folderOf(r, 'c'), /in both clients\/ and partners\//);
+  assert.throws(() => folderOf(r, 'd'), /d\/ does not exist in clients\/ or partners\//);
+  fs.rmSync(r, { recursive: true, force: true });
+});
+
 test('policies: a register id in an institution\'s values stops the build (FS-1148)', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-policies-'));
   const tpl = path.join(dir, 'policy.md');

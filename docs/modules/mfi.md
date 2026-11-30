@@ -10,8 +10,8 @@ classification: Internal
 audience: [mfi]
 depends_on: [mandates, identity, rails, messaging, recon-observability, crb, financial-crime, access, collect, core, gateway, sme-recon, business-suite, escrow, decisioning]
 consumed_by: [omni-channel, insights, business-suite, sacco]
-review_ids: [FS-019, FS-020, FS-045, FS-088, FS-136, FS-137, FS-138, FS-139, FS-140, FS-141, FS-320, FS-354, FS-388, FS-400, FS-407, FS-423, FS-431, FS-435, FS-447, FS-453, FS-496, FS-499, FS-500, FS-522, FS-516, FS-517, FS-518, FS-519, FS-531, FS-532, FS-582, FS-581, FS-602, FS-618, FS-619, FS-625, FS-629, FS-764, FS-769, FS-812, FS-983, FS-989, FS-995, FS-996, FS-1069, FS-1243, FS-1246]
-last_reviewed: 2026-11-26
+review_ids: [FS-019, FS-020, FS-045, FS-088, FS-136, FS-137, FS-138, FS-139, FS-140, FS-141, FS-320, FS-354, FS-388, FS-400, FS-407, FS-423, FS-431, FS-435, FS-447, FS-453, FS-496, FS-499, FS-500, FS-522, FS-516, FS-517, FS-518, FS-519, FS-531, FS-532, FS-582, FS-581, FS-602, FS-618, FS-619, FS-625, FS-629, FS-764, FS-769, FS-812, FS-983, FS-989, FS-995, FS-996, FS-1069, FS-1243, FS-1246, FS-1252]
+last_reviewed: 2026-11-27
 ---
 
 # Kapu MFI
@@ -124,6 +124,7 @@ FS-393.
 | MF-41 | Partners onboarded and managed by the institution: one record (the company in Odoo; settlement accounts, exposure cap, first loss and status here, each change approved by a second person); relationships with their own limits, nested with the product's, the borrower's and the core's; due diligence, agreements, verified accounts, two approvals, monitoring, freeze and exit; signed events to the partner's system; a partner portal in Odoo; bulk limit refresh | Planned | FS-996, FS-1000; docs/specs/lending-service.md §5 | 2 |
 | MF-42 | Partner data feeds: a contract per feed, files first and an API later, a consent gate per person, checks and quarantine, only metrics to decisioning, a mobile operator's scores taken as scores, cross-checked against what was paid | Planned | FS-995, FS-1002; docs/specs/lending-service.md §5 | 2 |
 | MF-43 | Recovery partners: an institution's auctioneer and debt collection agency, each with the stage of recovery it acts from (for Roan Capital: the agency after the collateral is sold, for every loan still owing); a loan handed over and taken back, each recorded; each partner sees only the loans handed to it, and only what it needs; its calls, visits and messages logged under the conduct rules (MF-26); what it collects applied as the borrower's repayment; how it is paid (a share of what it collects, a fee) recorded, and any part the borrower bears within the arrears cap (MF-21) and disclosed in the agreement (reg 30(2)) | Planned | Roan Capital's answers of 26 November (FS-1224); FS-1246; LQ-59; phase 2: an agency acts only after the collateral is sold, and the hand-over waits on LQ-59 | 2 |
+| MF-44 | Loan-loss provisions by the institution's own policy: classes by days past due, a minimum rate each, eligible collateral deducted for the classes it names, computed at each month-end and posted; kept apart from the lender regulations' non-performing classification (MF-25), which still governs conduct, the cap and income | Designed | FS-1252; Roan Capital DR-098; lender-rules §2.12 | 1 |
 
 **Retired ids:** MF-33, moved to decisioning DE-03 (the behaviour score) and DE-06 (learned scoring and affordability from source) (FS-582).
 

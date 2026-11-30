@@ -214,6 +214,7 @@ what each person goes through is in [the journeys](journeys/README.md).
 | What personal data we process, why and for how long | [privacy.md](governance/privacy.md) |
 | What we hold ourselves, our customers and our partners to | [rules.md](governance/rules.md) |
 | How code is written, checked and allowed to change the design (a draft) | [engineering-standard.md](governance/engineering-standard.md) |
+| How our own services are written, built and tested in Go (a draft) | [engineering-go.md](governance/engineering-go.md) |
 | What we need counsel to answer, and what each answer changes | [legal-questions.md](governance/legal-questions.md) |
 | Which documents an institution keeps, under which law, for how long | [documents.md](governance/documents.md) |
 | What a customer files with its regulator about us | [approval-pack.md](governance/approval-pack.md) |

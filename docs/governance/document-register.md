@@ -6,8 +6,8 @@ status: living
 released: 2026.10.16
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225, FS-1228, FS-1227, FS-1226, FS-1231, FS-1234, FS-1235, FS-1244]
-last_reviewed: 2026-11-26
+review_ids: [FS-834, FS-835, FS-857, FS-874, FS-1026, FS-1039, FS-1043, FS-1044, FS-1049, FS-1061, FS-1063, FS-1080, FS-1100, FS-1132, FS-1147, FS-1148, FS-1220, FS-1223, FS-1224, FS-1225, FS-1228, FS-1227, FS-1226, FS-1231, FS-1234, FS-1235, FS-1244, FS-1251, FS-1254, FS-1256]
+last_reviewed: 2026-11-30
 ---
 
 # Document register
@@ -38,7 +38,7 @@ are when it was received, sent or written; "file dated" where only the
 file's own date is known. **"To confirm"** marks provenance not yet
 checked with the owner (FS-840).
 
-**A client's folder,** in `clients/<party>/`, outside git, says where
+**A party's folder,** in `clients/<party>/` for a customer or prospect, or `partners/<party>/` for a partner (FS-1256; a person who may work with us, without being staff, in `partners/people/`), outside git, named as the party's page is, in lower case with hyphens, says where
 each file stands, as its name does (FS-1226): `originals/`, what the
 party sent us, kept read-only with its manifest; `updates/`, received
 and not yet kept; `working/`, our drafts and working copies; `issued/`,
@@ -120,6 +120,7 @@ Each party's documents in a table of their own, the parties in the order they fi
 | DR-089 | Roan Capital | Biashara questionnaire v0.9, the copy shared (DC-FS-QN-PRD-001) | questionnaire | The Biashara questionnaire v0.9 as the owner shared it on 19 November at 13:23, a Word file on the shared drive; kept as it went. [Detail](../customers/roan-capital.md#dr-089). | Record | 0.9 | to keep | 2026-11-19 | Dibon | `clients/roan-capital/issued/` | `4bf3ef49cb8a` | FS-1224, FS-1228 |
 | DR-096 | Roan Capital | Its answers to the investor terms questionnaire | questionnaire | Roan Capital's answers on its investment product, to our questionnaire (DC-FS-QN-INV-006), shared by a member of its team at 16:27. | Original | — | kept | 2026-11-19 | Roan Capital | `clients/roan-capital/originals/` | `e21cd02bbe03` | FS-1230, FS-1170 |
 | DR-097 | Roan Capital | Its answers to the Biashara questionnaire v0.9 | questionnaire | Roan Capital's answers written into the Biashara questionnaire v0.9 (DC-FS-QN-PRD-001) we shared on 19 November (DR-089). | Original | — | kept | 2026-11-26 | Roan Capital, through Eric | `clients/roan-capital/originals/` | `c955c6975de8` | FS-1224, FS-1228 |
+| DR-098 | Roan Capital | Its accounting rules for bad-debt provisions | policy | Roan Capital's rules for provisioning bad debts: a one-page summary of CBK/PG/04's classes, days past due and minimum provision rates, emailed 27 November. | Original | — | kept | 2026-11-27 | Roan Capital | `clients/roan-capital/originals/` | `3076a4aee9d1` | FS-1252 |
 
 ### Prembly
 
@@ -145,7 +146,7 @@ Each party's documents in a table of their own, the parties in the order they fi
 
 | Id | Party | Title | Type | Summary | Kind | Version | Status | Date | From | Where | Fingerprint | Rows |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DR-030 | KCB and NBK | Our project list for KCB and NBK | note | Our own list of the projects for KCB and NBK | Working | — | internal | 2026-10-05 | Dibon | `clients/` | — | FS-443 |
+| DR-030 | KCB and NBK | Our project list for KCB and NBK | note | Our own list of the projects for KCB and NBK | Working | — | internal | 2026-10-05 | Dibon | `clients/kcb/working/` | — | FS-443, FS-1256 |
 
 ### Onit Bank
 
@@ -183,17 +184,17 @@ Each party's documents in a table of their own, the parties in the order they fi
 
 | Id | Party | Title | Type | Summary | Kind | Version | Status | Date | From | Where | Fingerprint | Rows |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DR-036 | Flex Money | Reconciliation dashboard demonstration and its script | deck | A demonstration of the reconciliation dashboard, with the script it follows | Working | — | draft | 2026-08-04 | Dibon | `clients/flexmoney/` | — | FS-835 |
-| DR-078 | Flex Money | Reconciliation today, and the road from here: the deck as presented (DC-FS-DK-MTG-002) | deck | The deck shown to Flex Money's senior management on 18 November, five figures changed by our team before the meeting; the copy of record, to be sent as a PDF of the slides shown | Record | 1.0 | to keep | 2026-11-18 | Dibon | `clients/flexmoney/issued/` | `b6f56566bc57` | FS-1225, FS-1227 |
-| DR-080 | Flex Money | July 2026 statements, as shared (an archive) | statement | Its agency, partner and payout statements for July 2026, as it shared them in its Drive folder; real transactions, held on the NDA alone (LQ-48) | Original | — | kept | 2026-11-14 | Flex Money's finance team | `clients/flexmoney/originals/` | `78c6922cbafb` | FS-1200, FS-1226 |
-| DR-081 | Flex Money | June 2026 statements, as shared (an archive) | statement | Its statements for June 2026, from the same Drive folder; without its largest partner's files | Original | — | kept | 2026-11-14 | Flex Money's finance team | `clients/flexmoney/originals/` | `79edc7a63962` | FS-1200, FS-1226 |
-| DR-082 | Flex Money | A third archive from its Drive folder | statement | To confirm: what it holds beside the June and July archives; downloaded the same day | Original | — | kept | 2026-11-14 | Flex Money's finance team | `clients/flexmoney/originals/` | `1000938d4061` | FS-1200, FS-1226 |
-| DR-083 | Flex Money | Flex Reconciliation: Dibon demo review and next stage, its review of our demonstration | review | Flex Money's review of our demo (DC-FS-DK-MTG-002): what to watch, what to ask of us, four gated steps to production; sent to Jimmy, commercial lead, on 20 November. [Detail](../customers/flex-money.md#dr-083). | Original | — | kept | 2026-11-18 | Flex Money | `clients/flexmoney/originals/` | `009ee6e6a8ac` | FS-1225, FS-1226 |
-| DR-084 | Flex Money | Mutual NDA of 12 August, as signed by Dibon | agreement | Signed and stamped for Dibon; Flex Money's name and signature blank in our copy. To confirm: its countersigned copy | Record | — | to keep | 2026-08-12 | Dibon | `clients/flexmoney/issued/` | `408106e06c15` | FS-1200, FS-1226 |
-| DR-085 | Flex Money | Operational briefing | note | Our account of discovery with its operations and finance teams. To confirm: whether it went to Flex Money | Working | — | draft | file dated 2026-11-14 | Dibon | `clients/flexmoney/working/` | — | FS-1200, FS-1226 |
-| DR-086 | Flex Money | Discovery meeting agenda | meeting | Our agenda for discovery in August, promising a process map, a gap analysis, a recommended solution and a roadmap; shared with Flex Money (to confirm) | Working | — | shared | file dated 2026-11-14 | Dibon | `clients/flexmoney/working/` | — | FS-1200, FS-1226 |
-| DR-087 | Flex Money | Discovery questionnaire | questionnaire | Our questions for its teams at discovery; shared with Flex Money (to confirm) | Working | — | shared | file dated 2026-11-14 | Dibon | `clients/flexmoney/working/` | — | FS-1200, FS-1226 |
-| DR-088 | Flex Money | Roles and permissions for the reconciliation tool, a draft | specification | Roles drafted for the prototype; it names Dibon wrongly. To confirm: whose it is; if Flex Money's, it is kept as an original | Working | — | draft | file dated 2026-11-14 | To confirm | `clients/flexmoney/working/` | — | FS-1200, FS-1226 |
+| DR-036 | Flex Money | Reconciliation dashboard demonstration and its script | deck | A demonstration of the reconciliation dashboard, with the script it follows | Working | — | draft | 2026-08-04 | Dibon | `clients/flex-money/` | — | FS-835 |
+| DR-078 | Flex Money | Reconciliation today, and the road from here: the deck as presented (DC-FS-DK-MTG-002) | deck | The deck shown to Flex Money's senior management on 18 November, five figures changed by our team before the meeting; the copy of record, to be sent as a PDF of the slides shown | Record | 1.0 | to keep | 2026-11-18 | Dibon | `clients/flex-money/issued/` | `b6f56566bc57` | FS-1225, FS-1227 |
+| DR-080 | Flex Money | July 2026 statements, as shared (an archive) | statement | Its agency, partner and payout statements for July 2026, as it shared them in its Drive folder; real transactions, held on the NDA alone (LQ-48) | Original | — | kept | 2026-11-14 | Flex Money's finance team | `clients/flex-money/originals/` | `78c6922cbafb` | FS-1200, FS-1226 |
+| DR-081 | Flex Money | June 2026 statements, as shared (an archive) | statement | Its statements for June 2026, from the same Drive folder; without its largest partner's files | Original | — | kept | 2026-11-14 | Flex Money's finance team | `clients/flex-money/originals/` | `79edc7a63962` | FS-1200, FS-1226 |
+| DR-082 | Flex Money | A third archive from its Drive folder | statement | To confirm: what it holds beside the June and July archives; downloaded the same day | Original | — | kept | 2026-11-14 | Flex Money's finance team | `clients/flex-money/originals/` | `1000938d4061` | FS-1200, FS-1226 |
+| DR-083 | Flex Money | Flex Reconciliation: Dibon demo review and next stage, its review of our demonstration | review | Flex Money's review of our demo (DC-FS-DK-MTG-002): what to watch, what to ask of us, four gated steps to production; sent to Jimmy, commercial lead, on 20 November. [Detail](../customers/flex-money.md#dr-083). | Original | — | kept | 2026-11-18 | Flex Money | `clients/flex-money/originals/` | `009ee6e6a8ac` | FS-1225, FS-1226 |
+| DR-084 | Flex Money | Mutual NDA of 12 August, as signed by Dibon | agreement | Signed and stamped for Dibon; Flex Money's name and signature blank in our copy. To confirm: its countersigned copy | Record | — | to keep | 2026-08-12 | Dibon | `clients/flex-money/issued/` | `408106e06c15` | FS-1200, FS-1226 |
+| DR-085 | Flex Money | Operational briefing | note | Our account of discovery with its operations and finance teams. To confirm: whether it went to Flex Money | Working | — | draft | file dated 2026-11-14 | Dibon | `clients/flex-money/working/` | — | FS-1200, FS-1226 |
+| DR-086 | Flex Money | Discovery meeting agenda | meeting | Our agenda for discovery in August, promising a process map, a gap analysis, a recommended solution and a roadmap; shared with Flex Money (to confirm) | Working | — | shared | file dated 2026-11-14 | Dibon | `clients/flex-money/working/` | — | FS-1200, FS-1226 |
+| DR-087 | Flex Money | Discovery questionnaire | questionnaire | Our questions for its teams at discovery; shared with Flex Money (to confirm) | Working | — | shared | file dated 2026-11-14 | Dibon | `clients/flex-money/working/` | — | FS-1200, FS-1226 |
+| DR-088 | Flex Money | Roles and permissions for the reconciliation tool, a draft | specification | Roles drafted for the prototype; it names Dibon wrongly. To confirm: whose it is; if Flex Money's, it is kept as an original | Working | — | draft | file dated 2026-11-14 | To confirm | `clients/flex-money/working/` | — | FS-1200, FS-1226 |
 
 ### HFCB
 
@@ -205,10 +206,24 @@ Each party's documents in a table of their own, the parties in the order they fi
 
 | Id | Party | Title | Type | Summary | Kind | Version | Status | Date | From | Where | Fingerprint | Rows |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DR-090 | Liquid Intelligent Technologies | Hosting Dibon's financial platform in Kenya, with Liquid v1.1, the named copy sent (DC-FS-LT-HST-002) | letter | Our hosting brief as sent to Liquid on 25 November with the overview: what we would run on its Azure Stack in Kenya, what to confirm, Microsoft 365. | Record | 1.1 | to keep | 2026-11-25 | Dibon | `clients/liquid/issued/` | `87be2280b601` | FS-1237 |
-| DR-091 | Liquid Intelligent Technologies | Dibon Financial Services Overview v1.3, the named copy sent (DC-FS-PF-OVR-002) | portfolio | Our overview, named for Liquid, sent with the hosting brief on 25 November; rebuilt with the sharper logo before it went. | Record | 1.3 | to keep | 2026-11-25 | Dibon | `clients/liquid/issued/` | `be7e4bd83160` | FS-1237, FS-1241 |
-| DR-092 | Liquid Intelligent Technologies | Its reply to our hosting brief, by email | email | Liquid C2's reply: Microsoft 365 stays global and can be resold; Azure Stack Hub decommissioned for OpenStack, with machines, Kubernetes, S3 and block storage. | Original | — | kept | 2026-11-25 | Liquid | `clients/liquid/originals/` | `d43a1072271f` | FS-1237, FS-1243 |
-| DR-093 | Liquid Intelligent Technologies | Its answers to our follow-up, by email | email | Liquid C2's answers to our follow-up: two Kenyan sites, Nairobi and Mombasa; our own controls on its Kubernetes; prices a month; the same services in five more countries. | Original | — | kept | 2026-11-25 | Liquid | `clients/liquid/originals/` | `32e079a5a258` | FS-1243, FS-1237 |
+| DR-090 | Liquid Intelligent Technologies | Hosting Dibon's financial platform in Kenya, with Liquid v1.1, the named copy sent (DC-FS-LT-HST-002) | letter | Our hosting brief as sent to Liquid on 25 November with the overview: what we would run on its Azure Stack in Kenya, what to confirm, Microsoft 365. | Record | 1.1 | to keep | 2026-11-25 | Dibon | `partners/liquid/issued/` | `87be2280b601` | FS-1237 |
+| DR-091 | Liquid Intelligent Technologies | Dibon Financial Services Overview v1.3, the named copy sent (DC-FS-PF-OVR-002) | portfolio | Our overview, named for Liquid, sent with the hosting brief on 25 November; rebuilt with the sharper logo before it went. | Record | 1.3 | to keep | 2026-11-25 | Dibon | `partners/liquid/issued/` | `be7e4bd83160` | FS-1237, FS-1241 |
+| DR-092 | Liquid Intelligent Technologies | Its reply to our hosting brief, by email | email | Liquid C2's reply: Microsoft 365 stays global and can be resold; Azure Stack Hub decommissioned for OpenStack, with machines, Kubernetes, S3 and block storage. | Original | — | kept | 2026-11-25 | Liquid | `partners/liquid/originals/` | `d43a1072271f` | FS-1237, FS-1243 |
+| DR-093 | Liquid Intelligent Technologies | Its answers to our follow-up, by email | email | Liquid C2's answers to our follow-up: two Kenyan sites, Nairobi and Mombasa; our own controls on its Kubernetes; prices a month; the same services in five more countries. | Original | — | kept | 2026-11-25 | Liquid | `partners/liquid/originals/` | `32e079a5a258` | FS-1243, FS-1237 |
+
+### Sygnia Consult
+
+| Id | Party | Title | Type | Summary | Kind | Version | Status | Date | From | Where | Fingerprint | Rows |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DR-099 | Sygnia Consult | Its company profile, 2026 | deck | Sygnia Consult's profile: a Nairobi consultancy in strategy, project management, people and culture, and technology for financial institutions. | Original | — | kept | 2026-11-27 | Sygnia Consult, through Eric | `partners/sygnia-consult/originals/` | `7546c5fdf3cb` | FS-1254 |
+| DR-101 | Sygnia Consult | Dibon Financial Services Portfolio v1.0, the named copy sent (DC-FS-PF-FUL-001) | portfolio | The full portfolio, named for Sygnia's lead, built on 2 October and sent by 6 October, when he replied. | Record | 1.0 | to keep | 2026-10-02 | Dibon | `partners/sygnia-consult/issued/` | `c21fbf459868` | FS-1254 |
+| DR-102 | Sygnia Consult | Dibon Financial Services Overview v1.0, the named copy sent (DC-FS-PF-OVR-002) | portfolio | Our overview, named for Sygnia's lead, sent with the portfolio by 6 October. | Record | 1.0 | to keep | 2026-10-02 | Dibon | `partners/sygnia-consult/issued/` | `345b78991ca4` | FS-1254 |
+
+### Associates
+
+| Id | Party | Title | Type | Summary | Kind | Version | Status | Date | From | Where | Fingerprint | Rows |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DR-100 | Associates | A systems integration specialist's profile | deck | One slide: a former Telkom colleague of Eric's, last at One Acre Fund, with Fineract and Mifos Payment Hub work live in nine African countries. Not Sygnia's; it moves with FS-1256. | Original | — | kept | 2026-11-27 | Its subject, through Eric | `partners/people/originals/` | `51ef6a16f94b` | FS-1254, FS-1256 |
 
 ## Our documents, numbered, and who received them
 
@@ -259,6 +274,8 @@ went, with its fingerprint (design-system §7, FS-1227).
 | DC-FS-QN-PRD-001 | 0.9 | Roan Capital | Its team, for its answers today (to confirm) | 2026-11-19 | Eric, team lead | Shared at 13:23 as the Word file on the shared drive | No | DR-089 |
 | DC-FS-LT-HST-002 | 1.1 | Liquid Intelligent Technologies | Its C2 product manager for cloud platforms, and one other (role to confirm); names on the CRM opportunity | 2026-11-25 | Eric, team lead | Emailed by the owner at 10:22 with the overview, copied to Jimmy, Lillian, Allan, Gibeon and Betty | Yes | DR-090 |
 | DC-FS-PF-OVR-002 | 1.3 | Liquid Intelligent Technologies | Its C2 product manager for cloud platforms, and one other (role to confirm); names on the CRM opportunity | 2026-11-25 | Eric, team lead | Emailed by the owner at 10:22 with the hosting brief, copied to Jimmy, Lillian, Allan, Gibeon and Betty | Yes | DR-091 |
+| DC-FS-PF-FUL-001 | 1.0 | Sygnia Consult | Its lead (name on the CRM opportunity) | By 2026-10-06 | Eric, team lead | Emailed by the owner, copied to Jimmy, commercial lead (the reply of 6 October went to both, copied to Betty and Carol); the day it went, to confirm | Yes | DR-101 |
+| DC-FS-PF-OVR-002 | 1.0 | Sygnia Consult | Its lead (name on the CRM opportunity) | By 2026-10-06 | Eric, team lead | Emailed by the owner, copied to Jimmy, commercial lead (the reply of 6 October went to both, copied to Betty and Carol); the day it went, to confirm | Yes | DR-102 |
 
 **Reviews:** each review of a numbered document's version by its second
 reader (design-system §8), before a copy of it leaves: who reviewed it,

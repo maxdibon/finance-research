@@ -6,8 +6,8 @@ status: draft
 released: 2026.10.15
 owner: Solution architect
 classification: Internal
-review_ids: [FS-466, FS-588, FS-649, FS-653, FS-655, FS-660, FS-792, FS-1187]
-last_reviewed: 2026-11-11
+review_ids: [FS-466, FS-588, FS-649, FS-653, FS-655, FS-660, FS-792, FS-1187, FS-1250]
+last_reviewed: 2026-11-27
 ---
 
 # Quality goals
@@ -39,3 +39,13 @@ checked.
 | Peak days carried | A peak day carried at its expected multiple of the usual, with the margin load-tested before it | Rails rule 15; runbooks, peak and slow days | The load test before each peak; the day's rates against its multiple |
 | Delightful to use | Nine in ten people complete each core task unaided on first try (proposed) | [Experience](../company/experience.md) | Usability tests and task measures |
 | Nothing needs reading | Anything a person must confirm or be told, also by voice or as numbers | omni-channel; FS-637 | Each channel checked as it is drawn |
+| Fast enough to feel instant (proposed, FS-1250) | A staff screen in 2 seconds, a command answered in 1, at the 95th percentile, in each institution's working hours | staff-workspace §8; lending-service §9 | Each service's request durations in Prometheus, per institution; a recording rule per target |
+| Sized and costed per institution (proposed, FS-1250) | Every instance's use measured, so its size and its cost a month are known, not estimated | Each institution's namespace and quota (architecture README §9); each deployment's §10 | CPU, memory and storage per namespace, from the cluster's own metrics, monthly; the cost per institution beside the pricing floor (market review P6) |
+| Usable by everyone (proposed, FS-1250) | Staff screens and customer pages meet WCAG 2.2 AA | Experience; staff-workspace; omni-channel | An automated accessibility check on every page in the pipeline; a person with a screen reader on each new journey before release |
+| In the customer's language (proposed, FS-1250) | Every label and message in English and Swahili (OC-14) | staff-workspace rule 10; messaging | A test that fails on any label with no Swahili, in each service's and module's pipeline |
+| Works on a poor connection (proposed, FS-1250) | A field officer's page usable on a slow mobile connection, its first load under 1 MB; an application half-written survives the network dropping | staff-workspace; endpoints | Page weight measured in the pipeline; the drop tested in the browser on a throttled network |
+| Kept current (proposed, FS-1250) | Fineract, Odoo, Keycloak and the cluster within one minor release of their latest supported; a vulnerability fixed within platform-security §5's times; every licence and registration renewed before it lapses (Odoo's database by 26 December 2026 on the trial) | settings baselines; platform-security §5 | Each component's version against its latest, weekly; open vulnerabilities by age; a calendar alert 30 days before each renewal |
+| Data kept only as long as its period (proposed, FS-1250) | Each record deleted or archived when its period ends, as the privacy register and each specification's Data section say | privacy; vault §3; lending-service §8 | Each retention job's runs and what each removed, as metrics; an alert when a job has not run |
+| Run round the clock (proposed, FS-1250) | Production answers at every hour, every day; every alert has a runbook and someone to wake | observability-grafana §4, §5; the on-call rota (operating model) | Every alert rule carries its runbook label, checked in the pipeline; pages answered within the severity's time (incident management §1) |
+| Rebuilt from code (proposed, FS-1250) | An instance made again from code and its backups, at its site or another, within its recovery time; the same steps the exit plan and a move between providers use | deployment §1, §2; each deployment's §11 | Timed on every rehearsal, the first the move from public Azure to Liquid; twice a year after |
+| Evidence of watching (proposed, FS-1250) | Logs and monitoring as ISO 27001:2022 A.8.15 and A.8.16 expect: who did what and when, kept and exported, every alert's life recorded | observability-grafana §8; platform-security | Logs kept for their periods and exported; the alert and incident record, quarterly, with the GitHub specification's evidence (§12) |

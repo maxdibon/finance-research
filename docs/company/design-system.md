@@ -6,8 +6,8 @@ status: living
 released: 2026.10.15
 owner: Commercial lead
 classification: Internal
-review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226, FS-1227, FS-1224, FS-1229, FS-1234]
-last_reviewed: 2026-11-23
+review_ids: [FS-728, FS-781, FS-816, FS-817, FS-1024, FS-1025, FS-1026, FS-1039, FS-1087, FS-1091, FS-1097, FS-1100, FS-1226, FS-1227, FS-1224, FS-1229, FS-1234, FS-1256]
+last_reviewed: 2026-11-30
 ---
 
 # Design system
@@ -385,7 +385,7 @@ from main and reviewed as it stands, and keeps it.
 | Briefs and notes for a partner or a customer | Their Markdown in docs/outreach/ (or the customer's folder), what is printed between two markers | design/system/brief.js | All: no internal reference, version and date from this register, a review of its copy, a copy built from main, kept, rows printed (FS-1237) |
 | Letters to banks for their APIs | docs/outreach/ | design/outreach-pdf/build.js | Stamped; a letter sent through `issue.js keep` |
 | Word documents: policies, questionnaires, a scope of work | Templates and drafts in git; a customer's values in its folder, outside git | tools/policies/build.js, tools/products/questionnaires.js, design/system/scope-template.js | Stamped; a copy sent through `issue.js keep` |
-| Decks | Each deck's Markdown copy: docs/marketing/deck-template.md for the example; a real deck's in the customer's folder, outside git, as clients/flexmoney/working/deck/ and clients/sbm-bank/working/deck/ hold theirs (FS-1235) | A deck script on design/system/deck.ps1; deck-template.ps1 the example | The words in the copy, the script only layout; stamped; `-Pdf` saves the PDF; sent through `issue.js keep` |
+| Decks | Each deck's Markdown copy: docs/marketing/deck-template.md for the example; a real deck's in the customer's folder, outside git, as clients/flex-money/working/deck/ and clients/sbm-bank/working/deck/ hold theirs (FS-1235) | A deck script on design/system/deck.ps1; deck-template.ps1 the example | The words in the copy, the script only layout; stamped; `-Pdf` saves the PDF; sent through `issue.js keep` |
 
 A named copy of the portfolio, or of the bank channel proposal:
 
@@ -404,7 +404,7 @@ node tools/issue.js keep <file> --client <folder> --party "Organisation" \
 Each refuses to build or keep from changed files, from a commit not on
 origin/main (`git fetch` first), or without a review of that version
 whose sources are unchanged; keeps the file read-only in
-`clients/<folder>/issued/`; prints the Record row and the
+`clients/<folder>/issued/` (or `partners/<folder>/issued/`); prints the Record row and the
 distribution-log row to add; and names whoever holds an older version.
 
 ## 8 · Before it goes out

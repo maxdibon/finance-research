@@ -7,8 +7,8 @@ law: LR-03
 released: unreleased
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-934, FS-957, FS-959, FS-981, FS-1058, FS-1061, FS-1113]
-last_reviewed: 2026-11-05
+review_ids: [FS-934, FS-957, FS-959, FS-981, FS-1058, FS-1061, FS-1113, FS-1251]
+last_reviewed: 2026-11-27
 ---
 
 # Roan Capital · Title Deed, the land-secured loan · product version 1 · proposed
@@ -80,7 +80,7 @@ Published once approved.
 | A16 | Interest basis | 15% × the gross principal × the months in the term | Roan Capital's weekly update, 21 October | Confirm |
 | A17 | Tax on fees | Excise duty at 20% on each fee, not on interest; how it applies, with counsel (LQ-14) | The Excise Duty Act | — |
 | A18 | Who pays the rail's charges | The bank's charges on payouts and repayments | None yet | Choose: The borrower / Roan Capital |
-| A19 | Third-party costs | The legal fee, the valuation, the official search, registering the charge and its stamp duty, each passed on to the borrower: their amounts, and whether at cost | Dibon's proposal; our team's notes from Roan Capital, October | Provide |
+| A19 | Third-party costs | The legal fee, KES 1,000 (whether at cost, to confirm); the valuation, the official search, registering the charge and its stamp duty, each passed on to the borrower: their amounts, and whether at cost | Dibon's proposal; our team's notes from Roan Capital, October; the legal fee, Roan Capital's email of 27 November (FS-1251) | Provide |
 | A20 | Grace | None: default the day after a missed payment | Roan Capital's weekly update, 21 October | Confirm |
 | A21 | Collateral | A charge over the land in the prescribed form, registered against its title: holding the title deed alone is only a lien, enforced by a court (Land Act s.79); the loan-to-value on the valuation, and whose valuation | Roan Capital's weekly update, 21 October | Provide |
 | A22 | Guarantors | Whether a guarantor is also required; a spouse's assent where the land is a matrimonial home (Land Act s.79) | None yet | Provide |

@@ -7,8 +7,8 @@ law: LR-03
 released: unreleased
 owner: Delivery lead
 classification: Internal
-review_ids: [FS-934, FS-935, FS-957, FS-981, FS-1058, FS-1061, FS-1113]
-last_reviewed: 2026-11-05
+review_ids: [FS-934, FS-935, FS-957, FS-981, FS-1058, FS-1061, FS-1113, FS-1251]
+last_reviewed: 2026-11-27
 ---
 
 # Roan Capital · Motor Vehicle, the logbook loan · product version 1 · proposed
@@ -81,7 +81,7 @@ Published once approved.
 | A16 | Interest basis | 15% × the gross principal × the months in the term | Roan Capital's weekly update, 21 October | Confirm |
 | A17 | Tax on fees | Excise duty at 20% on each fee, not on interest; how it applies, with counsel (LQ-14) | The Excise Duty Act | — |
 | A18 | Who pays the rail's charges | The bank's charges on payouts and repayments | None yet | Choose: The borrower / Roan Capital |
-| A19 | Third-party costs | Vehicle tracking, the legal fee, the chattels mortgage's registration in the collateral registry, and the valuation, each passed on to the borrower: their amounts, and whether at cost | Roan Capital's weekly update, 21 October; our team's notes from Roan Capital, October | Provide |
+| A19 | Third-party costs | The legal fee, KES 1,000 (whether at cost, to confirm); vehicle tracking, the chattels mortgage's registration in the collateral registry, and the valuation, each passed on to the borrower: their amounts, and whether at cost | Roan Capital's weekly update, 21 October; our team's notes from Roan Capital, October; the legal fee, Roan Capital's email of 27 November (FS-1251) | Provide |
 | A20 | Grace | None: default the day after a missed payment | Roan Capital's weekly update, 21 October | Confirm |
 | A21 | Collateral | The vehicle, by its logbook, registered as a security right in the collateral registry; up to 50% loan-to-value, on a valuation whose source is to be named | Roan Capital's weekly update, 21 October | Confirm |
 | A22 | Guarantors | Whether a guarantor is also required | None yet | Provide |

@@ -12,8 +12,8 @@ depends_on: [kapu-core-fineract, messaging, event-bus-kafka, product-versions]
 used_by: [end-of-day-runner, recon, lending-service]
 owner: Chief Technology and Innovation Officer
 classification: Internal
-review_ids: [FS-492, FS-531, FS-565, FS-625, FS-627, FS-629, FS-648, FS-667, FS-744, FS-763, FS-764, FS-792, FS-793, FS-796, FS-802, FS-805, FS-808, FS-807, FS-811, FS-814, FS-815, FS-816, FS-817, FS-823, FS-825, FS-830, FS-899, FS-896, FS-983, FS-978, FS-981, FS-989, FS-991, FS-1004, FS-1054, FS-1058, FS-1071, FS-1246]
-last_reviewed: 2026-11-26
+review_ids: [FS-492, FS-531, FS-565, FS-625, FS-627, FS-629, FS-648, FS-667, FS-744, FS-763, FS-764, FS-792, FS-793, FS-796, FS-802, FS-805, FS-808, FS-807, FS-811, FS-814, FS-815, FS-816, FS-817, FS-823, FS-825, FS-830, FS-899, FS-896, FS-983, FS-978, FS-981, FS-989, FS-991, FS-1004, FS-1054, FS-1058, FS-1071, FS-1246, FS-1252]
+last_reviewed: 2026-11-27
 ---
 
 # Lender rules — build specification
@@ -562,6 +562,53 @@ non-performing from day 32, the day after default.
 **Where enforced.** The service is the authority for all three, as for
 2.5; Fineract's overdue days follow the arrears clock only.
 
+### 2.12 Provisioning, by the institution's policy — MF-44
+
+**Regulation.** The lender regulations say when a loan is non-performing
+(reg 57; §2.5), not how much to provide for it. Roan Capital's policy
+follows CBK's guideline for banks, CBK/PG/04 (DR-098); whether that
+guideline binds a lender licensed under these regulations is LQ-69.
+
+**Our rule.** Two classifications, kept apart (FS-1252): reg 57's, for
+conduct, the cap and when income stops (2.1, 2.5), exactly as today; and
+the institution's provisioning policy, for provisions alone. Neither
+stands in for the other, so a loan can be non-performing under reg 57
+while its provision class is still Watch.
+
+**Behaviour.**
+
+1. **The policy is configuration:** each class, its days past due and
+   its minimum rate, and the classes for which collateral is deducted;
+   maker-checker and effective-dated (§4). For Roan Capital, from
+   DR-098: Normal 0 to 30 days, 1%; Watch 31 to 90, 3%; Substandard 91
+   to 180, 20%; Doubtful 181 to 360, 100%; Loss over 360, 100%, the
+   rates to confirm (open answer 48).
+2. **At each month-end** every loan is classed by the days past due of
+   its oldest unpaid principal or interest, and provided for at its
+   class's rate on its principal outstanding.
+3. **Collateral deducted** for the classes the policy names (Substandard
+   and worse, for Roan Capital): the recoverable value of eligible,
+   perfected collateral, from its last valuation in the collateral record
+   (MF-03, MF-04), is taken off the principal first; the base never goes
+   below zero. Which collateral counts is the policy's.
+4. **Interest in suspense:** where the policy suspends interest later
+   than reg 57 stops income, reg 57's earlier stop holds; nothing is
+   accrued back.
+5. **Posted** as the month's provision movement, through the core
+   adapter, and recomputed by recon's companion (recon §3.1.4).
+
+**Where enforced.** Configured before built (lending-service rule 1):
+Fineract's own loan-loss provisioning, its categories set to the
+policy's classes, days and rates and its month-end job, does steps 1, 2
+and 5; the lender-rules service adds only what Fineract does not, the
+collateral deduction (step 3), as an adjustment to the same month's
+provisions. How far Fineract's provisioning goes is check F17
+(kapu-core-fineract §12); where it falls short, this service computes
+the provisions itself.
+
+**Data.** Per loan and month-end: class, days past due, principal,
+collateral deducted and its valuation date, rate, provision.
+
 ## 3 · Interfaces
 
 **Endpoints** (lender-rules service, internal):
@@ -680,6 +727,10 @@ exception to the accountant's queue (MF-12).
 | A33 | Proclamation on day 45 | Removal on day 50 | Refused: the redemption notice runs to day 52 | §2.11; Auctioneers Rules r.12(1)(c) |
 | A34 | Sale date day 75 | Removal scheduled for day 52 | Refused: the advertisement must fall within seven days of removal and 7 to 14 days before the sale (day 61 to 68), so removal from day 54 | §2.11; Auctioneers Rules r.12(1)(f) |
 | A35 | An auction set for 19:00 | Scheduled | Refused: auctions run 10.00 to 18.00 | §2.11; Auctioneers Rules r.17(1) |
+| A36 | A 30-day loan 45 days past due | Month-end | Non-performing under reg 57, its income stopped; provision class Watch, 3% | MF-44, FS-1252; 57(1) |
+| A37 | A Substandard loan, principal KES 100,000, perfected collateral valued at KES 60,000 | Month-end | Provision 20% of KES 40,000: KES 8,000 | MF-44 |
+| A38 | Collateral valued above the principal | Month-end | The base is zero, never negative | MF-44 |
+| A39 | The policy's Doubtful rate changed, effective next month | This month-end; the next | The old rate now; the new rate next month, under maker-checker | MF-44 |
 
 ## 9 · Open questions
 

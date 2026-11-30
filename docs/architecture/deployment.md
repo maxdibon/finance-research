@@ -6,8 +6,8 @@ status: draft
 released: 2026.10.15
 owner: Solution architect
 classification: Internal
-review_ids: [FS-032, FS-359, FS-466, FS-491, FS-645, FS-649, FS-651, FS-655, FS-656, FS-657, FS-658, FS-659, FS-660, FS-691, FS-692, FS-693, FS-694, FS-701, FS-703, FS-775, FS-896, FS-1032, FS-1037, FS-1094, FS-1187, FS-1243]
-last_reviewed: 2026-11-25
+review_ids: [FS-032, FS-359, FS-466, FS-491, FS-645, FS-649, FS-651, FS-655, FS-656, FS-657, FS-658, FS-659, FS-660, FS-691, FS-692, FS-693, FS-694, FS-701, FS-703, FS-775, FS-896, FS-1032, FS-1037, FS-1094, FS-1187, FS-1243, FS-1253]
+last_reviewed: 2026-11-27
 ---
 
 # Deployment: sites, the fleet, and what is central
@@ -323,3 +323,48 @@ The unlock is practised as training: docs/training/key-holder.md.
 
 Buy from an authorised reseller, keep each device's serial number in the
 asset register, and register two per person before the first is needed.
+
+## 6 · Scaling up and down
+
+**Proposed, for the owner to agree (FS-1253).** Work that computes grows
+by adding copies; work that holds state has one owner and grows by a
+bigger machine first (README §6). An institution's growth is its own
+instance's; the business's growth is more instances and more clusters,
+never one ever-larger system (FS-491, FS-1239).
+
+| Part | Up | Down |
+|---|---|---|
+| Our services | More copies, automatically, on CPU and on requests a second, up to the namespace's quota | To their minimum, never below two for a tier-1 service |
+| Fineract | Its own roles, kept apart: copies that serve reads, one that writes, and batch workers for the night's close. Readers and batch workers grow out; the writer grows up | Batch workers to none outside the close |
+| Odoo | More workers in a copy first; a second copy once its files and sessions are in shared storage, not one machine's disk | — |
+| Keycloak | More copies; it clusters by itself | Two |
+| PostgreSQL | A bigger machine first; then a connection pooler (CloudNativePG's PgBouncer); then read copies for reports | Never by itself |
+| The event bus | Partitions per topic, set ahead for the expected peak | Never by itself |
+| Machines | Workers added by OpenTofu, with an alert at 70% of what the cluster has reserved; no managed autoscaler is assumed on Liquid's OpenStack | Workers removed after a quiet month, never on a slow day |
+
+**What holds state needs storage that can move.** Each machine's own disk
+(the trial's) ties a database or Odoo's files to that machine: nothing
+stateful can fail over to another machine or spread out. Every site holds
+them on network storage (Ceph through Rook, or the provider's own block
+storage), decided with Liquid before anything real runs there.
+
+**Production is never switched off.** Repayments arrive at every hour
+(settings/fineract S07) and the night's close runs from 21:00; scaling
+down means fewer copies of what computes, never fewer of what is needed
+to answer at 03:00. The trial's working hours are the trial's alone.
+
+**Sizes are measured, then set.** Each institution's namespace reports
+its own use (quality, "sized and costed per institution"); small, medium
+and large instances are drawn from what is measured, and each
+deployment's §10 records its own.
+
+**Institutions co-hosted together peak together.** Smaller lenders on one
+cluster share month-ends and December, so a shared cluster is sized for
+the sum of their peaks, not their average; each namespace's quota and a
+priority class keep one's surge from starving another's. The pricing
+floor carries that cost (FS-1212).
+
+**Capacity is booked ahead.** How fast the provider adds machines, and
+whether capacity can be taken for a season and given back, is asked of
+Liquid; until it answers, an instance is sized for its peak month all
+year.
