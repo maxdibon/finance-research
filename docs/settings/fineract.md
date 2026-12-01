@@ -7,8 +7,8 @@ law: LR-03
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1050, FS-1056, FS-1058]
-last_reviewed: 2026-10-30
+review_ids: [FS-1050, FS-1056, FS-1058, FS-1250]
+last_reviewed: 2026-12-01
 ---
 
 # Fineract · baseline settings
@@ -56,13 +56,14 @@ sets them in Fineract from each signed product version, and S12 says how.
 | S24 | External ids | Every loan and transaction carries ours | Mandatory | Every record traceable to its request | The lending service | F9 |
 | S25 | Jobs left off | Fineract's SMS and email jobs; its report mailing | Mandatory | Messages through messaging; reports from insights and Odoo | Jobs' configuration, from git | Nightly read-back |
 | S26 | Savings, shares, tellers | Off | Default: off; on only where the deposits service uses them (deposits-service) | Not used by lenders | Configuration from git | Nightly read-back |
+| S27 | Organisation currencies | The currencies the institution lends in, and no others: KES for a Kenyan lender | Per deployment | Fineract makes a charge in any currency but reads back only those in the organisation's currencies, so a product's charges are invisible, and made again and refused, until its currency is one (seen on the trial, 1 December 2026, FS-1250) | Configuration from git; meanwhile the products script makes its product's currency one before it sets charges | Nightly read-back |
 
 ## 3 · How it is applied
 
 - **The server** (S01 to S03) from its resource in `platform`: the image
   we build on Fineract's release, its replicas, its database.
 - **Global configuration, roles, codes, accounting, calendar** (S04 to
-  S09, S16 to S26) as configuration from git, applied through Fineract's
+  S09, S16 to S27) as configuration from git, applied through Fineract's
   API by a job after each change, never by hand.
 - **Product settings** (S10 to S15) by the lending service from each
   signed product version, as the institution's own configuration.
