@@ -7,8 +7,8 @@ law: LR-03
 released: unreleased
 owner: Solution architect
 classification: Internal
-review_ids: [FS-1050]
-last_reviewed: 2026-10-29
+review_ids: [FS-1050, FS-1250]
+last_reviewed: 2026-12-01
 ---
 
 # Roan Capital, production · Fineract's settings
@@ -28,6 +28,7 @@ Deed, each product version 1, proposed (docs/products).
 | S08 | A due date on a holiday | Moves to the next working day | Roan Capital | Its weekly update, 21 October (onboarding OB-COM-20) | Agreed |
 | S21 | Chart of accounts | Roan Capital's own | Roan Capital | Onboarding OB-KC-02 | To decide: its chart, and where its books are kept today (open answer 24) |
 | S22 | Working days and holidays | Roan Capital's working days; Kenya's public holidays | Roan Capital | The business calendar (KC-15) | To decide: its working days |
+| S27 | Organisation currencies | KES only | Roan Capital | It lends in Kenyan shillings alone; its charges are read back only in an organisation currency (FS-1250) | Set on the trial, 1 December 2026 |
 
 ## 3 · Departures from a default
 
