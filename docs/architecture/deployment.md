@@ -7,7 +7,7 @@ released: 2026.10.15
 owner: Solution architect
 classification: Internal
 review_ids: [FS-032, FS-359, FS-466, FS-491, FS-645, FS-649, FS-651, FS-655, FS-656, FS-657, FS-658, FS-659, FS-660, FS-691, FS-692, FS-693, FS-694, FS-701, FS-703, FS-775, FS-896, FS-1032, FS-1037, FS-1094, FS-1187, FS-1243, FS-1253]
-last_reviewed: 2026-11-27
+last_reviewed: 2026-12-01
 ---
 
 # Deployment: sites, the fleet, and what is central
@@ -326,7 +326,7 @@ asset register, and register two per person before the first is needed.
 
 ## 6 · Scaling up and down
 
-**Proposed, for the owner to agree (FS-1253).** Work that computes grows
+**Agreed by the owner on 1 December 2026 (FS-1253).** Work that computes grows
 by adding copies; work that holds state has one owner and grows by a
 bigger machine first (README §6). An institution's growth is its own
 instance's; the business's growth is more instances and more clusters,

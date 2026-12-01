@@ -2,12 +2,12 @@
 id: engineering-go
 name: Engineering in Go — how our own services are written, built and tested
 kind: policy
-status: draft
+status: agreed
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
 review_ids: [FS-1207, FS-1250]
-last_reviewed: 2026-11-26
+last_reviewed: 2026-12-01
 ---
 
 # Engineering in Go
@@ -15,8 +15,9 @@ last_reviewed: 2026-11-26
 Our own services are written in Go (FS-1250, the owner's word, 26
 November 2026), beginning with the lending service. This page is the
 [engineering standard](engineering-standard.md)'s for Go: each rule names
-what enforces it, in the standard's four kinds. **A draft,** binding no
-one until the owner agrees it, like the standard itself.
+what enforces it, in the standard's four kinds. **Agreed by the owner
+on 1 December 2026** (FS-1250); like the standard, it governs the build
+session's work until the team is included.
 
 **Why Go:** it is small and plain, so the team, who know Java and Python,
 read it within days; it is the language of what the platform already
