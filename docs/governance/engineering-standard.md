@@ -2,12 +2,12 @@
 id: engineering-standard
 name: Engineering standard — how code is written, checked and allowed to change the design
 kind: policy
-status: draft
+status: agreed
 released: unreleased
 owner: Chief Technology and Innovation Officer
 classification: Internal
 review_ids: [FS-1204, FS-1207, FS-1250]
-last_reviewed: 2026-11-26
+last_reviewed: 2026-12-01
 ---
 
 # Engineering standard
@@ -25,10 +25,11 @@ needed. It starts from the review of GateKeepr's standards
 ([the review](../reviews/gatekeepr-standards-2026-11-14.md), FS-1204),
 whose own numbers are given beside each rule taken from it.
 
-**A draft, from the owner's own trial of the build:** he is testing the
-build himself before the rest of the team is included, and has not yet
-agreed this page. Until he does, it describes how the build session
-works, binds nobody else, and changes nobody's role or work.
+**Agreed by the owner on 1 December 2026, the whole page** (FS-1207). He is testing
+the build himself before the rest of the team is included: until the team
+is, the page governs the build session's work, binds nobody else, and
+changes nobody's role or work. Rule 18's tool is not built yet, so ids are
+still agreed by message between sessions until it is.
 
 ## 1 · The rule about rules
 
