@@ -33,7 +33,7 @@ Python, the team's strongest.
 | # | Rule | Enforced by | Kind |
 |---|---|---|---|
 | G1 | **One module per service,** `services/<service>/go.mod`; its binaries under `cmd/`, everything else under `internal/`, so nothing is imported from outside by accident | Review; the service skeleton (G20) makes it so | Review |
-| G2 | **The toolchain pinned:** `go 1.25` and its exact `toolchain` line in `go.mod`; `GOTOOLCHAIN=local` in the pipeline, so no other is fetched; `go.sum` committed and verified | The pipeline: `go mod verify`, and a check that the pipeline's Go is the module's | Enforced |
+| G2 | **The toolchain pinned:** `go 1.27.0` and its exact `toolchain` line in `go.mod` (`go1.27.4` on 1 December 2026; 1.25 was out of support by the time the first module was written, so the pin moved to the latest, FS-1250); `GOTOOLCHAIN=local` in the pipeline, so no other is fetched; `go.sum` committed and verified | The pipeline: `go mod verify`, and a check that the pipeline's Go is the module's | Enforced |
 | G3 | **Formatted and linted:** `gofmt`, `go vet`, and golangci-lint at a pinned release with staticcheck, errcheck, gosec, errorlint, bodyclose, noctx, sqlclosecheck, contextcheck, forbidigo and depguard | The pipeline | Enforced |
 | G4 | **No direct clock** (the standard's rule 10): `time.Now` and `time.Since` are refused outside the one clock the service is given; a test freezes it | forbidigo, in G3 | Enforced |
 | G5 | **Money in integer cents,** a type of our own with its currency; never `float64` for an amount; a rate as an exact decimal | forbidigo refuses `float64` in the money packages; review elsewhere | Enforced in the money packages |
