@@ -7,7 +7,7 @@ law: LR-40
 released: 2026.10.16
 owner: Commercial lead
 classification: Internal
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-01
 ---
 
 # Partners — candidates, conversations and selection decisions
@@ -99,7 +99,7 @@ under way) · **Live** · **Unconfirmed** (sources disagree on the stage) ·
 | PT-54 | Access Bank Kenya | Bank — a customer's disbursement bank | Payment instructions, status, statements and account-name validation for Roan Capital's accounts (RC-18), through Roan Capital's own relationship | KE | None | Candidate | 2026-10-06: named by Roan Capital's requirement document (FS-586) | Roan Capital sends the bank access request (docs/outreach/bank-access-request.md) | Architect | FS-586 |
 | PT-55 | The collateral registry (MPSR), operated by the Business Registration Service | Government register | Searches before lending; registering, extending and cancelling notices of security rights over movable collateral | KE | KE (government) | Candidate | 2026-10-07: research. Online through eCitizen, each user signing in with a one-time code; no API documented on BRS's pages or in its user guide. KSh 500 a search; notices free (BRS fee schedule; regulations LR-37) | Ask BRS (mpsr@brs.go.ke) whether lenders or their providers can reach the registry system to system, and whether an institution can hold an organisation account | Architect | FS-602 |
 | PT-56 | SBM Bank (Kenya) | Bank — issues Dibon's corporate credit card; prospect for the bank channel, Kapu Collect and escrow (FS-910) | The card's statements, an alert for each transaction, and the credit available, for Dibon's own books (business suite: expenses); never a full card number; for escrow, a pool account it holds, posted to by API (FS-914) | KE | KE (Dibon is a customer) | In discussion | 2026-10-22: first meeting, with its custody and investments, trade banking and finance, products and innovation, and platforms (FS-910); introduced by AMS Surity, a BNI contact (FS-923) | SBM's NDA, expected 23 October, reviewed and signed; then a meeting in person: what we need from the bank, pricing and feasibility (FS-911, FS-912) | Commercial lead | FS-715, FS-910, FS-923 |
-| PT-57 | Sygnia Consult | Consultancy: strategy, transformation and technology for financial institutions | Joint work with Saccos, microfinance institutions and banks: Sygnia on strategy and change, we on the platform; referrals; possibly the Madagascar and Comoros opportunity (FS-1255) | KE | None | In discussion | 2026-11-14: its lead replied to our portfolio, proposing a commercial collaboration and a meeting with Eric and Jimmy | Our commercial lead offers times to meet; agree what a collaboration is; a mutual NDA before customer detail | Commercial lead | FS-1254, FS-1255 |
+| PT-57 | Sygnia Consult | Consultancy: strategy, transformation and technology for financial institutions | Joint work with Saccos, microfinance institutions and banks: Sygnia on strategy and change, we on the platform; referrals; possibly the Madagascar and Comoros opportunity (FS-1255) | KE | None | In discussion | 2026-11-27: a meeting agreed with its lead, by WhatsApp, for 1 December at 14:00, with Eric and Jimmy; our reply to his email of 14 November sent | Meet on 1 December; then agree what a collaboration is, and a mutual NDA before customer detail | Commercial lead | FS-1254, FS-1255 |
 
 ---
 
